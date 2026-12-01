@@ -107,16 +107,10 @@ document.querySelectorAll('.demo-form').forEach(form=>{
   });
 });
 
-async function fetchJobs(){
-  if(!API_CONFIGURED) throw new Error('Jobs integration is not configured yet.');
-  const response=await fetch(API_URL + '?action=jobs&_=' + Date.now(), {redirect:'follow'});
-  const result=await response.json();
-  if(!result.ok) throw new Error(result.error || 'Could not load opportunities.');
-  await loadJobPages();
-  return Array.isArray(result.jobs) ? result.jobs : [];
-}
-
-// job id -> static job page (built every few hours by scripts/build_job_pages.py)
+// ---------------------------------------------------------------------------
+// Jobs data. Live from the jobs sheet when it can be reached; otherwise read
+// from the job tiles already baked into the Jobs page (rebuilt every 3 hours).
+// ---------------------------------------------------------------------------
 let JOB_PAGES={};
 async function loadJobPages(){
   try{
@@ -138,7 +132,6 @@ function niceDate(v){
   const mo=months[parseInt(m[2],10)-1];
   return mo ? `${parseInt(m[1],10)} ${mo} ${m[3]}` : s;
 }
-
 function dateRange(job){
   const start=niceDate(job.startDate), end=niceDate(job.endDate);
   if(start && !end && !/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(String(job.startDate||'').trim())) return `Start: ${start}`;
@@ -147,124 +140,263 @@ function dateRange(job){
   if(end) return `Until ${end}`;
   return '';
 }
-
 function subOf(job){ return String(job.subSpecialty || job.subspecialty || '').trim(); }
 
-function jobCard(job){
-  const id=encodeURIComponent(job.jobId || '');
-  const title=esc(job.positionTitle || 'Medical opportunity');
-  const specialty=esc(job.specialty || '');
-  const sub=esc(subOf(job));
-  const location=esc(job.location || '');
-  const state=esc(job.state || '');
-  const type=esc(job.employmentType || '');
-  const sector=esc(job.sector || '');
-  const summary=esc(job.shortSummary || '');
-  const dates=esc(dateRange(job));
-  const rate=esc(job.salaryRate || '');
-  const search=esc(`${job.positionTitle||''} ${job.specialty||''} ${subOf(job)} ${job.location||''}`.toLowerCase());
+// '$2750 per day' / '$2700 - $2900 per day' -> midpoint dollars (same rule as the pay-rates page)
+function dayRate(v){
+  const s=String(v||'').toLowerCase().replace(/,/g,'');
+  if(!s.includes('day')) return null;
+  const n=(s.match(/\d+(?:\.\d+)?/g)||[]).map(Number).filter(x=>x>=500&&x<=10000);
+  if(!n.length) return null;
+  return n.length>=2 ? (n[0]+n[1])/2 : n[0];
+}
+const money=n=>'$'+Math.round(n).toLocaleString('en-AU');
+const prettyRate=v=>String(v||'').replace(/\$(\d{4,})(?!\d)/g,(m,n)=>'$'+Number(n).toLocaleString('en-AU'));
 
-  return `<article class="job-card reveal"
-    data-search="${search}"
-    data-specialty="${specialty}"
-    data-subspecialty="${sub}"
-    data-state="${state}"
-    data-type="${type}"
-    data-sector="${sector}">
-    <div class="pills">${type?`<span class="pill">${type}</span>`:''}${sector?`<span class="pill">${sector}</span>`:''}</div>
-    <h3>${title}</h3>
-    <p>${summary}</p>
-    <div class="job-meta">${sub||specialty}${(sub||specialty)&&location?' · ':''}${location}${dates?`<div class="job-dates">${dates}</div>`:''}${rate?`<div class="job-rate">${rate}</div>`:''}</div>
-    <a class="text-link" href="${esc(jobLink(job))}">View job →</a>
+function fromApi(j){
+  const sub=subOf(j), specialty=String(j.specialty||'').trim(), location=String(j.location||'').trim();
+  return {
+    title:j.positionTitle||'Medical opportunity', specialty, sub, location,
+    state:String(j.state||'').trim(), type:String(j.employmentType||'').trim(), sector:String(j.sector||'').trim(),
+    summary:j.shortSummary||'', dates:dateRange(j), rate:String(j.salaryRate||'').trim(), link:jobLink(j)
+  };
+}
+function fromCard(el){
+  const text=s=>(el.querySelector(s)?.textContent||'').trim();
+  const pills=[...el.querySelectorAll('.pills .pill')].map(p=>p.textContent.trim());
+  const metaEl=el.querySelector('.job-meta');
+  const meta=metaEl ? [...metaEl.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim() : '';
+  const parts=meta.split(' · ');
+  const d=el.dataset;
+  return {
+    title:text('h3'), specialty:d.specialty||'', sub:d.subspecialty|| (parts.length>1?parts[0]:''),
+    location:parts.length>1?parts.slice(1).join(' · '):meta,
+    state:d.state||'', type:d.type||pills[0]||'', sector:d.sector||pills[1]||'',
+    summary:text('p'), dates:text('.job-dates'), rate:text('.job-rate'),
+    link:el.querySelector('a')?.getAttribute('href')||'opportunities.html'
+  };
+}
+
+let jobsPromise;
+function getJobs(){
+  if(jobsPromise) return jobsPromise;
+  jobsPromise=(async()=>{
+    if(API_CONFIGURED){
+      try{
+        const ctrl=new AbortController(); const timer=setTimeout(()=>ctrl.abort(),9000);
+        const response=await fetch(API_URL + '?action=jobs&_=' + Date.now(), {redirect:'follow',signal:ctrl.signal});
+        clearTimeout(timer);
+        const result=await response.json();
+        if(result.ok && Array.isArray(result.jobs) && result.jobs.length){
+          await loadJobPages();
+          return result.jobs.map(fromApi);
+        }
+      }catch(e){}
+    }
+    try{
+      let root=document.getElementById('jobsGrid');
+      if(!root){
+        const html=await (await fetch('opportunities.html')).text();
+        root=new DOMParser().parseFromString(html,'text/html').getElementById('jobsGrid');
+      }
+      return root ? [...root.querySelectorAll('.job-card')].map(fromCard) : [];
+    }catch(e){ return []; }
+  })();
+  return jobsPromise;
+}
+
+function jobCard(m){
+  const search=esc(`${m.title} ${m.specialty} ${m.sub} ${m.location} ${m.state}`.toLowerCase());
+  const lead=m.sub||m.specialty;
+  return `<article class="job-card" data-search="${search}" data-specialty="${esc(m.specialty)}" data-subspecialty="${esc(m.sub)}" data-state="${esc(m.state)}" data-type="${esc(m.type)}" data-sector="${esc(m.sector)}">
+    <div class="pills">${m.type?`<span class="pill">${esc(m.type)}</span>`:''}${m.sector?`<span class="pill">${esc(m.sector)}</span>`:''}</div>
+    <h3>${esc(m.title)}</h3>
+    <p>${esc(m.summary)}</p>
+    <div class="job-meta">${esc(lead)}${lead&&m.location?' · ':''}${esc(m.location)}${m.dates?`<div class="job-dates">${esc(m.dates)}</div>`:''}${m.rate?`<div class="job-rate">${esc(prettyRate(m.rate))}</div>`:''}</div>
+    <a class="text-link" href="${esc(m.link)}">View job</a>
   </article>`;
 }
 
-function fillSelect(id, values, firstLabel){
-  const el=document.getElementById(id);
+function matches(m,f){
+  return (!f.q || `${m.title} ${m.specialty} ${m.sub} ${m.location} ${m.state}`.toLowerCase().includes(f.q))
+    && (!f.specialty || m.specialty===f.specialty)
+    && (!f.sub || m.sub===f.sub)
+    && (!f.state || m.state===f.state)
+    && (!f.type || m.type===f.type)
+    && (!f.sector || m.sector===f.sector);
+}
+function sorted(list,sort){
+  if(sort!=='rate') return list;
+  return [...list].sort((a,b)=>(dayRate(b.rate)||0)-(dayRate(a.rate)||0));
+}
+const uniq=values=>[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+function fillSelect(el, values, firstLabel, current){
   if(!el) return;
-  const unique=[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b));
-  el.innerHTML=`<option value="">${firstLabel}</option>`+unique.map(v=>`<option>${esc(v)}</option>`).join('');
+  el.innerHTML=`<option value="">${firstLabel}</option>`+uniq(values).map(v=>`<option${v===current?' selected':''}>${esc(v)}</option>`).join('');
+}
+function jobsUrl(f){
+  const p=new URLSearchParams();
+  Object.entries(f).forEach(([k,v])=>{ if(v) p.set(k,v); });
+  const s=p.toString();
+  return 'opportunities.html' + (s ? '?' + s : '');
 }
 
-function activateJobFilters(cards){
-  const controls=['search','specialty','subspecialty','state','type','sector'].map(id=>document.getElementById(id)).filter(Boolean);
-  if(!controls.length) return;
-  function filter(){
-    const q=(document.getElementById('search')?.value||'').toLowerCase();
-    const sp=document.getElementById('specialty')?.value||'';
-    const ss=document.getElementById('subspecialty')?.value||'';
-    const st=document.getElementById('state')?.value||'';
-    const ty=document.getElementById('type')?.value||'';
-    const se=document.getElementById('sector')?.value||'';
-    let shown=0;
-    cards.forEach(c=>{
-      const ok=(!q||c.dataset.search.includes(q))&&(!sp||c.dataset.specialty===sp)&&(!ss||c.dataset.subspecialty===ss)&&(!st||c.dataset.state===st)&&(!ty||c.dataset.type===ty)&&(!se||c.dataset.sector===se);
-      c.style.display=ok?'block':'none';
-      if(ok) shown++;
-    });
-    const status=document.getElementById('jobsStatus');
-    if(status) status.textContent=shown ? `${shown} current opportunit${shown===1?'y':'ies'}` : 'No current opportunities match those filters.';
-  }
-  controls.forEach(c=>c.addEventListener('input',filter));
-  filter();
-}
-
+// ----- Jobs page: search, filters, sort, shareable filter links -----
 async function loadJobsPage(){
   const grid=document.getElementById('jobsGrid');
   if(!grid) return;
   const status=document.getElementById('jobsStatus');
-  try{
-    const jobs=await fetchJobs();
-    if(!jobs.length){
-      grid.innerHTML='';
-      if(status) status.innerHTML='There are no public opportunities listed right now. <a class="text-link" href="join.html">Join the Network →</a>';
-      return;
-    }
-    grid.innerHTML=jobs.map(jobCard).join('');
-    initReveals(grid);
-    fillSelect('specialty',jobs.map(j=>j.specialty),'All specialties');
-    fillSelect('subspecialty',jobs.map(subOf),'All sub-specialties');
-    const subSel=document.getElementById('subspecialty');
-    if(subSel) subSel.hidden=!jobs.some(subOf);
-    fillSelect('state',jobs.map(j=>j.state),'All states');
-    fillSelect('type',jobs.map(j=>j.employmentType),'Permanent / Locum');
-    fillSelect('sector',jobs.map(j=>j.sector),'Private / Public');
-    activateJobFilters([...grid.querySelectorAll('.job-card')]);
-  }catch(err){
-    if(grid.querySelector('.job-card')){ if(status) status.textContent=''; return; }
+  const jobs=await getJobs();
+  if(!jobs.length){
     grid.innerHTML='';
-    if(status){
-      status.innerHTML=API_CONFIGURED
-        ? `Current opportunities could not be loaded. <a class="text-link" href="join.html">Join the Network →</a>`
-        : `Jobs are ready to connect to the Google Sheet. Add the Apps Script URL in <strong>assets/config.js</strong> before launch.`;
-    }
+    if(status) status.innerHTML='There are no public opportunities listed right now. <a class="text-link" href="join.html">Join the Network</a>';
+    return;
   }
+  const $=id=>document.getElementById(id);
+  const params=new URLSearchParams(location.search);
+  const start={q:params.get('q')||'',specialty:params.get('specialty')||'',sub:params.get('sub')||'',state:(params.get('state')||'').toUpperCase(),type:params.get('type')||'',sector:params.get('sector')||''};
+  if($('search')) $('search').value=start.q;
+  fillSelect($('specialty'),jobs.map(j=>j.specialty),'All specialties',start.specialty);
+  fillSelect($('subspecialty'),jobs.map(j=>j.sub),'All sub-specialties',start.sub);
+  if($('subspecialty')) $('subspecialty').hidden=!jobs.some(j=>j.sub);
+  fillSelect($('state'),jobs.map(j=>j.state),'All states',start.state);
+  fillSelect($('type'),jobs.map(j=>j.type),'Permanent / Locum',start.type);
+  fillSelect($('sector'),jobs.map(j=>j.sector),'Private / Public',start.sector);
+
+  const bar=document.querySelector('.filter-bar');
+  if(bar && !$('sort')){
+    bar.insertAdjacentHTML('beforeend','<select id="sort" aria-label="Sort"><option value="">Newest first</option><option value="rate">Highest day rate</option></select><button type="button" class="filter-reset" id="filterReset" hidden>Clear filters</button>');
+  }
+  const PAGE=30; let limit=PAGE;
+  const more=document.createElement('div'); more.className='load-more';
+  more.innerHTML='<button type="button" class="button outline">Show more jobs</button>';
+  grid.after(more);
+  more.firstChild.addEventListener('click',()=>{limit+=PAGE;render();});
+
+  function current(){
+    return {q:($('search')?.value||'').toLowerCase().trim(),specialty:$('specialty')?.value||'',sub:$('subspecialty')?.value||'',state:$('state')?.value||'',type:$('type')?.value||'',sector:$('sector')?.value||''};
+  }
+  function render(){
+    const f=current();
+    const list=sorted(jobs.filter(j=>matches(j,f)),$('sort')?.value);
+    grid.innerHTML=list.slice(0,limit).map(jobCard).join('');
+    more.hidden=list.length<=limit;
+    const active=Object.values(f).some(Boolean);
+    if($('filterReset')) $('filterReset').hidden=!active;
+    if(status) status.textContent=list.length ? `${list.length} current opportunit${list.length===1?'y':'ies'}${active?' match your filters':''}` : 'No current opportunities match those filters.';
+    try{ history.replaceState(null,'',jobsUrl(f).replace('opportunities.html',location.pathname)); }catch(e){}
+  }
+  ['search','specialty','subspecialty','state','type','sector','sort'].forEach(id=>$(id)?.addEventListener('input',()=>{limit=PAGE;render();}));
+  $('filterReset')?.addEventListener('click',()=>{
+    ['search','specialty','subspecialty','state','type','sector'].forEach(id=>{ if($(id)) $(id).value=''; });
+    limit=PAGE; render();
+  });
+  render();
 }
+
+// ----- Homepage: role finder, live roles card, pay snapshot -----
+const STATE_ORDER=['NSW','VIC','QLD','WA','SA','TAS','NT','ACT'];
+const byStateOrder=(a,b)=>{const i=STATE_ORDER.indexOf(a),k=STATE_ORDER.indexOf(b);return (i<0?99:i)-(k<0?99:k)||a.localeCompare(b);};
 
 async function loadHomeJobs(){
   const grid=document.getElementById('homeJobsGrid');
   if(!grid) return;
   const status=document.getElementById('homeJobsStatus');
-  try{
-    const jobs=(await fetchJobs()).slice(0,3);
-    grid.innerHTML=jobs.map(jobCard).join('');
-    initReveals(grid);
-    if(status) status.style.display='none';
-    if(!jobs.length && status){
-      status.style.display='block';
-      status.innerHTML='No public opportunities are listed right now. <a class="text-link" href="join.html">Join the Network →</a>';
+  const jobs=await getJobs();
+  if(!jobs.length){
+    if(status) status.textContent=grid.querySelector('.job-card') ? '' : 'No public opportunities are listed right now.';
+    return;
+  }
+  const controls=document.getElementById('finderControls');
+  const statesEl=document.getElementById('finderStates');
+  const typesEl=document.getElementById('finderTypes');
+  const subSel=document.getElementById('finderSub');
+  const sortSel=document.getElementById('finderSort');
+  const allLink=document.getElementById('finderAll');
+  const f={state:'',type:'',sub:''};
+
+  if(controls && statesEl){
+    const count=(key,val)=>jobs.filter(j=>j[key]===val).length;
+    const chip=(group,val,label,n)=>`<button type="button" class="chip" data-group="${group}" data-value="${esc(val)}" aria-pressed="${val===''}">${esc(label)}${n!=null?` <small>${n}</small>`:''}</button>`;
+    statesEl.innerHTML=chip('state','','All states',jobs.length)+uniq(jobs.map(j=>j.state)).sort(byStateOrder).map(s=>chip('state',s,s,count('state',s))).join('');
+    const types=uniq(jobs.map(j=>j.type));
+    if(typesEl) typesEl.innerHTML=types.length>1 ? chip('type','','Locum and permanent')+types.map(t=>chip('type',t,t,count('type',t))).join('') : '';
+    fillSelect(subSel,jobs.map(j=>j.sub),'All sub-specialties');
+    controls.hidden=false;
+    controls.addEventListener('click',e=>{
+      const b=e.target.closest('.chip'); if(!b) return;
+      f[b.dataset.group]=b.dataset.value;
+      controls.querySelectorAll(`.chip[data-group="${b.dataset.group}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+      render();
+    });
+    subSel?.addEventListener('input',()=>{f.sub=subSel.value;render();});
+    sortSel?.addEventListener('input',render);
+  }
+  function render(){
+    const list=sorted(jobs.filter(j=>matches(j,f)),sortSel?.value);
+    grid.innerHTML=list.slice(0,6).map(jobCard).join('');
+    const kind=[f.sub,f.type&&f.type.toLowerCase()].filter(Boolean).join(' ');
+    const place=f.state?` in ${f.state}`:'';
+    const noun=n=>`${kind?kind+' ':''}role${n===1?'':'s'}${place}`;
+    if(status) status.textContent=list.length
+      ? (list.length>6?`Showing 6 of ${list.length} ${noun(list.length)}`:`${list.length} ${noun(list.length)}`)
+      : 'Nothing on the board matches that right now. Join the network and we\'ll let you know when something does.';
+    if(allLink){
+      allLink.textContent=list.length&&list.length<jobs.length ? `See all ${list.length} matching jobs` : `View all ${jobs.length} jobs`;
+      allLink.href=jobsUrl(f);
     }
-  }catch(err){
-    if(grid.querySelector('.job-card')){ if(status) status.style.display='none'; return; }
-    grid.innerHTML='';
-    if(status){
-      status.innerHTML=API_CONFIGURED
-        ? 'Current opportunities are temporarily unavailable.'
-        : 'Live opportunities will appear here once the Google Sheet connection is configured.';
-    }
+  }
+  render();
+  liveCard(jobs);
+  paySnapshot(jobs);
+}
+
+function liveCard(jobs){
+  const card=document.getElementById('liveCard');
+  if(!card) return;
+  card.querySelector('[data-live-count]').textContent=`${jobs.length} roles open right now`;
+  const slot=card.querySelector('.live-role');
+  const picks=jobs.slice(0,6); let i=0;
+  const show=()=>{
+    const m=picks[i%picks.length]; i++;
+    slot.innerHTML=`<strong>${esc(m.title)}</strong><span>${esc([m.sub||m.specialty,m.location].filter(Boolean).join(', '))}</span><span>${m.rate?`<b>${esc(prettyRate(m.rate))}</b>`:esc(m.dates)}</span>`;
+    slot.href=m.link;
+  };
+  show(); card.hidden=false;
+  if(picks.length>1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    let timer=setInterval(show,4200);
+    card.addEventListener('mouseenter',()=>clearInterval(timer));
+    card.addEventListener('mouseleave',()=>{timer=setInterval(show,4200);});
   }
 }
 
+// Median consultant locum day rate by state, worked out from the same live roles
+function paySnapshot(jobs){
+  const section=document.getElementById('paySection');
+  const bars=document.getElementById('payBars');
+  if(!section || !bars) return;
+  const junior=/registrar|trainee|medical officer|cmo|resident|junior/i;
+  const rows=jobs.filter(j=>/psychiatr/i.test(j.specialty) && !junior.test(j.title))
+    .map(j=>({state:j.state,rate:dayRate(j.rate)})).filter(r=>r.rate && r.state);
+  if(rows.length<5) return;
+  const median=xs=>{xs=[...xs].sort((a,b)=>a-b);const n=xs.length;return n%2?xs[(n-1)/2]:(xs[n/2-1]+xs[n/2])/2;};
+  const all=rows.map(r=>r.rate);
+  const lo=Math.min(...all)-150, hi=Math.max(...all)+150;
+  const pos=v=>((v-lo)/(hi-lo)*100).toFixed(1)+'%';
+  const states=uniq(rows.map(r=>r.state)).sort(byStateOrder);
+  bars.innerHTML=states.map(s=>{
+    const xs=rows.filter(r=>r.state===s).map(r=>r.rate);
+    const mn=Math.min(...xs), mx=Math.max(...xs), md=median(xs);
+    const known=STATE_ORDER.includes(s);
+    const inner=`<span class="st">${esc(s)}</span><span class="pay-track"><span class="pay-range" style="left:${pos(mn)};width:max(6px,calc(${pos(mx)} - ${pos(mn)}))"></span><span class="pay-median" style="left:${pos(md)}"></span></span><span class="val">${money(md)}<small>${xs.length} role${xs.length===1?'':'s'}</small></span>`;
+    return known ? `<a class="pay-row" href="locum-psychiatrist-jobs-${s.toLowerCase()}.html" aria-label="${esc(s)}: median ${money(md)} per day across ${xs.length} roles">${inner}</a>` : `<div class="pay-row">${inner}</div>`;
+  }).join('');
+  const set=(id,v)=>{const el=document.getElementById(id); if(el) el.textContent=v;};
+  set('payMedian',money(median(all)));
+  set('payCount',`${rows.length} consultant locum roles`);
+  set('payRange',`${money(Math.min(...all))} to ${money(Math.max(...all))}`);
+  section.hidden=false;
+}
 function setHeadTag(selector,attrs,key,value){
   let el=document.head.querySelector(selector);
   if(!el){
@@ -377,33 +509,69 @@ loadJobsPage();
 loadHomeJobs();
 loadJobDetail();
 
-// Premium smiley cursor
-const brandCursor = document.querySelector('.brand-cursor');
-if (brandCursor && window.matchMedia('(pointer:fine)').matches) {
-  let x = window.innerWidth / 2, y = window.innerHeight / 2;
-  let cx = x, cy = y;
-  const follow = () => {
-    cx += (x - cx) * 0.28;
-    cy += (y - cy) * 0.28;
-    brandCursor.style.left = cx + 'px';
-    brandCursor.style.top = cy + 'px';
-    requestAnimationFrame(follow);
+// ----- Navigation: real dropdowns + current-page marker (added here so every page gets them) -----
+(function(){
+  const menus={
+    'doctors.html':[
+      ['doctors.html','For doctors','How the network works for you'],
+      ['opportunities.html','Psychiatry jobs','Locum and permanent roles, all states'],
+      ['GPJobsBoard/','GP Jobs Board','Locum, float and permanent GP roles'],
+      ['jobs-radar.html','Jobs Radar','Roles that fit, sent to you weekly'],
+      ['locum-psychiatrist-pay-rates.html','Locum pay rates','What psychiatrists are being offered now'],
+      ['join.html','Join the Network','You don’t need to be actively looking']
+    ],
+    'organisations.html':[
+      ['organisations.html','How we help','Targeted search, quality over volume'],
+      ['psychiatry-recruitment.html','Psychiatry recruitment','Locum, permanent and leadership roles'],
+      ['gp-recruitment.html','GP recruitment','Locums, float cover and permanent GPs'],
+      ['find-a-doctor.html','Find a Doctor','Send us the brief']
+    ]
   };
-  window.addEventListener('mousemove', e => { x=e.clientX; y=e.clientY; brandCursor.style.opacity='1'; });
-  document.addEventListener('mouseleave',()=>brandCursor.style.opacity='0');
-  document.addEventListener('mouseenter',()=>brandCursor.style.opacity='1');
-  document.addEventListener('mouseover',e=>{
-    if(e.target.closest('a,button,input,select,textarea,.job-card,.journey-card,.feature-card,.insight,.step,.page-hero-media')) brandCursor.classList.add('is-hovering');
+  const here=(location.pathname.split('/').pop()||'index.html');
+  document.querySelectorAll('.desktop-nav>a').forEach(a=>{
+    const href=a.getAttribute('href');
+    if(href===here) a.classList.add('is-current');
+    const items=menus[href];
+    if(!items) return;
+    const wrap=document.createElement('div'); wrap.className='nav-item';
+    a.replaceWith(wrap); wrap.appendChild(a);
+    a.setAttribute('aria-haspopup','true');
+    wrap.insertAdjacentHTML('beforeend','<div class="nav-menu"><div class="nav-menu-inner">'+items.map(([h,t,d])=>`<a href="${h}">${t}<small>${d}</small></a>`).join('')+'</div></div>');
+    if(items.some(([h])=>h===here)) a.classList.add('is-current');
+    wrap.addEventListener('keydown',e=>{ if(e.key==='Escape'){ a.focus(); document.activeElement.blur(); } });
   });
-  document.addEventListener('mouseout',e=>{
-    if(e.target.closest('a,button,input,select,textarea,.job-card,.journey-card,.feature-card,.insight,.step,.page-hero-media')) brandCursor.classList.remove('is-hovering');
-  });
-  window.addEventListener('mousedown',()=>brandCursor.classList.add('is-clicking'));
-  window.addEventListener('mouseup',()=>brandCursor.classList.remove('is-clicking'));
-  follow();
-}
+})();
 
-// Scroll reveal — re-run on any root (e.g. after job cards load in async) so late content animates in too
+// ----- Tabs / switches: <div data-tabs="scopeId"> buttons[data-tab] show [data-panel] inside the scope -----
+document.querySelectorAll('[data-tabs]').forEach(group=>{
+  const tabs=[...group.querySelectorAll('[data-tab]')];
+  const scope=document.getElementById(group.dataset.tabs);
+  if(!scope) return;
+  const select=tab=>{
+    tabs.forEach(t=>{t.setAttribute('aria-selected',String(t===tab));t.tabIndex=t===tab?0:-1;});
+    scope.querySelectorAll('[data-panel]').forEach(p=>{p.hidden=p.dataset.panel!==tab.dataset.tab;});
+  };
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>select(t));
+    t.addEventListener('keydown',e=>{
+      if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
+      const next=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];
+      next.focus(); select(next);
+    });
+  });
+});
+
+// ----- Sideways scrollers with previous / next buttons -----
+document.querySelectorAll('[data-scroll]').forEach(btns=>{
+  const track=document.getElementById(btns.dataset.scroll);
+  if(!track) return;
+  btns.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    const step=(track.firstElementChild?.getBoundingClientRect().width||320)+20;
+    track.scrollBy({left:b.dataset.dir==='prev'?-step:step,behavior:'smooth'});
+  }));
+});
+
+// ----- Scroll reveal -----
 function initReveals(root=document){
   const els=[...root.querySelectorAll('.reveal:not(.in-view)')];
   if(!els.length) return;
@@ -412,7 +580,7 @@ function initReveals(root=document){
       entries.forEach(entry=>{
         if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target);}
       });
-    },{threshold:.12});
+    },{threshold:.08});
     els.forEach(el=>observer.observe(el));
   }else{
     els.forEach(el=>el.classList.add('in-view'));
@@ -420,35 +588,13 @@ function initReveals(root=document){
 }
 initReveals();
 
-// Nav tightens up and deepens its shadow once you've scrolled
+// ----- Header shadow once scrolled; back-to-top button -----
 const siteHeader=document.querySelector('.site-header');
 if(siteHeader){
   const onScroll=()=>siteHeader.classList.toggle('scrolled', window.scrollY>24);
   onScroll();
   window.addEventListener('scroll',onScroll,{passive:true});
 }
-
-// Cards tilt gently toward the cursor instead of sitting flat
-if(window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  document.addEventListener('mousemove',e=>{
-    const card=e.target.closest('.job-card,.feature-card,.journey-card,.insight,.step,.page-hero-media');
-    if(!card) return;
-    const r=card.getBoundingClientRect();
-    const px=(e.clientX-r.left)/r.width-0.5;
-    const py=(e.clientY-r.top)/r.height-0.5;
-    card.style.setProperty('--tilt-x',(py*-6).toFixed(2)+'deg');
-    card.style.setProperty('--tilt-y',(px*6).toFixed(2)+'deg');
-  });
-  document.addEventListener('mouseout',e=>{
-    const card=e.target.closest('.job-card,.feature-card,.journey-card,.insight,.step,.page-hero-media');
-    if(card && !card.contains(e.relatedTarget)){
-      card.style.setProperty('--tilt-x','0deg');
-      card.style.setProperty('--tilt-y','0deg');
-    }
-  });
-}
-
-// Back-to-top button — created on every page, no markup changes needed
 (function(){
   const btn=document.createElement('button');
   btn.className='back-to-top';
@@ -457,5 +603,5 @@ if(window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-r
   btn.innerHTML='&uarr;';
   btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
   document.body.appendChild(btn);
-  window.addEventListener('scroll',()=>{btn.classList.toggle('visible', window.scrollY>500);},{passive:true});
+  window.addEventListener('scroll',()=>{btn.classList.toggle('visible', window.scrollY>700);},{passive:true});
 })();

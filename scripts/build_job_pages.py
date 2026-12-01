@@ -295,9 +295,13 @@ def static_card(j, name):
     meta = " · ".join(x for x in [sub(j) or j.get("specialty"), j.get("location")] if x)
     extra = "".join(f'<div class="{c}">{e(v)}</div>' for c, v in [("job-dates", date_range(j)), ("job-rate", j.get("salaryRate"))] if v)
     pills = "".join(f'<span class="pill">{e(x)}</span>' for x in [j.get("employmentType"), j.get("sector")] if x)
-    return (f'<article class="job-card"><div class="pills">{pills}</div><h3>{e(j.get("positionTitle"))}</h3>'
+    search = " ".join(str(x or "") for x in [j.get("positionTitle"), j.get("specialty"), sub(j), j.get("location"), j.get("state")]).lower()
+    data = "".join(f' data-{k}="{e(str(v or "").strip())}"' for k, v in [
+        ("search", search), ("specialty", j.get("specialty")), ("subspecialty", sub(j)),
+        ("state", j.get("state")), ("type", j.get("employmentType")), ("sector", j.get("sector"))])
+    return (f'<article class="job-card"{data}><div class="pills">{pills}</div><h3>{e(j.get("positionTitle"))}</h3>'
             f'<p>{e(j.get("shortSummary"))}</p><div class="job-meta">{e(meta)}{extra}</div>'
-            f'<a class="text-link" href="{name}">View job →</a></article>')
+            f'<a class="text-link" href="{name}">View job</a></article>')
 
 
 # ---------------------------------------------------------------------------
