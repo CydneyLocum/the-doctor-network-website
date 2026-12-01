@@ -1,822 +1,1642 @@
 {
  "GP-0004DC": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-bentleigh-vic-0004dc.html",
+  "state": "VIC",
+  "suburb": "Bentleigh",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Bentleigh, VIC"
  },
  "GP-00959F": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-belmont-nsw-00959f.html",
+  "state": "NSW",
+  "suburb": "Belmont",
+  "summary": "DPA (MM1) \u00b7 Mixed billing",
   "title": "Permanent VR GP job in Belmont, NSW"
  },
  "GP-03DA2F": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Locum or permanent",
   "page": "gpjob-tarneit-vic-03da2f.html",
+  "state": "VIC",
+  "suburb": "Tarneit",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Locum or permanent VR GP job in Tarneit, VIC"
  },
  "GP-04E4B9": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-bullsbrook-wa-04e4b9.html",
+  "state": "WA",
+  "suburb": "Bullsbrook",
+  "summary": "DPA (MM2-7) \u00b7 Mixed billing \u00b7 Full Time",
   "title": "Permanent VR GP job in Bullsbrook, WA"
  },
  "GP-068A4A": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-mountain-creek-qld-068a4a.html",
+  "state": "QLD",
+  "suburb": "Mountain Creek",
+  "summary": "Non-DPA \u00b7 Private billing \u00b7 Part Time",
   "title": "Permanent VR GP job in Mountain Creek, QLD"
  },
  "GP-06AEAF": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-chisholm-act-06aeaf.html",
+  "state": "ACT",
+  "suburb": "Chisholm",
+  "summary": "DPA (MM1) \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Chisholm, ACT"
  },
  "GP-070381": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-para-hills-sa-070381.html",
+  "state": "SA",
+  "suburb": "Para Hills",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Para Hills, SA"
  },
  "GP-0AF270": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-waterloo-nsw-0af270.html",
+  "state": "NSW",
+  "suburb": "Waterloo",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Waterloo, NSW"
  },
  "GP-0B529F": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-kellyville-nsw-0b529f.html",
+  "state": "NSW",
+  "suburb": "Kellyville",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Kellyville, NSW"
  },
  "GP-0CE0B2": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-buderim-qld-0ce0b2.html",
+  "state": "QLD",
+  "suburb": "Buderim",
+  "summary": "DPA (MM1) \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Buderim, QLD"
  },
  "GP-0D4997": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-jerrabomberra-nsw-0d4997.html",
+  "state": "NSW",
+  "suburb": "Jerrabomberra",
+  "summary": "DPA (MM1) \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Jerrabomberra, NSW"
  },
  "GP-10DF93": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-eastgardens-nsw-10df93.html",
+  "state": "NSW",
+  "suburb": "Eastgardens",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Eastgardens, NSW"
  },
  "GP-10ECE8": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-palmerston-nt-10ece8.html",
+  "state": "NT",
+  "suburb": "Palmerston",
+  "summary": "DPA (MM2-7) \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Palmerston, NT"
  },
  "GP-110A87": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-nerang-qld-110a87.html",
+  "state": "QLD",
+  "suburb": "Nerang",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Nerang, QLD"
  },
  "GP-131A01": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-greenfields-wa-131a01.html",
+  "state": "WA",
+  "suburb": "Greenfields",
+  "summary": "DPA (MM1) \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Greenfields, WA"
  },
  "GP-13D34C": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-mooroolbark-vic-13d34c.html",
+  "state": "VIC",
+  "suburb": "Mooroolbark",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Mooroolbark, VIC"
  },
  "GP-15C125": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-seville-vic-15c125.html",
+  "state": "VIC",
+  "suburb": "Seville",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Seville, VIC"
  },
  "GP-15E18A": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-bondi-junction-nsw-15e18a.html",
+  "state": "NSW",
+  "suburb": "Bondi Junction",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Bondi Junction, NSW"
  },
  "GP-16FF69": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-prahran-vic-16ff69.html",
+  "state": "VIC",
+  "suburb": "Prahran",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Prahran, VIC"
  },
  "GP-179CD9": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-clayton-vic-179cd9.html",
+  "state": "VIC",
+  "suburb": "Clayton",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Clayton, VIC"
  },
  "GP-18509B": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-maroochydore-qld-18509b.html",
+  "state": "QLD",
+  "suburb": "Maroochydore",
+  "summary": "DPA (MM1) \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Maroochydore, QLD"
  },
  "GP-188D36": {
   "firstPublished": "2026-12-01",
+  "gp": "GP",
+  "kind": "Permanent",
   "page": "gpjob-woodridge-qld-188d36.html",
+  "state": "QLD",
+  "suburb": "Woodridge",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time",
   "title": "Permanent GP job in Woodridge, QLD"
  },
  "GP-1CCF1A": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-box-hill-vic-1ccf1a.html",
+  "state": "VIC",
+  "suburb": "Box Hill",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Box Hill, VIC"
  },
  "GP-1D6231": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-underwood-qld-1d6231.html",
+  "state": "QLD",
+  "suburb": "Underwood",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Underwood, QLD"
  },
  "GP-1E9429": {
   "firstPublished": "2026-12-01",
+  "gp": "GP",
+  "kind": "Permanent",
   "page": "gpjob-robina-qld-1e9429.html",
+  "state": "QLD",
+  "suburb": "Robina",
+  "summary": "Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent GP job in Robina, QLD"
  },
  "GP-1F2140": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-woolooware-bay-nsw-1f2140.html",
+  "state": "NSW",
+  "suburb": "Woolooware Bay",
+  "summary": "Non-DPA \u00b7 Mixed billing",
   "title": "Permanent VR GP job in Woolooware Bay, NSW"
  },
  "GP-1FD883": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-warwick-wa-1fd883.html",
+  "state": "WA",
+  "suburb": "Warwick",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Warwick, WA"
  },
  "GP-216411": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-marsden-park-nsw-216411.html",
+  "state": "NSW",
+  "suburb": "Marsden Park",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Marsden Park, NSW"
  },
  "GP-234D50": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-diamond-creek-vic-234d50.html",
+  "state": "VIC",
+  "suburb": "Diamond Creek",
+  "summary": "Non-DPA \u00b7 Private billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Diamond Creek, VIC"
  },
  "GP-267406": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-ultimo-nsw-267406.html",
+  "state": "NSW",
+  "suburb": "Ultimo",
+  "summary": "Non-DPA \u00b7 Private billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Ultimo, NSW"
  },
  "GP-282E38": {
   "firstPublished": "2026-12-01",
+  "gp": "GP",
+  "kind": "Permanent",
   "page": "gpjob-subaico-wa-282e38.html",
+  "state": "WA",
+  "suburb": "Subaico",
+  "summary": "Private billing \u00b7 Full Time / Part Time",
   "title": "Permanent GP job in Subaico, WA"
  },
  "GP-2881A9": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-kallangur-qld-2881a9.html",
+  "state": "QLD",
+  "suburb": "Kallangur",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Kallangur, QLD"
  },
  "GP-2C94FD": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-melbourne-vic-2c94fd.html",
+  "state": "VIC",
+  "suburb": "Melbourne",
+  "summary": "Non-DPA \u00b7 Private billing \u00b7 Full Time",
   "title": "Permanent VR GP job in Melbourne, VIC"
  },
  "GP-2F68F5": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-quakers-hill-nsw-2f68f5.html",
+  "state": "NSW",
+  "suburb": "Quakers Hill",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Quakers Hill, NSW"
  },
  "GP-313A90": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-dural-nsw-313a90.html",
+  "state": "NSW",
+  "suburb": "Dural",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Dural, NSW"
  },
  "GP-317E48": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-aspley-wa-317e48.html",
+  "state": "WA",
+  "suburb": "Aspley",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Aspley, WA"
  },
  "GP-34D977": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-surfers-paradise-qld-34d977.html",
+  "state": "QLD",
+  "suburb": "Surfers Paradise",
+  "summary": "DPA exempt \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Surfers Paradise, QLD"
  },
  "GP-35C47A": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-sandy-bay-tas-35c47a.html",
+  "state": "TAS",
+  "suburb": "Sandy Bay",
+  "summary": "Non-DPA \u00b7 Private billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Sandy Bay, TAS"
  },
  "GP-3BB654": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-bannockburn-qld-3bb654.html",
+  "state": "QLD",
+  "suburb": "Bannockburn",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Bannockburn, QLD"
  },
  "GP-3CB254": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-glenelg-sa-3cb254.html",
+  "state": "SA",
+  "suburb": "Glenelg",
+  "summary": "Non-DPA \u00b7 Private billing \u00b7 Part Time",
   "title": "Permanent VR GP job in Glenelg, SA"
  },
  "GP-3D0B66": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-sydney-nsw-3d0b66.html",
+  "state": "NSW",
+  "suburb": "Sydney",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Sydney, NSW"
  },
  "GP-3D3C97": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-officer-vic-3d3c97.html",
+  "state": "VIC",
+  "suburb": "Officer",
+  "summary": "Non-DPA \u00b7 Private billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Officer, VIC"
  },
  "GP-3E789F": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-dandenong-vic-3e789f.html",
+  "state": "VIC",
+  "suburb": "Dandenong",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Dandenong, VIC"
  },
  "GP-3ED861": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-kuraby-qld-3ed861.html",
+  "state": "QLD",
+  "suburb": "Kuraby",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Kuraby, QLD"
  },
  "GP-3F70B2": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-parramatta-nsw-3f70b2.html",
+  "state": "NSW",
+  "suburb": "Parramatta",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Parramatta, NSW"
  },
  "GP-40A741": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-beerwah-qld-40a741.html",
+  "state": "QLD",
+  "suburb": "Beerwah",
+  "summary": "DPA (MM2-7) \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Beerwah, QLD"
  },
  "GP-41495C": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-guildford-nsw-41495c.html",
+  "state": "NSW",
+  "suburb": "Guildford",
+  "summary": "Non-DPA \u00b7 Private billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Guildford, NSW"
  },
  "GP-417375": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-west-gosford-nsw-417375.html",
+  "state": "NSW",
+  "suburb": "West Gosford",
+  "summary": "DPA (MM1) \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in West Gosford, NSW"
  },
  "GP-45D1D4": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-ivanhoe-vic-45d1d4.html",
+  "state": "VIC",
+  "suburb": "Ivanhoe",
+  "summary": "Non-DPA \u00b7 Private billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Ivanhoe, VIC"
  },
  "GP-4616EE": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-indooroopilly-qld-4616ee.html",
+  "state": "QLD",
+  "suburb": "Indooroopilly",
+  "summary": "Non-DPA \u00b7 Private billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Indooroopilly, QLD"
  },
  "GP-48A2AD": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-essendon-vic-48a2ad.html",
+  "state": "VIC",
+  "suburb": "Essendon",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Essendon, VIC"
  },
  "GP-4A9DCB": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-st-ives-nsw-4a9dcb.html",
+  "state": "NSW",
+  "suburb": "St Ives",
+  "summary": "Non-DPA \u00b7 Private billing \u00b7 Part Time",
   "title": "Permanent VR GP job in St Ives, NSW"
  },
  "GP-4BAA15": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-wolli-creek-nsw-4baa15.html",
+  "state": "NSW",
+  "suburb": "Wolli Creek",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Wolli Creek, NSW"
  },
  "GP-4C1A8B": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-hampton-park-vic-4c1a8b.html",
+  "state": "VIC",
+  "suburb": "Hampton Park",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Hampton Park, VIC"
  },
  "GP-4ED265": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-gympie-qld-4ed265.html",
+  "state": "QLD",
+  "suburb": "Gympie",
+  "summary": "DPA (MM2-7) \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Gympie, QLD"
  },
  "GP-4F2592": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-keilor-downs-vic-4f2592.html",
+  "state": "VIC",
+  "suburb": "Keilor Downs",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Keilor Downs, VIC"
  },
  "GP-4F4304": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-prahran-vic-4f4304.html",
+  "state": "VIC",
+  "suburb": "Prahran",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Prahran, VIC"
  },
  "GP-5003D4": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-sippy-downs-qld-5003d4.html",
+  "state": "QLD",
+  "suburb": "Sippy Downs",
+  "summary": "DPA (MM1) \u00b7 Private billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Sippy Downs, QLD"
  },
  "GP-50C9DA": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-valentine-nsw-50c9da.html",
+  "state": "NSW",
+  "suburb": "Valentine",
+  "summary": "DPA (MM1) \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Valentine, NSW"
  },
  "GP-55124F": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-smithfield-qld-55124f.html",
+  "state": "QLD",
+  "suburb": "Smithfield",
+  "summary": "DPA (MM2-7) \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Smithfield, QLD"
  },
  "GP-55D9CE": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-menai-nsw-55d9ce.html",
+  "state": "NSW",
+  "suburb": "Menai",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Menai, NSW"
  },
  "GP-56CBA3": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-bentleigh-east-vic-56cba3.html",
+  "state": "VIC",
+  "suburb": "Bentleigh East",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Bentleigh East, VIC"
  },
  "GP-575CD1": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-klemzig-sa-575cd1.html",
+  "state": "SA",
+  "suburb": "Klemzig",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Klemzig, SA"
  },
  "GP-57F5DA": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-brighton-le-sands-nsw-57f5da.html",
+  "state": "NSW",
+  "suburb": "Brighton Le Sands",
+  "summary": "Non-DPA \u00b7 Mixed billing",
   "title": "Permanent VR GP job in Brighton Le Sands, NSW"
  },
  "GP-58EBE2": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-doveton-vic-58ebe2.html",
+  "state": "VIC",
+  "suburb": "Doveton.",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Doveton., VIC"
  },
  "GP-592FAE": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-wodonga-vic-592fae.html",
+  "state": "VIC",
+  "suburb": "Wodonga",
+  "summary": "DPA (MM2-7) \u00b7 Private billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Wodonga, VIC"
  },
  "GP-59861F": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-rockingham-wa-59861f.html",
+  "state": "WA",
+  "suburb": "Rockingham",
+  "summary": "DPA (MM1) \u00b7 Mixed billing \u00b7 Part Time",
   "title": "Permanent VR GP job in Rockingham, WA"
  },
  "GP-59FDF1": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-rhodes-nsw-59fdf1.html",
+  "state": "NSW",
+  "suburb": "Rhodes",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Rhodes, NSW"
  },
  "GP-5C93F6": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-nerang-qld-5c93f6.html",
+  "state": "QLD",
+  "suburb": "Nerang",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Nerang, QLD"
  },
  "GP-5D59DF": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-broken-hill-nsw-5d59df.html",
+  "state": "NSW",
+  "suburb": "Broken Hill",
+  "summary": "DPA (MM2-7) \u00b7 Bulk billing",
   "title": "Permanent VR GP job in Broken Hill, NSW"
  },
  "GP-5DC7E8": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-minyama-qld-5dc7e8.html",
+  "state": "QLD",
+  "suburb": "Minyama",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Minyama, QLD"
  },
  "GP-5DDEB6": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-brunswick-heads-nsw-5ddeb6.html",
+  "state": "NSW",
+  "suburb": "Brunswick Heads",
+  "summary": "DPA (MM2-7) \u00b7 Private billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Brunswick Heads, NSW"
  },
  "GP-603944": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-schofields-nsw-603944.html",
+  "state": "NSW",
+  "suburb": "Schofields",
+  "summary": "DPA (MM1) \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Schofields, NSW"
  },
  "GP-62B597": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-rockingham-wa-62b597.html",
+  "state": "WA",
+  "suburb": "Rockingham",
+  "summary": "DPA (MM1) \u00b7 Bulk billing",
   "title": "Permanent VR GP job in Rockingham, WA"
  },
  "GP-63DE48": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-west-lakes-sa-63de48.html",
+  "state": "SA",
+  "suburb": "West Lakes",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in West Lakes, SA"
  },
  "GP-6642C4": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-karrinyup-wa-6642c4.html",
+  "state": "WA",
+  "suburb": "Karrinyup",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Karrinyup, WA"
  },
  "GP-6AD10B": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-wallsend-nsw-6ad10b.html",
+  "state": "NSW",
+  "suburb": "Wallsend",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Wallsend, NSW"
  },
  "GP-6AEBEB": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-noosaville-qld-6aebeb.html",
+  "state": "QLD",
+  "suburb": "Noosaville",
+  "summary": "DPA (MM1) \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Noosaville, QLD"
  },
  "GP-6C8B11": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-chipping-norton-nsw-6c8b11.html",
+  "state": "NSW",
+  "suburb": "Chipping Norton",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Chipping Norton, NSW"
  },
  "GP-6EB1EA": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-armadale-wa-6eb1ea.html",
+  "state": "WA",
+  "suburb": "Armadale",
+  "summary": "DPA (MM1) \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Armadale, WA"
  },
  "GP-71EABE": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-thornleigh-nsw-71eabe.html",
+  "state": "NSW",
+  "suburb": "Thornleigh",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Thornleigh, NSW"
  },
  "GP-7309F1": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-warner-qld-7309f1.html",
+  "state": "QLD",
+  "suburb": "Warner",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Warner, QLD"
  },
  "GP-736353": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-alkimos-wa-736353.html",
+  "state": "WA",
+  "suburb": "Alkimos",
+  "summary": "DPA (MM1) \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Alkimos, WA"
  },
  "GP-739DC7": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-rochedale-south-qld-739dc7.html",
+  "state": "QLD",
+  "suburb": "Rochedale South",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Rochedale South, QLD"
  },
  "GP-74B8B6": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-lightsview-sa-74b8b6.html",
+  "state": "SA",
+  "suburb": "Lightsview",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Lightsview, SA"
  },
  "GP-757FE7": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-west-lakes-shore-sa-757fe7.html",
+  "state": "SA",
+  "suburb": "West Lakes Shore",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in West Lakes Shore, SA"
  },
  "GP-79B80B": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-redland-bay-qld-79b80b.html",
+  "state": "QLD",
+  "suburb": "Redland Bay",
+  "summary": "Non-DPA \u00b7 Private billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Redland Bay, QLD"
  },
  "GP-7C10DF": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-gilles-plains-sa-7c10df.html",
+  "state": "SA",
+  "suburb": "Gilles Plains",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Gilles Plains, SA"
  },
  "GP-7E5071": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-dayboro-qld-7e5071.html",
+  "state": "QLD",
+  "suburb": "Dayboro",
+  "summary": "DPA (MM2-7) \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Dayboro, QLD"
  },
  "GP-7F1BB0": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-delacombe-vic-7f1bb0.html",
+  "state": "VIC",
+  "suburb": "Delacombe",
+  "summary": "DPA (MM2-7) \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Delacombe, VIC"
  },
  "GP-802F38": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-maroubra-nsw-802f38.html",
+  "state": "NSW",
+  "suburb": "Maroubra",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Maroubra, NSW"
  },
  "GP-813833": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-kippa-ring-qld-813833.html",
+  "state": "QLD",
+  "suburb": "Kippa-Ring",
+  "summary": "Non-DPA \u00b7 Private billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Kippa-Ring, QLD"
  },
  "GP-8217A4": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-parramatta-park-qld-8217a4.html",
+  "state": "QLD",
+  "suburb": "Parramatta Park",
+  "summary": "DPA (MM2-7) \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Parramatta Park, QLD"
  },
  "GP-8354CB": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-morayfield-qld-8354cb.html",
+  "state": "QLD",
+  "suburb": "Morayfield",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Morayfield, QLD"
  },
  "GP-842207": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-para-hills-sa-842207.html",
+  "state": "SA",
+  "suburb": "Para Hills",
+  "summary": "DPA exempt \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Para Hills, SA"
  },
  "GP-857B2B": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-newcomb-vic-857b2b.html",
+  "state": "VIC",
+  "suburb": "Newcomb",
+  "summary": "DPA (MM1) \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Newcomb, VIC"
  },
  "GP-862AE6": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-salisbury-sa-862ae6.html",
+  "state": "SA",
+  "suburb": "Salisbury",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time",
   "title": "Permanent VR GP job in Salisbury, SA"
  },
  "GP-874A46": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-hughesdale-vic-874a46.html",
+  "state": "VIC",
+  "suburb": "Hughesdale",
+  "summary": "Non-DPA \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Hughesdale, VIC"
  },
  "GP-87F2A2": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-ringwood-vic-87f2a2.html",
+  "state": "VIC",
+  "suburb": "Ringwood",
+  "summary": "Non-DPA \u00b7 Mixed billing",
   "title": "Permanent VR GP job in Ringwood, VIC"
  },
  "GP-8A4186": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-box-hill-vic-8a4186.html",
+  "state": "VIC",
+  "suburb": "Box Hill",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Box Hill, VIC"
  },
  "GP-8BE5FC": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-narwee-nsw-8be5fc.html",
+  "state": "NSW",
+  "suburb": "Narwee",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time",
   "title": "Permanent VR GP job in Narwee, NSW"
  },
  "GP-8D8C8E": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Locum or permanent",
   "page": "gpjob-smithfield-nsw-8d8c8e.html",
+  "state": "NSW",
+  "suburb": "Smithfield",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Locum or permanent VR GP job in Smithfield, NSW"
  },
  "GP-9003B0": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-thomastown-vic-9003b0.html",
+  "state": "VIC",
+  "suburb": "Thomastown",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time",
   "title": "Permanent VR GP job in Thomastown, VIC"
  },
  "GP-9014CC": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-weston-act-9014cc.html",
+  "state": "ACT",
+  "suburb": "Weston",
+  "summary": "DPA (MM1) \u00b7 Mixed billing \u00b7 Full Time",
   "title": "Permanent VR GP job in Weston, ACT"
  },
  "GP-909A75": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-kingsgrove-nsw-909a75.html",
+  "state": "NSW",
+  "suburb": "Kingsgrove",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Kingsgrove, NSW"
  },
  "GP-9125E7": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-auburn-nsw-9125e7.html",
+  "state": "NSW",
+  "suburb": "Auburn",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Auburn, NSW"
  },
  "GP-9424BE": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-peppermint-grove-wa-9424be.html",
+  "state": "WA",
+  "suburb": "Peppermint Grove",
+  "summary": "DPA (MM1) \u00b7 Private billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Peppermint Grove, WA"
  },
  "GP-950308": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-nerang-qld-950308.html",
+  "state": "QLD",
+  "suburb": "Nerang",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Nerang, QLD"
  },
  "GP-97528C": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-warilla-nsw-97528c.html",
+  "state": "NSW",
+  "suburb": "Warilla",
+  "summary": "DPA (MM1) \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Warilla, NSW"
  },
  "GP-A046EC": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-sippy-downs-qld-a046ec.html",
+  "state": "QLD",
+  "suburb": "Sippy Downs",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Sippy Downs, QLD"
  },
  "GP-A170D6": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-st-kilda-vic-a170d6.html",
+  "state": "VIC",
+  "suburb": "St Kilda",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in St Kilda, VIC"
  },
  "GP-A17925": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-inglewood-wa-a17925.html",
+  "state": "WA",
+  "suburb": "Inglewood",
+  "summary": "Non-DPA \u00b7 Private billing \u00b7 Part Time",
   "title": "Permanent VR GP job in Inglewood, WA"
  },
  "GP-A204A4": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-wynn-vale-sa-a204a4.html",
+  "state": "SA",
+  "suburb": "Wynn Vale",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Wynn Vale, SA"
  },
  "GP-A4ED98": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-redfern-nsw-a4ed98.html",
+  "state": "NSW",
+  "suburb": "Redfern",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Redfern, NSW"
  },
  "GP-A51860": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-melbourne-vic-a51860.html",
+  "state": "VIC",
+  "suburb": "Melbourne",
+  "summary": "DPA (MM1) \u00b7 Private billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Melbourne, VIC"
  },
  "GP-A8CD16": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-craigieburn-vic-a8cd16.html",
+  "state": "VIC",
+  "suburb": "Craigieburn",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Craigieburn, VIC"
  },
  "GP-A99744": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-marsden-qld-a99744.html",
+  "state": "QLD",
+  "suburb": "Marsden",
+  "summary": "Non-DPA \u00b7 Bulk billing",
   "title": "Permanent VR GP job in Marsden, QLD"
  },
  "GP-A9C45C": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-narre-warren-south-vic-a9c45c.html",
+  "state": "VIC",
+  "suburb": "Narre Warren South",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Narre Warren South, VIC"
  },
  "GP-ADE3DE": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-adelaide-sa-ade3de.html",
+  "state": "SA",
+  "suburb": "Adelaide",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Adelaide, SA"
  },
  "GP-AED54D": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-endeavour-hills-vic-aed54d.html",
+  "state": "VIC",
+  "suburb": "Endeavour Hills",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Endeavour Hills, VIC"
  },
  "GP-B0FA36": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-condobolin-nsw-b0fa36.html",
+  "state": "NSW",
+  "suburb": "Condobolin",
+  "summary": "DPA (MM2-7) \u00b7 Bulk billing",
   "title": "Permanent VR GP job in Condobolin, NSW"
  },
  "GP-B19CD4": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-para-hills-west-sa-b19cd4.html",
+  "state": "SA",
+  "suburb": "Para Hills West",
+  "summary": "DPA exempt \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Para Hills West, SA"
  },
  "GP-B2B629": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-cranbourne-west-vic-b2b629.html",
+  "state": "VIC",
+  "suburb": "Cranbourne West",
+  "summary": "Non-DPA \u00b7 Bulk / mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Cranbourne West, VIC"
  },
  "GP-B466A1": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-north-lakes-qld-b466a1.html",
+  "state": "QLD",
+  "suburb": "North Lakes",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in North Lakes, QLD"
  },
  "GP-B72A33": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-ivanhoe-vic-b72a33.html",
+  "state": "VIC",
+  "suburb": "Ivanhoe",
+  "summary": "Non-DPA \u00b7 Private billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Ivanhoe, VIC"
  },
  "GP-BBA265": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Locum or permanent",
   "page": "gpjob-huntfield-heights-sa-bba265.html",
+  "state": "SA",
+  "suburb": "Huntfield Heights",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Locum or permanent VR GP job in Huntfield Heights, SA"
  },
  "GP-BCB4DF": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-eglinton-wa-bcb4df.html",
+  "state": "WA",
+  "suburb": "Eglinton",
+  "summary": "Private billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Eglinton, WA"
  },
  "GP-BE17F1": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-matraville-nsw-be17f1.html",
+  "state": "NSW",
+  "suburb": "Matraville",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Matraville, NSW"
  },
  "GP-BF8FBC": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-balwyn-vic-bf8fbc.html",
+  "state": "VIC",
+  "suburb": "Balwyn",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Balwyn, VIC"
  },
  "GP-BFFDC7": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-dandenong-tas-bffdc7.html",
+  "state": "TAS",
+  "suburb": "Dandenong",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Dandenong, TAS"
  },
  "GP-C0F5A8": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-windaroo-qld-c0f5a8.html",
+  "state": "QLD",
+  "suburb": "Windaroo",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Windaroo, QLD"
  },
  "GP-C11C58": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-altona-north-vic-c11c58.html",
+  "state": "VIC",
+  "suburb": "Altona North",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Altona North, VIC"
  },
  "GP-C20293": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-coogee-nsw-c20293.html",
+  "state": "NSW",
+  "suburb": "Coogee",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Coogee, NSW"
  },
  "GP-C22E6D": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-pakenham-vic-c22e6d.html",
+  "state": "VIC",
+  "suburb": "Pakenham",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Pakenham, VIC"
  },
  "GP-C413DE": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-pakenham-vic-c413de.html",
+  "state": "VIC",
+  "suburb": "Pakenham",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time",
   "title": "Permanent VR GP job in Pakenham, VIC"
  },
  "GP-C5455D": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-helensvale-qld-c5455d.html",
+  "state": "QLD",
+  "suburb": "Helensvale",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Helensvale, QLD"
  },
  "GP-C5FA7E": {
   "firstPublished": "2026-12-01",
+  "gp": "VR or non-VR GP",
+  "kind": "Permanent",
   "page": "gpjob-prestons-nsw-c5fa7e.html",
+  "state": "NSW",
+  "suburb": "Prestons",
+  "summary": "DPA exempt \u00b7 Bulk billing",
   "title": "Permanent VR or non-VR GP job in Prestons, NSW"
  },
  "GP-C7272B": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-broadmeadows-vic-c7272b.html",
+  "state": "VIC",
+  "suburb": "Broadmeadows",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Broadmeadows, VIC"
  },
  "GP-CBBFE9": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Locum or permanent",
   "page": "gpjob-goulburn-nsw-cbbfe9.html",
+  "state": "NSW",
+  "suburb": "Goulburn",
+  "summary": "DPA (MM2-7) \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Locum or permanent VR GP job in Goulburn, NSW"
  },
  "GP-CDFCED": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-ringwood-east-vic-cdfced.html",
+  "state": "VIC",
+  "suburb": "Ringwood East",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Ringwood East, VIC"
  },
  "GP-D0DB41": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-quakers-hill-nsw-d0db41.html",
+  "state": "NSW",
+  "suburb": "Quakers Hill",
+  "summary": "Non-DPA \u00b7 Bulk billing",
   "title": "Permanent VR GP job in Quakers Hill, NSW"
  },
  "GP-D21CB4": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-belconnen-act-d21cb4.html",
+  "state": "ACT",
+  "suburb": "Belconnen",
+  "summary": "DPA (MM1) \u00b7 Mixed billing \u00b7 Full Time",
   "title": "Permanent VR GP job in Belconnen, ACT"
  },
  "GP-D4702A": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-erina-nsw-d4702a.html",
+  "state": "NSW",
+  "suburb": "Erina",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Erina, NSW"
  },
  "GP-D63CA0": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-suhterland-nsw-d63ca0.html",
+  "state": "NSW",
+  "suburb": "Suhterland",
+  "summary": "Non-DPA \u00b7 Mixed billing",
   "title": "Permanent VR GP job in Suhterland, NSW"
  },
  "GP-D775D4": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-angle-prk-sa-d775d4.html",
+  "state": "SA",
+  "suburb": "Angle Prk",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Angle Prk, SA"
  },
  "GP-D78C0A": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-haberfield-nsw-d78c0a.html",
+  "state": "NSW",
+  "suburb": "Haberfield",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Haberfield, NSW"
  },
  "GP-D9D30D": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-bondi-junction-nsw-d9d30d.html",
+  "state": "NSW",
+  "suburb": "Bondi Junction",
+  "summary": "Non-DPA \u00b7 Private billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Bondi Junction, NSW"
  },
  "GP-DF9A4A": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-erina-nsw-df9a4a.html",
+  "state": "NSW",
+  "suburb": "Erina",
+  "summary": "DPA (MM1) \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Erina, NSW"
  },
  "GP-E2B9A2": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-glengowrie-sa-e2b9a2.html",
+  "state": "SA",
+  "suburb": "Glengowrie",
+  "summary": "Non-DPA \u00b7 Negotiable billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Glengowrie, SA"
  },
  "GP-E38E53": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-kingsgrove-nsw-e38e53.html",
+  "state": "NSW",
+  "suburb": "Kingsgrove",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Kingsgrove, NSW"
  },
  "GP-E3C300": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-derrimut-vic-e3c300.html",
+  "state": "VIC",
+  "suburb": "Derrimut",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Derrimut, VIC"
  },
  "GP-E60330": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-regents-park-qld-e60330.html",
+  "state": "QLD",
+  "suburb": "Regents Park",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Regents Park, QLD"
  },
  "GP-E7E977": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-frankston-south-vic-e7e977.html",
+  "state": "VIC",
+  "suburb": "Frankston South",
+  "summary": "DPA (MM1) \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Frankston South, VIC"
  },
  "GP-EA109C": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-ivanhoe-vic-ea109c.html",
+  "state": "VIC",
+  "suburb": "Ivanhoe",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Ivanhoe, VIC"
  },
  "GP-EF6F3B": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Locum or permanent",
   "page": "gpjob-henley-beach-sa-ef6f3b.html",
+  "state": "SA",
+  "suburb": "Henley Beach",
+  "summary": "Non-DPA \u00b7 Private billing \u00b7 Full Time / Part Time",
   "title": "Locum or permanent VR GP job in Henley Beach, SA"
  },
  "GP-EF8902": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-chipping-norton-nsw-ef8902.html",
+  "state": "NSW",
+  "suburb": "Chipping Norton",
+  "summary": "Non-DPA \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Chipping Norton, NSW"
  },
  "GP-EFB960": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-hope-island-qld-efb960.html",
+  "state": "QLD",
+  "suburb": "Hope Island",
+  "summary": "Non-DPA \u00b7 Full Time",
   "title": "Permanent VR GP job in Hope Island, QLD"
  },
  "GP-F18FAC": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-balaclava-vic-f18fac.html",
+  "state": "VIC",
+  "suburb": "Balaclava",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Balaclava, VIC"
  },
  "GP-F29DC3": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-diamond-creek-vic-f29dc3.html",
+  "state": "VIC",
+  "suburb": "Diamond Creek",
+  "summary": "Non-DPA \u00b7 Private billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Diamond Creek, VIC"
  },
  "GP-F363A9": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-caringbah-nsw-f363a9.html",
+  "state": "NSW",
+  "suburb": "Caringbah",
+  "summary": "Non-DPA \u00b7 Private billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Caringbah, NSW"
  },
  "GP-F397E4": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-scottsdale-tas-f397e4.html",
+  "state": "TAS",
+  "suburb": "Scottsdale",
+  "summary": "DPA (MM2-7) \u00b7 Bulk billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Scottsdale, TAS"
  },
  "GP-F9D54B": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-bacchus-marsh-vic-f9d54b.html",
+  "state": "VIC",
+  "suburb": "Bacchus Marsh",
+  "summary": "DPA (MM2-7) \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Bacchus Marsh, VIC"
  },
  "GP-FBFE1D": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-queanbeyan-nsw-fbfe1d.html",
+  "state": "NSW",
+  "suburb": "Queanbeyan",
+  "summary": "DPA (MM1) \u00b7 Mixed billing \u00b7 Full Time",
   "title": "Permanent VR GP job in Queanbeyan, NSW"
  },
  "GP-FD4213": {
   "firstPublished": "2026-12-01",
+  "gp": "VR GP",
+  "kind": "Permanent",
   "page": "gpjob-grange-sa-fd4213.html",
+  "state": "SA",
+  "suburb": "Grange",
+  "summary": "Non-DPA \u00b7 Mixed billing \u00b7 Full Time / Part Time",
   "title": "Permanent VR GP job in Grange, SA"
  }
 }
