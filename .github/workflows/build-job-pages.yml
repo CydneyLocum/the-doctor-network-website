@@ -34,7 +34,12 @@ jobs:
         run: |
           git config user.name "TDN job page builder"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A job-*.html job-pages.json sitemap.xml opportunities.html index.html psychiatry-recruitment.html locum-psychiatrist-*.html *-psychiatry-jobs.html *neuropsychiatry-jobs.html
+          # quoted so git matches the patterns itself (this also picks up removed pages); a pattern with no files is skipped
+          for p in 'job-*.html' job-pages.json sitemap.xml opportunities.html index.html psychiatry-recruitment.html \
+                   'locum-psychiatrist-*.html' '*-psychiatry-jobs.html' '*neuropsychiatry-jobs.html' \
+                   'gpjob-*.html' 'gp-jobs-*.html' gp-job-pages.json gp-recruitment.html; do
+            git add -A -- "$p" 2>/dev/null || echo "nothing for $p"
+          done
           if git diff --cached --quiet; then
             echo "No job changes."
           else

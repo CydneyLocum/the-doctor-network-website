@@ -523,6 +523,278 @@ def replace_between(text, start, end, inner):
     return text[:a] + inner + text[b:]
 
 
+# ---------------------------------------------------------------------------
+# GP jobs: read the same 13 public Google Sheets the GP Jobs Board uses and give
+# every "Hiring" role its own page (gpjob-*.html), plus a page per state
+# (gp-jobs-<state>.html). Practice names are never shown on these pages.
+# ---------------------------------------------------------------------------
+import csv
+import hashlib
+import io
+
+GP_MANIFEST = "gp-job-pages.json"
+GP_STATES = [("NSW", "New South Wales"), ("VIC", "Victoria"), ("QLD", "Queensland"), ("WA", "Western Australia"),
+             ("SA", "South Australia"), ("TAS", "Tasmania"), ("ACT", "the ACT"), ("NT", "the Northern Territory")]
+GP_STATE_INTRO = {
+    "NSW": "GP roles across New South Wales, from Sydney and the Central Coast to the Hunter, Illawarra and regional towns, including DPA locations.",
+    "VIC": "GP roles across Victoria, from Melbourne's suburbs to Geelong, Ballarat, Bendigo, Gippsland and regional towns, including DPA locations.",
+    "QLD": "GP roles across Queensland, from Brisbane and the Gold and Sunshine Coasts to regional centres and rural towns, including DPA locations.",
+    "WA": "GP roles across Western Australia, from Perth's suburbs to the South West and regional WA, including DPA locations.",
+    "SA": "GP roles across South Australia, from Adelaide's suburbs to regional towns, including DPA locations.",
+    "TAS": "GP roles across Tasmania, in Hobart, Launceston, the north-west coast and smaller towns, including DPA locations.",
+    "ACT": "GP roles in Canberra and the surrounding region.",
+    "NT": "GP roles in Darwin, Alice Springs and the wider Northern Territory.",
+}
+
+
+def gp_state_page(code):
+    return f"gp-jobs-{code.lower()}.html"
+
+
+def gp_sheet_ids():
+    m = re.search(r"const SHEET_IDS\s*=\s*\[(.*?)\];", read("GPJobsBoard/index.html"), re.S)
+    return re.findall(r"'([A-Za-z0-9_-]{20,})'", m.group(1)) if m else []
+
+
+def fetch_gp_rows():
+    """All rows from every GP sheet, or None if any sheet couldn't be read (so nothing gets removed by mistake)."""
+    test = os.environ.get("GP_TEST_CSV")
+    texts = []
+    if test:
+        texts = [open(test, encoding="utf-8").read()]
+    else:
+        ids = gp_sheet_ids()
+        if not ids:
+            print("GP: no sheet IDs found in GPJobsBoard/index.html, skipping GP pages")
+            return None
+        for sid in ids:
+            url = f"https://docs.google.com/spreadsheets/d/{sid}/gviz/tq?tqx=out:csv&gid=0"
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "TDN-job-page-builder"})
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    t = r.read().decode("utf-8")
+            except Exception as ex:  # noqa: BLE001
+                print(f"GP: could not read sheet {sid[:8]}… ({ex}), skipping GP pages this run")
+                return None
+            if re.match(r"^\s*<(!DOCTYPE|html)", t, re.I):
+                print(f"GP: sheet {sid[:8]}… is not shared publicly, skipping GP pages this run")
+                return None
+            texts.append(t)
+    rows = []
+    for t in texts:
+        for i, cols in enumerate(csv.reader(io.StringIO(t))):
+            if i == 0 and cols and cols[0].strip().lower() == "states":
+                continue
+            if any(c.strip() for c in cols):
+                rows.append(cols + [""] * (13 - len(cols)))
+    return rows
+
+
+def _low(v):
+    return str(v or "").strip().lower()
+
+
+def gp_record(cols):
+    state_raw, practice, suburb_raw, gptype, dpa, start, perm, billing, billing_pct, pay, offer, vac, updated = [str(c or "").strip() for c in cols[:13]]
+    if not practice and not suburb_raw:
+        return None
+    state = state_raw.upper() if state_raw.upper() in {c for c, _ in GP_STATES} else ""
+    m = re.search(r"(\d{4})(?!.*\d{4})", suburb_raw)
+    postcode = m.group(1) if m else ""
+    suburb = suburb_raw.replace(postcode, "") if postcode else suburb_raw
+    suburb = re.sub(r"\b(NSW|VIC|QLD|WA|SA|TAS|ACT|NT)\b\.?", "", suburb, flags=re.I)
+    suburb = re.sub(r"\s+[A-Za-z]$", "", re.sub(r"^[,\s]+|[,\s]+$", "", suburb)).strip()
+    v = _low(vac)
+    if "no vacancy" in v or "closed" in v or "filled" in v:
+        status = "No Vacancy"
+    elif "hiring" in v or "open" in v:
+        status = "Hiring"
+    else:
+        status = "Will Update Soon"
+    lowg = _low(gptype)
+    gp_label = "VR or non-VR GP" if ("non-vr" in lowg or "non vr" in lowg) and "vr" in lowg.replace("non-vr", "").replace("non vr", "") \
+        else ("VR GP" if "vr" in lowg else "GP")
+    lowd = _low(dpa)
+    dpa_label = ("DPA exempt" if "exempt" in lowd else "DPA (MM1)" if "mm1" in lowd else
+                 "DPA (MM2-7)" if re.search(r"mm[2-7]", lowd) else "Non-DPA" if "nondpa" in lowd.replace(" ", "").replace("-", "") else "")
+    km = re.search(r"locum\s+or\s+perm[a-z]*\s*[:?\-–]?\s*([^\n]{0,40})", offer, re.I)
+    kv = _low(km.group(1)) if km else ""
+    if "both" in kv or ("locum" in kv and "perm" in kv):
+        kind = "Locum or permanent"
+    elif kv.startswith("locum"):
+        kind = "Locum"
+    else:
+        kind = "Permanent"
+    billing = re.sub(r"\s*billing$", "", billing, flags=re.I)
+    billing = billing[:1].upper() + billing[1:].lower() if billing else ""
+    if suburb.isupper() or suburb.islower():
+        suburb = suburb.title()
+    sm = re.match(r"^(\d{4}-\d{2}-\d{2})", start)
+    if sm:
+        start = dt.date.fromisoformat(sm.group(1)).strftime("%-d %b %Y") if sm.group(1) >= TODAY else "ASAP"
+    # never show the practice: remove its name (and contact details, just in case) from the free-text details
+    details = offer
+    if practice:
+        details = re.sub(re.escape(practice), "the practice", details, flags=re.I)
+    details = re.sub(r"\S+@\S+|https?://\S+|www\.\S+|(\+61|\b0)[\d\s]{8,}", "", details)
+    key = hashlib.sha1(f"{state}|{practice.lower()}|{suburb.lower()}".encode()).hexdigest()[:6]
+    return {"ref": f"GP-{key.upper()}", "key": key, "state": state, "suburb": suburb or "Regional", "postcode": postcode,
+            "gp": gp_label, "dpa": dpa_label, "start": start, "hours": perm, "billing": billing, "billingPct": billing_pct,
+            "pay": (pay[:1].upper() + pay[1:]) if _low(pay) not in ("", "none", "n/a", "na", "not specified", "-") else "", "details": details.strip(),
+            "status": status, "kind": kind}
+
+
+def gp_page_name(g):
+    return f"gpjob-{slugify(g['suburb'])}-{g['state'].lower() or 'au'}-{g['key']}.html"
+
+
+def gp_where(g):
+    return ", ".join(x for x in [g["suburb"], g["state"]] if x)
+
+
+def gp_title(g):
+    return f"{g['kind']} {g['gp']} job in {gp_where(g)}"
+
+
+def gp_schema(g, url, posted):
+    hours = _low(g["hours"])
+    emp = [] if g["kind"] == "Locum" else ((["FULL_TIME"] if "full" in hours else []) + (["PART_TIME"] if "part" in hours else []) or ["FULL_TIME"])
+    if "Locum" in g["kind"]:
+        emp += ["TEMPORARY"]
+    desc = "".join(f"<p>{para(x)}</p>" for x in [
+        f"{g['kind']} {g['gp']} role in {gp_where(g)}, recruited by The Doctor Network.",
+        " · ".join(x for x in [g["dpa"], g["billing"] and f"{g['billing']} billing", g["billingPct"] and f"{g['billingPct']} of billings",
+                               g["pay"], g["hours"]] if x and x != "Not specified"),
+        g["details"]] if x)
+    s = {"@context": "https://schema.org", "@type": "JobPosting", "title": f"General Practitioner ({g['gp']})", "description": desc,
+         "datePosted": posted, "validThrough": valid_through({}) + "T23:59:59+10:00",
+         "identifier": {"@type": "PropertyValue", "name": "The Doctor Network", "value": g["ref"]},
+         "hiringOrganization": {"@type": "Organization", "name": "The Doctor Network", "sameAs": SITE + "/", "logo": SITE + "/assets/logo-square.png"},
+         "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": g["suburb"], "addressRegion": g["state"],
+                                                      "postalCode": g["postcode"], "addressCountry": "AU"}},
+         "employmentType": emp, "occupationalCategory": "General Practice", "directApply": True, "url": url}
+    if not g["postcode"]:
+        del s["jobLocation"]["address"]["postalCode"]
+    sal = salary(g["pay"])
+    if sal:
+        s["baseSalary"] = sal
+    return s
+
+
+def build_gp_page(template, g, name, posted):
+    url = f"{SITE}/{name}"
+    title = gp_title(g)
+    desc = re.sub(r"\s+", " ", f"{g['kind']} {g['gp']} job in {gp_where(g)}. "
+                  + " ".join(x for x in [g["dpa"], g["billing"] and f"{g['billing']} billing.", g["pay"]] if x)
+                  + " Enquire confidentially with The Doctor Network.").strip()[:158]
+    pills = "".join(f'<span class="pill">{e(x)}</span>' for x in [g["kind"], g["gp"], g["dpa"], g["billing"] and f"{g['billing']} billing"] if x and x != "Not specified")
+    facts = [("Location", gp_where(g) + (f" {g['postcode']}" if g["postcode"] else "")), ("GP type", g["gp"]), ("DPA status", g["dpa"]),
+             ("Billing", " · ".join(x for x in [g["billing"], g["billingPct"] and f"{g['billingPct']} of billings"] if x and x != "Not specified")),
+             ("Rate", g["pay"]), ("Hours", g["hours"]), ("Start", g["start"])]
+    facts_html = "".join(f"<li><strong>{lbl}:</strong> {e(v)}</li>" for lbl, v in facts if v and v != "Not specified")
+    body = [f'<ul class="job-facts">{facts_html}</ul>']
+    if g["details"]:
+        body.append(f"<h2>About the role</h2><p>{para(g['details'])}</p>")
+    body.append("<p>We don't name practices publicly. Send an enquiry and we'll share the full details in a confidential conversation.</p>")
+    if g["state"]:
+        body.append(f'<p class="job-more"><a class="text-link" href="{gp_state_page(g["state"])}">More GP jobs in {g["state"]} →</a><br>'
+                    f'<a class="text-link" href="GPJobsBoard/">Browse the full GP Jobs Board →</a></p>')
+    body.append('<p class="job-back"><a class="text-link" href="opportunities.html">← See all current jobs</a></p>')
+    main = (f'<section class="page-hero"><div class="shell"><div class="kicker">GP job · {e(g["state"] or "Australia")}</div>'
+            f'<h1>{e(g["gp"])} – {e(gp_where(g))}</h1><p>{e(g["kind"])} general practice role'
+            + (f", {e(g['billing'].lower())} billing" if g["billing"] and g["billing"] != "Not specified" else "")
+            + (f", {e(g['pay'])}" if g["pay"] else "") + f'.</p><div class="pills">{pills}</div>'
+            f'<div class="hero-actions"><a class="button coral" href="#enquire">Enquire about this role →</a></div></div></section>'
+            f'<section class="section"><div class="shell content-grid"><article class="job-body">{"".join(body)}</article><aside id="enquire">FORM</aside></div></section>')
+    form = re.search(r'<form class="form-card demo-form" data-form-type="job_enquiry">.*?</form>', template, re.S).group(0)
+    form = form.replace('id="enquiryJobId">', f'value="{e(g["ref"])}">').replace('id="enquiryJobTitle">', f'value="{e(title)}">')
+    main = main.replace("FORM", form)
+    h = set_head(template, f"{title} | The Doctor Network", desc, url)
+    h = re.sub(r"<main>.*?</main>", lambda m: "<main>" + main + "</main>", h, count=1, flags=re.S)
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "GP jobs", "item": SITE + "/GPJobsBoard/"},
+        {"@type": "ListItem", "position": 3, "name": title, "item": url}]}
+    ld = ('<script type="application/ld+json">' + json.dumps(gp_schema(g, url, posted), ensure_ascii=False) + "</script>"
+          '<script type="application/ld+json">' + json.dumps(crumbs, ensure_ascii=False) + "</script>")
+    return h.replace("</head>", ld + "</head>", 1)
+
+
+def gp_card(g, name):
+    meta = " · ".join(x for x in [g["dpa"], g["billing"] and g["billing"] != "Not specified" and f"{g['billing']} billing", g["hours"] if g["hours"] != "Not specified" else ""] if x)
+    rate = f'<div class="job-rate">{e(g["pay"])}</div>' if g["pay"] else ""
+    return (f'<article class="job-card" data-state="{e(g["state"])}" data-specialty="General Practice" data-type="{e(g["kind"])}">'
+            f'<div class="pills"><span class="pill">{e(g["kind"])}</span><span class="pill">{e(g["gp"])}</span></div>'
+            f'<h3>GP – {e(gp_where(g))}</h3><div class="job-meta">{e(meta)}{rate}</div>'
+            f'<a class="text-link" href="{name}">View job</a></article>')
+
+
+def gp_links_html():
+    st = "".join(f'<a class="pill hub-link" href="{gp_state_page(c)}">{c}</a>' for c, _ in GP_STATES)
+    return (f'<div class="hub-browse"><p><strong>GP jobs by state:</strong></p><div class="spec-pills">{st}</div>'
+            f'<p style="margin-top:18px"><a class="text-link" href="GPJobsBoard/">Browse the full GP Jobs Board →</a></p></div>')
+
+
+def build_gp(hub_template, job_template):
+    rows = fetch_gp_rows()
+    if rows is None:
+        return None
+    try:
+        manifest = json.loads(read(GP_MANIFEST))
+    except (FileNotFoundError, ValueError):
+        manifest = {}
+    recs = [r for r in (gp_record(c) for c in rows) if r and r["status"] == "Hiring" and r["state"]]
+    new_manifest, written, by_state = {}, set(), {}
+    for g in recs:
+        name = gp_page_name(g)
+        if name in written:  # same practice and suburb listed twice: keep the first
+            continue
+        first = (manifest.get(g["ref"]) or {}).get("firstPublished") or TODAY
+        write(name, build_gp_page(job_template, g, name, first))
+        written.add(name)
+        new_manifest[g["ref"]] = {"page": name, "title": gp_title(g), "firstPublished": first}
+        by_state.setdefault(g["state"], []).append((g, name))
+    for f in sorted(os.listdir(ROOT)):
+        if re.match(r"^gpjob-[a-z0-9-]+\.html$", f) and f not in written:
+            os.remove(path(f))
+            print("removed", f)
+    write(GP_MANIFEST, json.dumps(new_manifest, indent=1, sort_keys=True) + "\n")
+
+    hubs = []
+    for code, name in GP_STATES:
+        fname = gp_state_page(code)
+        mine = by_state.get(code, [])
+        n = len(mine)
+        grid = ('<div class="jobs-grid">' + "".join(gp_card(g, p) for g, p in mine) + "</div>") if mine else (
+            f'<p class="hub-empty">There are no GP roles live in {name} right now. '
+            '<a class="text-link" href="join.html">Join the Network</a> and we\'ll let you know when something suitable comes up.</p>')
+        dpa_n = sum(1 for g, _ in mine if g["dpa"].startswith("DPA"))
+        count = (f"<p><strong>{n} GP role{'s' if n != 1 else ''} hiring in {code}</strong>"
+                 + (f", {dpa_n} in DPA locations" if dpa_n else "") + ".</p>") if n else ""
+        others = "".join(f'<a class="pill hub-link" href="{gp_state_page(c)}">{c}</a>' for c, _ in GP_STATES if c != code)
+        body = (f'<section class="section"><div class="shell">{count}{grid}</div></section>'
+                f'<section class="section white"><div class="shell"><div class="section-heading"><div class="kicker">Browse</div>'
+                f'<h2>GP jobs in other states.</h2></div><div class="spec-pills">{others}</div>'
+                f'<p style="margin-top:18px"><a class="text-link" href="GPJobsBoard/">Browse the full GP Jobs Board →</a> · '
+                f'<a class="text-link" href="gp-recruitment.html">GP recruitment</a></p></div></section>')
+        title = f"GP Jobs {code} | Locum and Permanent GP Jobs in {name.replace('the ', '')} | The Doctor Network"
+        desc = ((f"{n} GP jobs hiring now in {name}. " if n else f"GP jobs in {name}. ")
+                + "VR and DPA roles, billing splits and rates listed. Enquire confidentially.")[:158]
+        write(fname, hub_shell(hub_template, fname, title, desc, f"GP jobs · {code}", f"GP jobs in {name}",
+                               e(GP_STATE_INTRO[code]), body, f"GP jobs {code}"))
+        hubs.append(fname)
+
+    write("gp-recruitment.html", replace_between(read("gp-recruitment.html"), "<!--GPHUBS:START-->", "<!--GPHUBS:END-->", gp_links_html()))
+    sm = read("sitemap.xml")
+    if "<!--GPJOBS:START-->" not in sm:
+        sm = sm.replace("</urlset>", "<!--GPJOBS:START--><!--GPJOBS:END-->\n</urlset>")
+    entries = "".join(f"<url><loc>{SITE}/{f}</loc><lastmod>{TODAY}</lastmod><priority>0.7</priority></url>\n" for f in hubs)
+    entries += "".join(f"<url><loc>{SITE}/{v['page']}</loc><lastmod>{v['firstPublished']}</lastmod><priority>0.6</priority></url>\n"
+                       for v in new_manifest.values())
+    write("sitemap.xml", replace_between(sm, "<!--GPJOBS:START-->", "<!--GPJOBS:END-->", "\n" + entries))
+    return len(new_manifest), len(hubs)
+
+
 def main():
     jobs = fetch_jobs()
     try:
@@ -579,6 +851,10 @@ def main():
     hub_entries = "".join(f"<url><loc>{SITE}/{f}</loc><lastmod>{TODAY}</lastmod><priority>0.8</priority></url>\n" for f in hubs)
     write("sitemap.xml", replace_between(sm, "<!--HUBS:START-->", "<!--HUBS:END-->", "\n" + hub_entries))
     print(f"built {len(new_manifest)} job page(s) and {len(hubs)} hub page(s)")
+
+    gp = build_gp(hub_template, template)
+    if gp:
+        print(f"built {gp[0]} GP job page(s) and {gp[1]} GP state page(s)")
 
 
 if __name__ == "__main__":
