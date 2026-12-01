@@ -752,7 +752,10 @@ def build_gp(hub_template, job_template):
         first = (manifest.get(g["ref"]) or {}).get("firstPublished") or TODAY
         write(name, build_gp_page(job_template, g, name, first))
         written.add(name)
-        new_manifest[g["ref"]] = {"page": name, "title": gp_title(g), "firstPublished": first}
+        new_manifest[g["ref"]] = {"page": name, "title": gp_title(g), "firstPublished": first,
+                                  # fields the Jobs page and homepage finder use to list GP roles as filterable tiles
+                                  "state": g["state"], "suburb": g["suburb"], "kind": g["kind"], "gp": g["gp"],
+                                  "summary": " · ".join(x for x in [g["dpa"], g["billing"] and f"{g['billing']} billing", g["hours"]] if x and x != "Not specified")}
         by_state.setdefault(g["state"], []).append((g, name))
     for f in sorted(os.listdir(ROOT)):
         if re.match(r"^gpjob-[a-z0-9-]+\.html$", f) and f not in written:

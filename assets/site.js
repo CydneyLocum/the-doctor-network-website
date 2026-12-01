@@ -140,7 +140,10 @@ function dateRange(job){
   if(end) return `Until ${end}`;
   return '';
 }
-function subOf(job){ return String(job.subSpecialty || job.subspecialty || '').trim(); }
+function subOf(job){
+  const v=String(job.subSpecialty || job.subspecialty || '').trim();
+  return v.toLowerCase()===String(job.specialty||'').trim().toLowerCase() ? '' : v;
+}
 
 // '$2750 per day' / '$2700 - $2900 per day' -> midpoint dollars (same rule as the pay-rates page)
 function dayRate(v){
@@ -169,7 +172,7 @@ function fromCard(el){
   const parts=meta.split(' · ');
   const d=el.dataset;
   return {
-    title:text('h3'), specialty:d.specialty||'', sub:d.subspecialty|| (parts.length>1?parts[0]:''),
+    title:text('h3'), specialty:d.specialty||'', sub:('subspecialty' in d) ? d.subspecialty : (parts.length>1?parts[0]:''),
     location:parts.length>1?parts.slice(1).join(' · '):meta,
     state:d.state||'', type:d.type||pills[0]||'', sector:d.sector||pills[1]||'',
     summary:text('p'), dates:text('.job-dates'), rate:text('.job-rate'),
@@ -177,10 +180,30 @@ function fromCard(el){
   };
 }
 
+// GP roles come from the GP Jobs Board sheets; the builder lists them in gp-job-pages.json.
+async function loadGpJobs(){
+  try{
+    const r=await fetch('gp-job-pages.json?_=' + Math.floor(Date.now()/600000));
+    if(!r.ok) return [];
+    const d=await r.json();
+    return Object.values(d).filter(g=>g && g.page && g.state && g.kind).map(g=>({
+      title:`${g.kind==='Locum or permanent'?'Locum or permanent':g.kind} ${g.gp||'GP'}`, specialty:'GP', sub:'', location:g.suburb||'', state:g.state,
+      type:g.kind, sector:'', summary:g.summary||'', dates:'', rate:'', link:g.page
+    }));
+  }catch(e){ return []; }
+}
+
 let jobsPromise;
 function getJobs(){
   if(jobsPromise) return jobsPromise;
   jobsPromise=(async()=>{
+    const [tdn,gp]=await Promise.all([getTdnJobs(),loadGpJobs()]);
+    return tdn.concat(gp);
+  })();
+  return jobsPromise;
+}
+function getTdnJobs(){
+  return (async()=>{
     if(API_CONFIGURED){
       try{
         const ctrl=new AbortController(); const timer=setTimeout(()=>ctrl.abort(),9000);
@@ -202,7 +225,6 @@ function getJobs(){
       return root ? [...root.querySelectorAll('.job-card')].map(fromCard) : [];
     }catch(e){ return []; }
   })();
-  return jobsPromise;
 }
 
 function jobCard(m){
@@ -217,12 +239,17 @@ function jobCard(m){
   </article>`;
 }
 
+const SPECIALTY_ORDER=['Psychiatry','GP','Radiography'];
+const bySpecialtyOrder=(a,b)=>{const i=SPECIALTY_ORDER.indexOf(a),k=SPECIALTY_ORDER.indexOf(b);return (i<0?99:i)-(k<0?99:k)||a.localeCompare(b);};
+const BOTH='Locum or permanent';
+const typeOk=(m,t)=>!t || m.type===t || m.type===BOTH && (t==='Locum'||t==='Permanent');
+
 function matches(m,f){
   return (!f.q || `${m.title} ${m.specialty} ${m.sub} ${m.location} ${m.state}`.toLowerCase().includes(f.q))
     && (!f.specialty || m.specialty===f.specialty)
     && (!f.sub || m.sub===f.sub)
     && (!f.state || m.state===f.state)
-    && (!f.type || m.type===f.type)
+    && typeOk(m,f.type)
     && (!f.sector || m.sector===f.sector);
 }
 function sorted(list,sort){
@@ -230,9 +257,9 @@ function sorted(list,sort){
   return [...list].sort((a,b)=>(dayRate(b.rate)||0)-(dayRate(a.rate)||0));
 }
 const uniq=values=>[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b));
-function fillSelect(el, values, firstLabel, current){
+function fillSelect(el, values, firstLabel, current, order){
   if(!el) return;
-  el.innerHTML=`<option value="">${firstLabel}</option>`+uniq(values).map(v=>`<option${v===current?' selected':''}>${esc(v)}</option>`).join('');
+  el.innerHTML=`<option value="">${firstLabel}</option>`+uniq(values).sort(order||((a,b)=>a.localeCompare(b))).map(v=>`<option${v===current?' selected':''}>${esc(v)}</option>`).join('');
 }
 function jobsUrl(f){
   const p=new URLSearchParams();
@@ -256,11 +283,16 @@ async function loadJobsPage(){
   const params=new URLSearchParams(location.search);
   const start={q:params.get('q')||'',specialty:params.get('specialty')||'',sub:params.get('sub')||'',state:(params.get('state')||'').toUpperCase(),type:params.get('type')||'',sector:params.get('sector')||''};
   if($('search')) $('search').value=start.q;
-  fillSelect($('specialty'),jobs.map(j=>j.specialty),'All specialties',start.specialty);
-  fillSelect($('subspecialty'),jobs.map(j=>j.sub),'All sub-specialties',start.sub);
-  if($('subspecialty')) $('subspecialty').hidden=!jobs.some(j=>j.sub);
+  fillSelect($('specialty'),jobs.map(j=>j.specialty),'All specialties',start.specialty,bySpecialtyOrder);
+  const refreshSubs=(keep)=>{
+    const sp=$('specialty')?.value||'';
+    const subs=jobs.filter(j=>!sp||j.specialty===sp).map(j=>j.sub);
+    fillSelect($('subspecialty'),subs,'All sub-specialties',keep);
+    if($('subspecialty')) $('subspecialty').hidden=!subs.some(Boolean);
+  };
+  refreshSubs(start.sub);
   fillSelect($('state'),jobs.map(j=>j.state),'All states',start.state);
-  fillSelect($('type'),jobs.map(j=>j.type),'Permanent / Locum',start.type);
+  fillSelect($('type'),jobs.map(j=>j.type).filter(t=>t!==BOTH),'Permanent / Locum',start.type);
   fillSelect($('sector'),jobs.map(j=>j.sector),'Private / Public',start.sector);
 
   const bar=document.querySelector('.filter-bar');
@@ -286,9 +318,11 @@ async function loadJobsPage(){
     if(status) status.textContent=list.length ? `${list.length} current opportunit${list.length===1?'y':'ies'}${active?' match your filters':''}` : 'No current opportunities match those filters.';
     try{ history.replaceState(null,'',jobsUrl(f).replace('opportunities.html',location.pathname)); }catch(e){}
   }
+  $('specialty')?.addEventListener('input',()=>refreshSubs(''));
   ['search','specialty','subspecialty','state','type','sector','sort'].forEach(id=>$(id)?.addEventListener('input',()=>{limit=PAGE;render();}));
   $('filterReset')?.addEventListener('click',()=>{
     ['search','specialty','subspecialty','state','type','sector'].forEach(id=>{ if($(id)) $(id).value=''; });
+    refreshSubs('');
     limit=PAGE; render();
   });
   render();
@@ -308,34 +342,50 @@ async function loadHomeJobs(){
     return;
   }
   const controls=document.getElementById('finderControls');
+  const specEl=document.getElementById('finderSpecialties');
   const statesEl=document.getElementById('finderStates');
   const typesEl=document.getElementById('finderTypes');
   const subSel=document.getElementById('finderSub');
   const sortSel=document.getElementById('finderSort');
   const allLink=document.getElementById('finderAll');
-  const f={state:'',type:'',sub:''};
+  const f={specialty:'',state:'',type:'',sub:''};
+  const chip=(group,val,label)=>`<button type="button" class="chip" data-group="${group}" data-value="${esc(val)}" aria-pressed="${val===''}">${esc(label)} <small></small></button>`;
+  const types=uniq(jobs.map(j=>j.type).filter(t=>t!==BOTH));
 
   if(controls && statesEl){
-    const count=(key,val)=>jobs.filter(j=>j[key]===val).length;
-    const chip=(group,val,label,n)=>`<button type="button" class="chip" data-group="${group}" data-value="${esc(val)}" aria-pressed="${val===''}">${esc(label)}${n!=null?` <small>${n}</small>`:''}</button>`;
-    statesEl.innerHTML=chip('state','','All states',jobs.length)+uniq(jobs.map(j=>j.state)).sort(byStateOrder).map(s=>chip('state',s,s,count('state',s))).join('');
-    const types=uniq(jobs.map(j=>j.type));
-    if(typesEl) typesEl.innerHTML=types.length>1 ? chip('type','','Locum and permanent')+types.map(t=>chip('type',t,t,count('type',t))).join('') : '';
-    fillSelect(subSel,jobs.map(j=>j.sub),'All sub-specialties');
+    if(specEl) specEl.innerHTML=chip('specialty','','All specialties')+uniq(jobs.map(j=>j.specialty)).sort(bySpecialtyOrder).map(x=>chip('specialty',x,x)).join('');
+    statesEl.innerHTML=chip('state','','All states')+uniq(jobs.map(j=>j.state)).sort(byStateOrder).map(x=>chip('state',x,x)).join('');
+    if(typesEl) typesEl.innerHTML=types.length>1 ? chip('type','','Locum and permanent')+types.map(x=>chip('type',x,x)).join('') : '';
     controls.hidden=false;
     controls.addEventListener('click',e=>{
       const b=e.target.closest('.chip'); if(!b) return;
       f[b.dataset.group]=b.dataset.value;
-      controls.querySelectorAll(`.chip[data-group="${b.dataset.group}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+      if(b.dataset.group==='specialty') f.sub='';
       render();
     });
     subSel?.addEventListener('input',()=>{f.sub=subSel.value;render();});
     sortSel?.addEventListener('input',render);
   }
+  // chips show how many roles each choice would give with the other filters applied; choices with none are hidden
+  function syncChips(){
+    controls?.querySelectorAll('.chip').forEach(c=>{
+      const g=c.dataset.group, v=c.dataset.value;
+      const n=jobs.filter(j=>matches(j,{...f,[g]:v,...(g==='specialty'?{sub:''}:{})})).length;
+      c.setAttribute('aria-pressed',String(f[g]===v));
+      c.querySelector('small').textContent=n;
+      c.hidden=n===0 && f[g]!==v;
+    });
+    if(subSel){
+      const subs=jobs.filter(j=>!f.specialty||j.specialty===f.specialty).map(j=>j.sub);
+      fillSelect(subSel,subs,'All sub-specialties',f.sub);
+      subSel.hidden=!subs.some(Boolean);
+    }
+  }
   function render(){
+    syncChips();
     const list=sorted(jobs.filter(j=>matches(j,f)),sortSel?.value);
     grid.innerHTML=list.slice(0,6).map(jobCard).join('');
-    const kind=[f.sub,f.type&&f.type.toLowerCase()].filter(Boolean).join(' ');
+    const kind=[f.sub||f.specialty,f.type&&f.type.toLowerCase()].filter(Boolean).join(' ');
     const place=f.state?` in ${f.state}`:'';
     const noun=n=>`${kind?kind+' ':''}role${n===1?'':'s'}${place}`;
     if(status) status.textContent=list.length
