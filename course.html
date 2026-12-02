@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doctor to Australia | Your course | The Doctor Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='22' cy='26' r='9' fill='none' stroke='%23F76747' stroke-width='6'/%3E%3Ccircle cx='42' cy='26' r='9' fill='none' stroke='%23F76747' stroke-width='6'/%3E%3Cpath d='M14 44 Q32 58 50 44' fill='none' stroke='%23F76747' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QEE73VMZ5W"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QEE73VMZ5W',{page_location:location.origin+location.pathname});</script>
+<style>
+  :root{--cream:#FAF9F6;--ink:#142328;--coral:#F76747;--coral-soft:#FDE3DC;--green:#1F574C;--green-soft:#E3EEEB;--muted:#5B6B70;--line:#E7E3DA;}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Manrope',Arial,sans-serif;margin:0;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1120px;margin:0 auto;padding:24px 20px 48px;}
+  .narrow{max-width:560px;margin:0 auto;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;}
+  .logo{text-decoration:none;color:var(--ink);display:inline-block;}
+  .logo-word{font-family:'Fredoka',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;line-height:1;white-space:nowrap;}
+  .logo-word .o{color:var(--coral);}
+  .doc{position:relative;display:inline-block;}
+  .smile{position:absolute;left:8%;width:84%;height:10px;bottom:-9px;}
+  .pill-label{font-size:12px;font-weight:700;color:var(--green);background:var(--green-soft);border-radius:999px;padding:6px 12px;white-space:nowrap;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 1px 2px rgba(20,35,40,.04);}
+  h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);}
+  h1{font-size:26px;font-weight:800;margin:0 0 6px;letter-spacing:-.01em;line-height:1.25;}
+  h2{font-size:22px;font-weight:800;margin:0 0 14px;line-height:1.3;}
+  h3{font-size:17px;font-weight:700;margin:26px 0 10px;}
+  p,li{font-size:15px;line-height:1.65;}
+  .sub{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0 0 20px;}
+  label.f{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px;font-weight:700;}
+  input[type=email]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit;background:var(--cream);color:var(--ink);}
+  input:focus{outline:2px solid var(--coral);outline-offset:1px;border-color:transparent;}
+  .btn{display:inline-block;background:var(--coral);color:#fff;border:none;padding:12px 24px;border-radius:999px;font-size:14.5px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit;}
+  .btn:hover{background:#E4532F;}
+  .btn:disabled{opacity:.65;cursor:default;}
+  .btn-secondary,.btn-secondary:hover{background:var(--green-soft);color:var(--green);}
+  .note{background:var(--green-soft);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--green);margin:0 0 18px;line-height:1.55;}
+  .note-error{background:var(--coral-soft);color:#B83F22;}
+  .hp{position:absolute;left:-9999px;}
+  /* course layout */
+  .layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;align-items:start;}
+  .side{position:sticky;top:16px;}
+  .side .card{padding:18px;}
+  .progress-label{font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 8px;}
+  .bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px;}
+  .bar span{display:block;height:100%;background:var(--coral);border-radius:999px;width:0;transition:width .3s;}
+  .nav{list-style:none;margin:0;padding:0;}
+  .nav li{margin:0;}
+  .nav a{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;line-height:1.35;}
+  .nav a:hover{background:var(--cream);}
+  .nav a.active{background:var(--coral-soft);color:#B83F22;}
+  .nav .tick{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid var(--line);margin-top:1px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:#fff;}
+  .nav .tick.part{border-color:var(--coral);}
+  .nav .tick.done{background:var(--green);border-color:var(--green);}
+  .call-box{background:var(--green-soft);border-radius:16px;padding:14px;margin-top:14px;font-size:13.5px;color:var(--green);line-height:1.5;}
+  .call-box a{color:var(--green);font-weight:800;}
+  .content{padding:32px 36px;}
+  .content .kicker{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin-bottom:6px;}
+  .content a{color:#B83F22;font-weight:700;}
+  .content ul,.content ol{padding-left:22px;}
+  .content li{margin-bottom:6px;}
+  .rate-table-wrap{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:14px;}
+  .rate-table{border-collapse:collapse;width:100%;font-size:14px;}
+  .rate-table th,.rate-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5;}
+  .rate-table th{background:var(--cream);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;}
+  .rate-table tr:last-child td{border-bottom:none;}
+  .course-checklist{list-style:none;padding:0 !important;margin:8px 0 0;}
+  .course-checklist li{background:var(--cream);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;}
+  .course-checklist label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;cursor:pointer;font-size:15px;line-height:1.5;}
+  .course-checklist input{width:18px;height:18px;margin-top:3px;accent-color:var(--green);flex:0 0 18px;}
+  .course-checklist input:checked + span{color:var(--muted);text-decoration:line-through;}
+  .pager{display:flex;justify-content:space-between;gap:12px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap;}
+  .tools{display:flex;gap:14px;align-items:center;margin-top:12px;flex-wrap:wrap;font-size:13px;}
+  .tools button{background:none;border:none;color:var(--muted);font-family:inherit;font-weight:700;cursor:pointer;padding:0;font-size:13px;}
+  .menu-btn{display:none;}
+  .footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px;line-height:1.7;}
+  .footer a{color:var(--coral);font-weight:700;text-decoration:none;}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;}
+    .side{position:static;}
+    .side .nav-wrap{display:none;}
+    .side.open .nav-wrap{display:block;}
+    .menu-btn{display:inline-block;margin-bottom:4px;}
+    .content{padding:24px 18px;}
+    .logo-word{font-size:20px;}
+  }
+  @media print{
+    .side,.topbar,.pager,.tools,.footer{display:none !important;}
+    .layout{display:block;}
+    .card{border:none;box-shadow:none;padding:0;}
+    body{background:#fff;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="https://thedoctornetwork.com.au/" aria-label="The Doctor Network">
+      <span class="logo-word">The <span class="doc">D<span class="o">o</span>ct<span class="o">o</span>r<svg class="smile" viewBox="0 0 60 12" aria-hidden="true"><path d="M4 3 Q30 16 56 3" fill="none" stroke="#F76747" stroke-width="3.2" stroke-linecap="round"/></svg></span> Network</span>
+    </a>
+    <span class="pill-label">Doctor to Australia</span>
+  </div>
+  <div id="app"><div class="card narrow"><p class="sub">Loading your course&hellip;</p></div></div>
+  <div class="footer">Questions about the course? Email <a href="mailto:hello@thedoctornetwork.com.au">hello@thedoctornetwork.com.au</a><br>General information only, not migration, legal, tax or financial advice. Doctors are better connected.</div>
+</div>
+<script>
+var API = "https://vgavcmazlmgflyqlmbns.supabase.co/functions/v1/course-portal";
+var KEY = "tdn_course_t", app = document.getElementById("app");
+var data = null, current = null;
+function store(k, v){ try{ if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){ return null; } }
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function post(body){ return fetch(API, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(body) }).then(function(r){ return r.json().then(function(j){ return { ok: r.ok, status: r.status, body: j }; }); }); }
+
+var params = new URLSearchParams(location.search);
+var token = params.get("t") || store(KEY) || "";
+if (params.get("t")){
+  store(KEY, params.get("t"));
+  if (store(KEY) === params.get("t")) history.replaceState(null, "", location.pathname + location.hash);
+}
+
+function signIn(msg, isPaid){
+  app.innerHTML = '<div class="card narrow">' +
+    (isPaid ? '<h1>Thanks, payment received</h1><p class="sub">Your private course link is on its way to the email you used at checkout. It usually arrives within a minute or two, so check your junk folder too.</p><div class="note">Didn\'t get it? Enter your email below and we\'ll send it again.</div>'
+            : '<h1>Open your course</h1><p class="sub">Enter the email you used to buy <strong>Doctor to Australia</strong> and we\'ll email you a private link to your course.</p>') +
+    (msg ? '<div class="note ' + (msg.err ? "note-error" : "") + '">' + esc(msg.text) + '</div>' : '') +
+    '<form id="f"><label class="f" for="em">Email</label><input type="email" id="em" required autocomplete="email" placeholder="you@example.com">' +
+    '<input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+    '<p style="margin:16px 0 0"><button class="btn" type="submit" id="go">Email me my link</button></p></form>' +
+    '<p class="sub" style="margin-top:22px">Haven\'t bought the course yet? <a href="/doctor-to-australia.html" style="color:#B83F22;font-weight:700">See what\'s inside &rarr;</a></p></div>';
+  document.getElementById("f").addEventListener("submit", function(e){
+    e.preventDefault();
+    var b = document.getElementById("go"); b.disabled = true; b.textContent = "Sending...";
+    post({ action:"link", email: document.getElementById("em").value, website: document.getElementById("website").value }).then(function(r){
+      if (r.body && r.body.error){ signIn({ text: r.body.error, err: true }, isPaid); return; }
+      signIn({ text: "If that email has bought the course, your link is on its way. Check your inbox (and junk folder) in a minute or two." }, isPaid);
+    }).catch(function(){ signIn({ text: "Something went wrong. Please try again.", err: true }, isPaid); });
+  });
+}
+
+function checksFor(slug){ try{ return JSON.parse(store("tdn_course_checks_" + slug) || "{}"); }catch(e){ return {}; } }
+function moduleStatus(m){
+  var total = (m.body_html.match(/type="checkbox"/g) || []).length;
+  if (!total) return store("tdn_course_seen_" + m.slug) ? "done" : "";
+  var c = checksFor(m.slug), n = 0; for (var k in c) if (c[k]) n++;
+  return n >= total ? "done" : (n ? "part" : "");
+}
+function renderNav(){
+  var done = 0;
+  var items = data.modules.map(function(m){
+    var st = moduleStatus(m); if (st === "done") done++;
+    return '<li><a href="#' + m.slug + '" class="' + (current && current.slug === m.slug ? "active" : "") + '"><span class="tick ' + st + '">' + (st === "done" ? "&#10003;" : "") + '</span><span>' + esc(m.title) + '</span></a></li>';
+  }).join("");
+  var pct = Math.round(done / data.modules.length * 100);
+  var first = String(data.name || "").trim().split(/\s+/)[0];
+  return '<div class="card"><button class="btn btn-secondary menu-btn" type="button" id="menu">Course menu</button><div class="nav-wrap">' +
+    (first ? '<p style="margin:0 0 10px;font-weight:700">Hi ' + esc(first) + '</p>' : '') +
+    '<p class="progress-label">Your progress: ' + pct + '%</p><div class="bar"><span style="width:' + pct + '%"></span></div>' +
+    '<ul class="nav">' + items + '</ul>' +
+    (data.bookingUrl ? '<div class="call-box"><strong>Your 1:1 pathway call</strong><br>45 minutes with The Doctor Network on Google Meet. Skim Modules 1 to 3 first.<br><a href="' + esc(data.bookingUrl) + '" target="_blank" rel="noopener">Book your call &rarr;</a></div>' : '') +
+    '</div></div>';
+}
+function show(slug){
+  var i = 0; data.modules.forEach(function(m, k){ if (m.slug === slug) i = k; });
+  current = data.modules[i];
+  store("tdn_course_seen_" + current.slug, "1");
+  var prev = data.modules[i - 1], next = data.modules[i + 1];
+  var kicker = i === 0 ? "Start here" : (current.slug.indexOf("module-") === 0 ? "Module " + current.slug.split("-")[1] + " of 10" : "Reference");
+  var title = current.title.replace(/^Module \d+: /, "");
+  app.innerHTML = '<div class="layout"><aside class="side" id="side">' + renderNav() + '</aside>' +
+    '<article class="card content"><div class="kicker">' + esc(kicker) + '</div><h2>' + esc(title) + '</h2>' + current.body_html +
+    '<div class="pager">' + (prev ? '<a class="btn btn-secondary" href="#' + prev.slug + '">&larr; ' + esc(prev.title.replace(/^Module \d+: /, "")) + '</a>' : '<span></span>') +
+    (next ? '<a class="btn" href="#' + next.slug + '">' + esc(next.title.replace(/^Module \d+: /, "")) + ' &rarr;</a>' : '<span></span>') + '</div>' +
+    '<div class="tools"><button type="button" onclick="window.print()">Print or save this module as PDF</button>' +
+    (data.updatedAt ? '<span style="color:var(--muted)">Last updated ' + new Date(data.updatedAt).toLocaleDateString("en-AU", { day:"numeric", month:"long", year:"numeric" }) + '</span>' : '') + '</div></article></div>';
+  var saved = checksFor(current.slug);
+  app.querySelectorAll('.content input[type=checkbox]').forEach(function(cb, k){
+    cb.checked = !!saved[k];
+    cb.addEventListener("change", function(){ var c = checksFor(current.slug); c[k] = cb.checked; store("tdn_course_checks_" + current.slug, JSON.stringify(c)); document.getElementById("side").innerHTML = renderNav(); bindMenu(); });
+  });
+  bindMenu();
+  window.scrollTo(0, 0);
+  if (window.gtag) gtag("event", "course_module_view", { module: current.slug });
+}
+function bindMenu(){ var b = document.getElementById("menu"); if (b) b.onclick = function(){ document.getElementById("side").classList.toggle("open"); }; }
+window.addEventListener("hashchange", function(){ if (data) show(location.hash.slice(1) || data.modules[0].slug); });
+
+if (!token){ signIn(null, params.get("paid") === "1"); }
+else {
+  post({ action:"content", token: token }).then(function(r){
+    if (!r.ok || !r.body.modules){ store(KEY, null); signIn({ text: "That course link isn't working any more. Enter your email and we'll send you a fresh one.", err: true }); return; }
+    data = r.body;
+    if (!data.modules.length){ app.innerHTML = '<div class="card narrow"><p>Your course is being updated. Please check back shortly.</p></div>'; return; }
+    show(location.hash.slice(1) || store("tdn_course_last") || data.modules[0].slug);
+    window.addEventListener("hashchange", function(){ store("tdn_course_last", location.hash.slice(1)); });
+  }).catch(function(){ app.innerHTML = '<div class="card narrow"><p>We couldn\'t load your course just now. Please refresh the page, or email hello@thedoctornetwork.com.au if it keeps happening.</p></div>'; });
+}
+</script>
+</body>
+</html>
