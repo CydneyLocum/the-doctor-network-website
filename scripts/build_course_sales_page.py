@@ -118,7 +118,7 @@ def main():
                '<p style="margin-top:20px;color:var(--muted);font-size:15px">Prices in Australian dollars and include any GST. Payment is handled securely by Stripe. '
                '<strong>All sales are final. We don\'t offer refunds for change of mind.</strong> This doesn\'t affect your rights under the Australian Consumer Law.</p>'
                '<p style="color:var(--muted);font-size:15px">Already bought it? <a class="text-link" href="course.html">Open your course →</a></p>'
-               '<div class="feature-card" style="padding:26px;margin-top:26px"><h3 style="margin-top:0">Not ready to buy yet?</h3>'
+               '<div class="feature-card" style="padding:26px;margin-top:26px"><h3 style="margin-top:0">Not quite ready to commit?</h3>'
                '<p>Start with our free checklist: every step of the move, in the right order. We\'ll email it to you straight away.</p>'
                '<a class="button outline" href="free-checklist.html">Get the free checklist →</a></div></div></section>')
 
