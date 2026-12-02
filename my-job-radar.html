@@ -61,7 +61,15 @@
   .month-picker select{width:auto;}
   .footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:22px;line-height:1.7;}
   .footer a{color:var(--coral);font-weight:700;text-decoration:none;}
-  @media (max-width:520px){.two-col{flex-direction:column;gap:8px;}.card{padding:22px 18px;}.logo-word{font-size:20px;}}
+  .summary{border:1px solid var(--line);border-radius:16px;background:var(--cream);padding:6px 16px;margin-bottom:16px;}
+  .sum-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;}
+  .sum-row:last-child{border-bottom:none;}
+  .sum-row span{color:var(--muted);}
+  .sum-row strong{text-align:right;}
+  .status-on{background:var(--green-soft);color:var(--green);border-radius:14px;padding:12px 14px;font-size:14px;margin:6px 0 20px;}
+  .save-bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:center;gap:16px;font-size:14px;font-weight:600;box-shadow:0 -4px 16px rgba(20,35,40,.15);z-index:10;}
+  body.has-bar .wrap{padding-bottom:110px;}
+  @media (max-width:520px){.save-bar{flex-direction:column;gap:8px;text-align:center;}.save-bar .btn{width:100%;}.two-col{flex-direction:column;gap:8px;}.card{padding:22px 18px;}.logo-word{font-size:20px;}}
 </style>
 </head>
 <body>
@@ -75,6 +83,7 @@
   <div id="app" class="card"><p class="loading">Loading&hellip;</p></div>
   <div class="footer">Questions about a role? Just email <a href="mailto:hello@thedoctornetwork.com.au">hello@thedoctornetwork.com.au</a><br>Doctors are better connected.</div>
 </div>
+<div id="saveBar" class="save-bar" style="display:none;"><span id="saveBarText"></span><button class="btn" id="saveBarBtn" type="button">Save my radar</button></div>
 
 <script>
 var API_BASE = "https://vgavcmazlmgflyqlmbns.supabase.co/functions/v1/job-radar-portal";
@@ -126,18 +135,10 @@ function apiPost(payload){
 }
 
 function loadData(){
-  if (qs("stop") === "1"){
-    apiPost({ action: "stop_radar_emails" }).then(function(){
-      apiGet().then(function(r){
-        if (!r.ok){ renderError((r.body && r.body.error) || "This link is invalid. Please ask The Doctor Network to resend it."); return; }
-        renderPage(r.body, "Done. You won't get Jobs Radar emails any more. Your radar link still works, and saving your preferences turns the emails back on.", false);
-      });
-    }).catch(function(){ renderError("We couldn't update that right now. Please try again shortly."); });
-    return;
-  }
   apiGet().then(function(r){
     if (!r.ok){ renderError((r.body && r.body.error) || "This link is invalid. Please ask The Doctor Network to resend it."); return; }
-    renderPage(r.body);
+    if (qs("stop") === "1") renderStopConfirm(r.body);
+    else renderPage(r.body);
   }).catch(function(){ renderError("We couldn't load your job radar right now. Please check your connection and try again."); });
 }
 
@@ -165,14 +166,84 @@ function monthOptionsHtml(){
   return html;
 }
 
+var editing = false, dirty = false, lastData = null;
+
+function gradeLabel(data){
+  var g = (data.gradeOptions || []).filter(function(o){ return o.value === data.grade; })[0];
+  return g ? g.label : "";
+}
+function summaryRows(data){
+  var spec = [data.specialty, data.subSpecialty].filter(Boolean).join(", ") || "Any specialty";
+  var s = data.availabilityStart, e = data.availabilityEnd;
+  var avail = (s || e) ? ((s ? fmtDate(s) : "Now") + " to " + (e ? fmtDate(e) : "ongoing")) : "Flexible";
+  var rows = [
+    ["Specialty", spec],
+    ["Level", gradeLabel(data) || "Not set"],
+    ["Where", (data.states || []).length ? data.states.join(", ") : "Anywhere in Australia"],
+    ["Job type", (data.jobTypes || []).length ? data.jobTypes.join(", ") : "Any"],
+    ["Available", avail]
+  ];
+  return "<div class=\"summary\">" + rows.map(function(r){
+    return "<div class=\"sum-row\"><span>" + esc(r[0]) + "</span><strong>" + esc(r[1]) + "</strong></div>";
+  }).join("") + "</div>";
+}
+function payloadFromData(data){
+  return { action: "update_preferences", specialty: data.specialty || "", subSpecialty: data.subSpecialty || "",
+    jobTypes: data.jobTypes || [], states: data.states || [], grade: data.grade || "",
+    availabilityStart: data.availabilityStart || null, availabilityEnd: data.availabilityEnd || null };
+}
+function payloadFromForm(){
+  return {
+    action: "update_preferences",
+    specialty: document.getElementById("prefSpecialty").value,
+    subSpecialty: document.getElementById("prefSubSpecialty").value,
+    jobTypes: Array.prototype.slice.call(document.querySelectorAll("#jobTypeChips input:checked")).map(function(el){ return el.getAttribute("data-jobtype"); }),
+    states: Array.prototype.slice.call(document.querySelectorAll("#stateChips input[data-state]:checked")).map(function(i){ return i.getAttribute("data-state"); }),
+    grade: document.getElementById("prefGrade").value,
+    availabilityStart: document.getElementById("prefAvailFrom").value || null,
+    availabilityEnd: document.getElementById("prefAvailTo").value || null
+  };
+}
+function doSave(data, payload, buttons){
+  buttons.forEach(function(b){ if (b){ b.disabled = true; b.textContent = "Saving..."; } });
+  var firstSave = !data.radarSaved;
+  apiPost(payload).then(function(r){
+    if (!r.ok){ renderPage(data, (r.body && r.body.error) || "Something went wrong. Please try again.", true); return; }
+    editing = false; dirty = false;
+    r.body.radarSaved = true; r.body.radarUnsubscribed = false;
+    renderPage(r.body, firstSave
+      ? "You're all set. We'll email you when new roles match, once a week at most. You can change this any time from the same link."
+      : "Saved. Your matching roles are up to date.", false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }).catch(function(){ renderPage(data, "We couldn't save that right now. Please try again shortly.", true); });
+}
+
+function renderStopConfirm(data){
+  app.innerHTML = "<h1>Stop job radar emails?</h1>" +
+    "<p>You'll stop getting your weekly matched roles. Our jobs board emails aren't affected, and your radar link keeps working.</p>" +
+    "<div class=\"actions\"><button class=\"btn\" id=\"confirmStop\" type=\"button\">Yes, stop these emails</button>" +
+    "<button class=\"btn btn-secondary\" id=\"cancelStop\" type=\"button\">Keep them</button></div>";
+  document.getElementById("confirmStop").addEventListener("click", function(){
+    this.disabled = true; this.textContent = "Stopping...";
+    apiPost({ action: "stop_radar_emails" }).then(function(){
+      data.radarUnsubscribed = true;
+      renderPage(data, "Done. You won't get job radar emails any more. Saving your preferences turns them back on.", false);
+    }).catch(function(){ renderError("We couldn't update that right now. Please try again shortly."); });
+  });
+  document.getElementById("cancelStop").addEventListener("click", function(){ renderPage(data); });
+}
+
 function renderPage(data, statusMsg, statusIsError){
+  lastData = data;
   SUBSPECIALTY_MAP_G = data.subSpecialtyMap || {};
+  var saved = !!data.radarSaved;
+  // Without a specialty and level we can't match well, so go straight to the form.
+  if (!saved && (!data.specialty || !data.grade)) editing = true;
 
   var jobTypeChips = (data.jobTypeOptions || []).map(function(t){
     var checked = (data.jobTypes || []).indexOf(t) !== -1;
     return "<label class=\"chip" + (checked ? " checked" : "") + "\"><input type=\"checkbox\" data-jobtype=\"" + esc(t) + "\" " + (checked ? "checked" : "") + " /> " + esc(t) + "</label>";
   }).join("");
-
   var states = data.states || [];
   var stateChips = "<label class=\"chip" + (states.length ? "" : " checked") + "\"><input type=\"checkbox\" id=\"stateAnywhere\" " + (states.length ? "" : "checked") + " /> Anywhere</label>" +
     (data.stateOptions || []).map(function(st){
@@ -183,7 +254,8 @@ function renderPage(data, statusMsg, statusIsError){
     (data.gradeOptions || []).map(function(g){ return "<option value=\"" + esc(g.value) + "\" " + (g.value === data.grade ? "selected" : "") + ">" + esc(g.label) + "</option>"; }).join("") +
     "</select>";
 
-  var jobCards = (data.jobs || []).length ? (data.jobs || []).map(function(j){
+  var jobs = data.jobs || [];
+  var jobCards = jobs.length ? jobs.map(function(j){
     var tags = [j.jobType, j.specialty, j.subSpecialty].filter(Boolean).map(function(t){ return "<span class=\"tag\">" + esc(t) + "</span>"; }).join("");
     var dateRange = j.startDate ? (esc(fmtDate(j.startDate)) + (j.endDate ? " - " + esc(fmtDate(j.endDate)) : " onwards")) : "";
     return "<div class=\"job-card\">" +
@@ -194,14 +266,21 @@ function renderPage(data, statusMsg, statusIsError){
       (j.description ? "<div class=\"job-desc\">" + esc(j.description) + "</div>" : "") +
       "<button class=\"btn btn-sm" + (j.interested ? " btn-secondary" : "") + "\" type=\"button\" data-interest=\"" + esc(j.id) + "\" " + (j.interested ? "disabled" : "") + ">" + (j.interested ? "✓ We'll be in touch" : "I'm interested") + "</button>" +
     "</div>";
-  }).join("") : "<p class=\"empty\">No open roles match your preferences right now. New roles come in every day, so check back soon, or widen your preferences above.</p>";
+  }).join("") : "<p class=\"empty\">No open roles match right now. New roles come in every day" + (saved ? ", and we'll email you when one does." : ". Save your radar and we'll email you when one matches.") + "</p>";
 
-  app.innerHTML =
-    "<h1>Hi " + esc(data.firstName ? ("Dr " + data.firstName) : data.doctorName) + "</h1>" +
-    "<div class=\"sub\">Tell us what you're after and we'll show you roles that fit. Update it any time and your recruiter will see the change straight away.</div>" +
-    (statusMsg ? "<div class=\"note " + (statusIsError ? "note-error" : "note-success") + "\">" + esc(statusMsg) + "</div>" : "") +
-
-    "<h2>Your preferences</h2>" +
+  var name = data.firstName ? ("Dr " + data.firstName) : data.doctorName;
+  var head, prefs;
+  if (!saved){
+    head = "<h1>Hi " + esc(name) + ", here's your job radar</h1>" +
+      "<div class=\"sub\">Instead of wading through every vacancy, you'll only hear about roles that fit you. " +
+      "We've filled this in from what we know. <strong>Check it looks right and save it</strong>, and we'll email you new matches, once a week at most.</div>";
+  } else {
+    head = "<h1>Hi " + esc(name) + "</h1>" +
+      "<div class=\"status-on\">" + (data.radarUnsubscribed
+        ? "Your radar is saved, but weekly emails are off. Save your preferences to turn them back on."
+        : "<strong>Your radar is on.</strong> We'll email you when new roles match, once a week at most.") + "</div>";
+  }
+  var form =
     "<div class=\"two-col\">" +
       "<div class=\"row\"><label>Specialty</label><select id=\"prefSpecialty\"><option value=\"\">Any</option>" +
         (data.specialtyOptions || []).map(function(s){ return "<option value=\"" + esc(s) + "\" " + (s === data.specialty ? "selected" : "") + ">" + esc(s) + "</option>"; }).join("") +
@@ -209,75 +288,94 @@ function renderPage(data, statusMsg, statusIsError){
       "<div class=\"row\"><label>Sub-specialty</label><select id=\"prefSubSpecialty\">" + subSpecialtyOptionsHtml(data.specialty, data.subSpecialty) + "</select></div>" +
     "</div>" +
     "<div class=\"row\"><label>Your level</label>" + gradeSelect + "</div>" +
-    "<div class=\"row\"><label>Job type (leave blank for any)</label><div class=\"chip-group\" id=\"jobTypeChips\">" + jobTypeChips + "</div></div>" +
     "<div class=\"row\"><label>Where would you work?</label><div class=\"chip-group\" id=\"stateChips\">" + stateChips + "</div></div>" +
-    "<div class=\"row\"><label>Available from / to</label>" +
+    "<div class=\"row\"><label>Job type (leave blank for any)</label><div class=\"chip-group\" id=\"jobTypeChips\">" + jobTypeChips + "</div></div>" +
+    "<div class=\"row\"><label>Available from / to (optional)</label>" +
       "<div class=\"two-col\"><div><input type=\"date\" id=\"prefAvailFrom\" value=\"" + esc(data.availabilityStart || "") + "\" /></div><div><input type=\"date\" id=\"prefAvailTo\" value=\"" + esc(data.availabilityEnd || "") + "\" /></div></div>" +
       "<div class=\"month-picker\"><span style=\"font-size:12.5px;color:#5B6B70;\">or pick a month:</span><select id=\"prefMonthPick\"><option value=\"\">Select a month...</option>" + monthOptionsHtml() + "</select></div>" +
     "</div>" +
-    "<div class=\"actions\"><button class=\"btn\" id=\"savePrefsBtn\" type=\"button\">Save preferences</button></div>" +
+    "<div class=\"actions\"><button class=\"btn\" id=\"savePrefsBtn\" type=\"button\">Save my radar</button>" +
+      (saved || (data.specialty && data.grade) ? "<button class=\"btn btn-secondary\" id=\"cancelEdit\" type=\"button\">Cancel</button>" : "") + "</div>";
 
-    "<h2 class=\"section-gap\">Roles matching your preferences" + ((data.jobs||[]).length ? " (" + data.jobs.length + ")" : "") + "</h2>" +
+  if (editing){
+    prefs = "<h2>Your preferences</h2>" + form;
+  } else if (!saved){
+    prefs = "<h2>What we'll look for</h2>" + summaryRows(data) +
+      "<div class=\"actions\"><button class=\"btn\" id=\"quickSave\" type=\"button\">Looks right, save my radar</button>" +
+      "<button class=\"btn btn-secondary\" id=\"editPrefs\" type=\"button\">Change something</button></div>";
+  } else {
+    prefs = "<h2>What we're looking for</h2>" + summaryRows(data) +
+      "<div class=\"actions\"><button class=\"btn btn-secondary\" id=\"editPrefs\" type=\"button\">Edit preferences</button></div>";
+  }
+
+  app.innerHTML = head +
+    (statusMsg ? "<div class=\"note " + (statusIsError ? "note-error" : "note-success") + "\">" + esc(statusMsg) + "</div>" : "") +
+    prefs +
+    "<h2 class=\"section-gap\">" + (jobs.length ? jobs.length + " role" + (jobs.length === 1 ? "" : "s") + " match you right now" : "Roles matching you") + "</h2>" +
     "<div id=\"jobList\">" + jobCards + "</div>";
 
-  var specialtySel = document.getElementById("prefSpecialty");
-  specialtySel.addEventListener("change", function(){
-    document.getElementById("prefSubSpecialty").innerHTML = subSpecialtyOptionsHtml(specialtySel.value, "");
-  });
+  // Sticky save bar: always there until the radar is saved, and while there are unsaved edits.
+  var bar = document.getElementById("saveBar");
+  var showBar = !saved || (editing && dirty);
+  bar.style.display = showBar ? "flex" : "none";
+  document.body.classList.toggle("has-bar", showBar);
+  document.getElementById("saveBarText").textContent = saved ? "You have unsaved changes" : "Get roles like these by email, once a week at most";
+  var barBtn = document.getElementById("saveBarBtn");
+  barBtn.disabled = false; barBtn.textContent = "Save my radar";
+  barBtn.onclick = function(){
+    doSave(data, editing ? payloadFromForm() : payloadFromData(data), [barBtn, document.getElementById("savePrefsBtn"), document.getElementById("quickSave")]);
+  };
 
-  document.querySelectorAll("#jobTypeChips .chip").forEach(function(chip){
-    chip.addEventListener("change", function(){
-      chip.classList.toggle("checked", chip.querySelector("input").checked);
+  var quick = document.getElementById("quickSave");
+  if (quick) quick.addEventListener("click", function(){ doSave(data, payloadFromData(data), [quick, barBtn]); });
+  var editBtn = document.getElementById("editPrefs");
+  if (editBtn) editBtn.addEventListener("click", function(){ editing = true; renderPage(data); });
+  var cancel = document.getElementById("cancelEdit");
+  if (cancel) cancel.addEventListener("click", function(){ editing = false; dirty = false; renderPage(data); });
+
+  if (editing){
+    var markDirty = function(){
+      if (dirty) return;
+      dirty = true;
+      bar.style.display = "flex"; document.body.classList.add("has-bar");
+      document.getElementById("saveBarText").textContent = saved ? "You have unsaved changes" : "Get roles like these by email, once a week at most";
+    };
+    app.querySelectorAll("select, input").forEach(function(el){ el.addEventListener("change", markDirty); });
+
+    var specialtySel = document.getElementById("prefSpecialty");
+    specialtySel.addEventListener("change", function(){
+      document.getElementById("prefSubSpecialty").innerHTML = subSpecialtyOptionsHtml(specialtySel.value, "");
     });
-  });
-
-  var anywhere = document.getElementById("stateAnywhere");
-  var stateInputs = Array.prototype.slice.call(document.querySelectorAll("#stateChips input[data-state]"));
-  function syncStateChips(){
-    document.querySelectorAll("#stateChips .chip").forEach(function(c){ c.classList.toggle("checked", c.querySelector("input").checked); });
-  }
-  anywhere.addEventListener("change", function(){
-    if (anywhere.checked) stateInputs.forEach(function(i){ i.checked = false; });
-    else if (!stateInputs.some(function(i){ return i.checked; })) anywhere.checked = true;
-    syncStateChips();
-  });
-  stateInputs.forEach(function(inp){
-    inp.addEventListener("change", function(){
-      anywhere.checked = !stateInputs.some(function(i){ return i.checked; });
+    document.querySelectorAll("#jobTypeChips .chip").forEach(function(chip){
+      chip.addEventListener("change", function(){ chip.classList.toggle("checked", chip.querySelector("input").checked); });
+    });
+    var anywhere = document.getElementById("stateAnywhere");
+    var stateInputs = Array.prototype.slice.call(document.querySelectorAll("#stateChips input[data-state]"));
+    var syncStateChips = function(){
+      document.querySelectorAll("#stateChips .chip").forEach(function(c){ c.classList.toggle("checked", c.querySelector("input").checked); });
+    };
+    anywhere.addEventListener("change", function(){
+      if (anywhere.checked) stateInputs.forEach(function(i){ i.checked = false; });
+      else if (!stateInputs.some(function(i){ return i.checked; })) anywhere.checked = true;
       syncStateChips();
     });
-  });
-
-  document.getElementById("prefMonthPick").addEventListener("change", function(){
-    var val = this.value;
-    if (!val) return;
-    var parts = val.split("-");
-    var year = parseInt(parts[0], 10), month = parseInt(parts[1], 10);
-    var first = new Date(year, month - 1, 1);
-    var last = new Date(year, month, 0);
-    document.getElementById("prefAvailFrom").value = ymd(first);
-    document.getElementById("prefAvailTo").value = ymd(last);
-  });
-
-  document.getElementById("savePrefsBtn").addEventListener("click", function(){
-    var btn = this;
-    var jobTypes = Array.prototype.slice.call(document.querySelectorAll("#jobTypeChips input:checked")).map(function(el){ return el.getAttribute("data-jobtype"); });
-    var payload = {
-      action: "update_preferences",
-      specialty: document.getElementById("prefSpecialty").value,
-      subSpecialty: document.getElementById("prefSubSpecialty").value,
-      jobTypes: jobTypes,
-      states: stateInputs.filter(function(i){ return i.checked; }).map(function(i){ return i.getAttribute("data-state"); }),
-      grade: document.getElementById("prefGrade").value,
-      availabilityStart: document.getElementById("prefAvailFrom").value || null,
-      availabilityEnd: document.getElementById("prefAvailTo").value || null
-    };
-    btn.disabled = true; btn.textContent = "Saving...";
-    apiPost(payload).then(function(r){
-      if (!r.ok){ renderPage(data, (r.body && r.body.error) || "Something went wrong. Please try again.", true); return; }
-      renderPage(r.body, "Saved! Your matching roles are up to date, and we've let your recruiter know.", false);
-    }).catch(function(){ renderPage(data, "We couldn't save your preferences right now. Please try again shortly.", true); });
-  });
+    stateInputs.forEach(function(inp){
+      inp.addEventListener("change", function(){ anywhere.checked = !stateInputs.some(function(i){ return i.checked; }); syncStateChips(); });
+    });
+    document.getElementById("prefMonthPick").addEventListener("change", function(){
+      var val = this.value;
+      if (!val) return;
+      var parts = val.split("-");
+      var year = parseInt(parts[0], 10), month = parseInt(parts[1], 10);
+      document.getElementById("prefAvailFrom").value = ymd(new Date(year, month - 1, 1));
+      document.getElementById("prefAvailTo").value = ymd(new Date(year, month, 0));
+    });
+    document.getElementById("savePrefsBtn").addEventListener("click", function(){
+      var p = payloadFromForm();
+      if (!p.grade){ renderPageKeepForm("Please pick your level so we only show roles at the right level."); return; }
+      doSave(data, p, [this, barBtn]);
+    });
+  }
 
   document.querySelectorAll("[data-interest]").forEach(function(btn){
     btn.addEventListener("click", function(){
@@ -287,11 +385,19 @@ function renderPage(data, statusMsg, statusIsError){
         if (!r.ok){ btn.disabled = false; btn.textContent = "I'm interested"; renderPage(data, (r.body && r.body.error) || "Something went wrong. Please try again.", true); return; }
         btn.classList.add("btn-secondary");
         btn.textContent = "✓ We'll be in touch";
-        var job = (data.jobs || []).filter(function(j){ return j.id === jobId; })[0];
+        var job = jobs.filter(function(j){ return j.id === jobId; })[0];
         if (job) job.interested = true;
       }).catch(function(){ btn.disabled = false; btn.textContent = "I'm interested"; });
     });
   });
+}
+
+function renderPageKeepForm(msg){
+  var g = document.getElementById("prefGrade");
+  if (g){ g.focus(); g.style.outline = "2px solid #F76747"; }
+  var n = document.getElementById("formNote");
+  if (!n){ n = document.createElement("div"); n.id = "formNote"; n.className = "note note-error"; document.getElementById("savePrefsBtn").parentNode.before(n); }
+  n.textContent = msg;
 }
 </script>
 </body>
