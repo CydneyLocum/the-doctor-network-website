@@ -25,7 +25,7 @@ BUY_GEN_CALL = "https://buy.stripe.com/7sY4gA2II0jH8Gj7529sk03"        # non-spe
 PRICE_COURSE, PRICE_CALL, PRICE_GEN_COURSE, PRICE_GEN_CALL = "149", "449", "99", "399"
 BUY_LINKS = (BUY_COURSE, BUY_CALL, BUY_GEN_COURSE, BUY_GEN_CALL)
 # Set LIVE = True once test purchases have worked. Until then the page is hidden from Google and shows "launching soon".
-LIVE = False
+LIVE = True
 SOON = "mailto:hello@thedoctornetwork.com.au?subject=Doctor%20to%20Australia%20course"
 
 MODULES = [
