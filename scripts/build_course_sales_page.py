@@ -115,7 +115,7 @@ def main():
                      card("Non-specialist course + 1:1 pathway call", PRICE_GEN_CALL,
                           ["Everything in the non-specialist course", "45-minute video call with The Doctor Network",
                            "Your likely pathway, roles, locations and timeline", "Book a time that suits you"], BUY_GEN_CALL, "gen_course_call", False)) +
-               '<p style="margin-top:20px;color:var(--muted);font-size:15px">Prices in Australian dollars. Payment is handled securely by Stripe. '
+               '<p style="margin-top:20px;color:var(--muted);font-size:15px">Prices in Australian dollars and include any GST. Payment is handled securely by Stripe. '
                '<strong>All sales are final. We don\'t offer refunds for change of mind.</strong> This doesn\'t affect your rights under the Australian Consumer Law.</p>'
                '<p style="color:var(--muted);font-size:15px">Already bought it? <a class="text-link" href="course.html">Open your course →</a></p></div></section>')
 
