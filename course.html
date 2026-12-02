@@ -262,26 +262,40 @@ function confetti(){
 }
 
 /* interactive tools */
-var PATHS = {
-  q1:{ q:"Have you finished specialist training? (GP training counts.)", a:[["Yes","q2"],["No, not yet","q3"]] },
-  q2:{ q:"Is your qualification on the fast-track list? For example UK MRCGP or MRCPsych with a CCT, Irish MICGP with CSCST, or NZ FRNZCGP.", a:[["Yes","r_exp"],["No","r_spec"],["Not sure","r_spec"]] },
-  q3:{ q:"Did you train, or pass the licensing exams, in the UK, Ireland, the US, Canada or New Zealand?", a:[["Yes","r_ca"],["No","r_std"]] },
-  r_exp:{ r:"Expedited Specialist pathway", t:"The fast track. You apply straight to Ahpra and usually do about 6 months of supervised practice. Read the fast-track section below, then check the Board's accepted list." },
-  r_spec:{ r:"Specialist pathway (college assessment)", t:"Your college assesses how comparable your training is. If you weren't sure about the fast-track list, check it first. Then go to Module 3." },
-  r_ca:{ r:"Competent Authority pathway", t:"AMC verification, a job offer, provisional registration and 12 months of supervised practice, then general registration." },
-  r_std:{ r:"Standard pathway (AMC exams)", t:"Start with the AMC MCQ exam, then the clinical exam or workplace-based assessment. Book the MCQ early." }
-};
+var COUNTRIES = [["uk","United Kingdom"],["ie","Ireland"],["nz","New Zealand"],["us","United States"],["ca","Canada"],["other","Another country"]];
+var pf = {};
+function pathResult(){
+  var c = pf.country, ca = c !== "other", r, t;
+  if (pf.specialist){
+    var fast = (pf.spec === "gp" && /^(uk|ie|nz)$/.test(c)) || (pf.spec === "psych" && c === "uk");
+    var maybe = pf.spec === "other" && /^(uk|ie|ca)$/.test(c);
+    if (fast){ r = "Expedited Specialist pathway (the fast track)"; t = "Your country's " + (pf.spec === "gp" ? "GP" : "psychiatry") + " qualification is on the Board's accepted list, as long as you hold the full qualification (for example a CCT in the UK). You apply straight to Ahpra and usually do about 6 months of supervised practice."; }
+    else if (maybe){ r = "Possibly the fast track. Check the list"; t = "Some other specialties are on the fast-track list: anaesthesia, obstetrics and gynaecology, general paediatrics and general medicine (UK and Ireland), and diagnostic radiology (Canada). If yours is listed, you apply straight to Ahpra. If it isn't, your college assesses you (Module 3)."; }
+    else { r = "Specialist pathway (college assessment)"; t = "Your qualification isn't on the fast-track list, so your specialist college assesses how comparable your training is. Start that early. Module 3 walks you through it."; }
+  } else if (ca){ r = "Competent Authority pathway"; t = "Your country is one of the approved authorities, as long as you've passed its listed exam or training. The steps are AMC verification, a job offer, provisional registration and 12 months of supervised practice, then general registration."; }
+  else { r = "Standard pathway (AMC exams)"; t = "Start with the AMC MCQ exam, then the clinical exam or workplace-based assessment. Book the MCQ early, because it opens every later step."; }
+  var eng = ca ? "English test: you're likely exempt if your schooling and medical degree were both in English in that country." : "English test: you'll probably need one (IELTS, OET, PTE or TOEFL). See Module 4.";
+  return { r:r, t:t, eng:eng };
+}
 function pathStep(box, id){
-  var s = PATHS[id], h;
-  if (s.q) h = '<div class="wstep"><p><strong>' + esc(s.q) + '</strong></p><div class="opts">' + s.a.map(function(a){ return '<button type="button" class="opt" data-go="' + a[1] + '">' + esc(a[0]) + '</button>'; }).join("") + '</div></div>';
-  else { h = '<div class="wstep result"><span class="small">Your likely pathway</span><strong class="big">' + esc(s.r) + '</strong>' + esc(s.t) + '<br><button type="button" class="linkbtn" data-go="q1">&#8635; Start again</button></div><p class="small" style="margin:10px 0 0">A guide only. Ahpra and your college make the decision.</p>'; if (window.gtag) gtag("event","course_pathway_result",{ pathway:id }); }
+  var h, opts = function(list){ return '<div class="opts">' + list.map(function(a){ return '<button type="button" class="opt" data-v="' + a[0] + '">' + esc(a[1]) + '</button>'; }).join("") + '</div>'; };
+  if (id === "q1"){ pf = {}; h = '<div class="wstep"><p><strong>Where did you get your medical qualification?</strong><br><span class="small">If you\'re a specialist, choose where you got your specialist qualification.</span></p>' + opts(COUNTRIES) + '</div>'; }
+  else if (id === "q2") h = '<div class="wstep"><p><strong>Have you finished specialist training? (GP training counts.)</strong></p>' + opts([["yes","Yes"],["no","No, not yet"]]) + '</div>';
+  else if (id === "q3") h = '<div class="wstep"><p><strong>What\'s your specialty?</strong></p>' + opts([["gp","General practice"],["psych","Psychiatry"],["other","Another specialty"]]) + '</div>';
+  else { var x = pathResult(); h = '<div class="wstep result"><span class="small">Your likely pathway</span><strong class="big">' + esc(x.r) + '</strong>' + esc(x.t) + '<br><br><strong>' + esc(x.eng) + '</strong><br><button type="button" class="linkbtn" data-v="restart">&#8635; Start again</button></div><p class="small" style="margin:10px 0 0">A guide only. Ahpra and your college make the decision.</p>'; if (window.gtag) gtag("event","course_pathway_result",{ pathway:x.r, country:pf.country }); }
   box.querySelector(".wbody").innerHTML = h;
-  box.querySelectorAll("[data-go]").forEach(function(b){ b.onclick = function(){ pathStep(box, b.dataset.go); }; });
+  box.querySelectorAll("[data-v]").forEach(function(b){ b.onclick = function(){
+    var v = b.dataset.v;
+    if (v === "restart") return pathStep(box, "q1");
+    if (id === "q1"){ pf.country = v; pathStep(box, "q2"); }
+    else if (id === "q2"){ pf.specialist = v === "yes"; pathStep(box, pf.specialist ? "q3" : "res"); }
+    else { pf.spec = v; pathStep(box, "res"); }
+  }; });
 }
 function addWidgets(slug, body){
   var w = document.createElement("div"); w.className = "widget";
   if (slug === "module-2"){
-    w.innerHTML = '<div class="wk">Interactive</div><h4>Find your pathway in 3 clicks</h4><div class="wbody"></div>';
+    w.innerHTML = '<div class="wk">Interactive</div><h4>Find your pathway: where did you qualify?</h4><div class="wbody"></div>';
     body.insertBefore(w, body.children[1] || null); pathStep(w, "q1");
   } else if (slug === "module-5"){
     w.innerHTML = '<div class="wk">Interactive</div><h4>Visa cost calculator</h4><p>Skills in Demand (482) application charges for you and your family.</p><div class="calc"><div><label class="f">Other adults</label><input type="number" id="ca" min="0" max="6" value="1"></div><div><label class="f">Children</label><input type="number" id="cc" min="0" max="10" value="0"></div></div><div class="total" id="ct"></div><div class="small">You A$4,015, each other adult A$4,015, each child A$1,005 (from 1 July 2026). Health checks and agent fees are extra.</div>';
