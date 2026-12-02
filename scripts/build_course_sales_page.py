@@ -16,16 +16,22 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_job_pages import SITE, read, write, set_head, e  # noqa: E402
 
 FNAME = "doctor-to-australia.html"
-BUY_COURSE = "https://buy.stripe.com/COURSE_LINK"        # A$149, set once the live payment link exists
-BUY_CALL = "https://buy.stripe.com/COURSE_CALL_LINK"     # A$449
-PRICE_COURSE, PRICE_CALL = "149", "449"
-LIVE = "_LINK" not in BUY_COURSE + BUY_CALL   # until the real payment links are set, the page is hidden from Google and shows "launching soon"
+# Two courses: specialist (GPs, psychiatrists, other specialists) and non-specialist. Each has a course-only
+# option and a course + 1:1 call option. The Stripe webhook maps each payment link to the right course.
+BUY_COURSE = "https://buy.stripe.com/5kQ28sdnm4zX4q39da9sk00"          # specialist course, A$149
+BUY_CALL = "https://buy.stripe.com/eVqdRa2II0jHg8Lahe9sk01"            # specialist course + call, A$449
+BUY_GEN_COURSE = "https://buy.stripe.com/eVqaEYgzy3vT3lZahe9sk02"      # non-specialist course, A$99
+BUY_GEN_CALL = "https://buy.stripe.com/7sY4gA2II0jH8Gj7529sk03"        # non-specialist course + call, A$399
+PRICE_COURSE, PRICE_CALL, PRICE_GEN_COURSE, PRICE_GEN_CALL = "149", "449", "99", "399"
+BUY_LINKS = (BUY_COURSE, BUY_CALL, BUY_GEN_COURSE, BUY_GEN_CALL)
+# Set LIVE = True once test purchases have worked. Until then the page is hidden from Google and shows "launching soon".
+LIVE = False
 SOON = "mailto:hello@thedoctornetwork.com.au?subject=Doctor%20to%20Australia%20course"
 
 MODULES = [
     ("Is Australia right for you?", "Where the work is, what it pays, and metro versus regional life."),
     ("Medical registration pathways", "Expedited specialist, specialist, competent authority and standard pathways, and which one is yours."),
-    ("Specialist college assessment", "How RANZCP, RACGP and the other colleges assess overseas specialists, and how long it takes."),
+    ("Specialist college assessment, or AMC exams and hospital jobs", "Specialist course: how RANZCP, RACGP and the other colleges assess overseas specialists. Non-specialist course: the AMC exams, workplace-based assessment and how hospitals recruit."),
     ("Your paperwork", "Primary source verification, the April 2026 English test scores, good standing and criminal history checks."),
     ("Visas", "How employer-sponsored visas work, what they cost and the road to permanent residency."),
     ("Medicare and where you can work", "The 10-year moratorium, DPA and DWS, provider numbers and how to shorten the 10 years."),
@@ -36,7 +42,8 @@ MODULES = [
 ]
 
 FAQ = [
-    ("Who is this course for?", "Overseas-trained doctors at any level who want to work in Australia, from junior doctors to consultants. There's extra depth for GPs and psychiatrists, because that's where we recruit most."),
+    ("Who is this course for?", "Overseas-trained doctors at any level who want to work in Australia. There are two versions: one for specialists (including GPs and psychiatrists) and one for non-specialists, such as hospital doctors, registrars and medical officers."),
+    ("Which course is right for me?", "Choose the specialist course if you've finished specialist training at home, including GP training. Choose the non-specialist course if you haven't. The two share most modules. Module 3 is different: specialists get college assessment, non-specialists get the AMC exams and hospital jobs. Not sure? Email us before you buy."),
     ("How do I get access?", "Straight after you pay, we email you a private link to your course. It works on any device, and you can get a fresh link any time from the course page using the email you paid with."),
     ("Is the information up to date?", "Every rule, fee and timeframe was checked against official sources in December 2026, and each module links to them. We update the course when the rules change. Registration and visa rules change often, so always check the official sources before you act."),
     ("Is this migration or legal advice?", "No. The course is general information only. It explains how the system works, but it isn't migration, legal, tax or financial advice. For advice about your own visa, speak to a registered migration agent."),
@@ -50,14 +57,14 @@ def main():
     url = f"{SITE}/{FNAME}"
     title = "Doctor to Australia: Online Course for Overseas Doctors | The Doctor Network"
     desc = ("The complete online course for overseas-trained doctors moving to Australia: registration pathways, "
-            "Medicare, visas, finding a job and the move. A$149.")[:158]
+            "Medicare, visas, finding a job and the move. From A$99.")[:158]
     h = set_head(read("about.html"), title, desc, url, og_type="website")
     h = re.sub(r'<meta name="robots"[^>]*>', "", h)
     if not LIVE:
         h = h.replace("</head>", '<meta name="robots" content="noindex, nofollow"></head>', 1)
 
-    buy = (f'<a class="button coral" href="{BUY_COURSE}" data-buy="course">Get the course: A${PRICE_COURSE} →</a>'
-           f'<a class="button outline" href="{BUY_CALL}" data-buy="course_call">Course + 1:1 call: A${PRICE_CALL}</a>')
+    buy = (f'<a class="button coral" href="#pricing">Specialists: from A${PRICE_COURSE} →</a>'
+           f'<a class="button outline" href="#pricing">Non-specialists: from A${PRICE_GEN_COURSE}</a>')
     hero = (f'<section class="page-hero"><div class="shell"><div class="kicker">Online course for overseas doctors</div>'
             f'<h1>Your complete guide to working as a doctor in Australia.</h1>'
             f'<p>Registration, Medicare, visas, finding your first job and the move itself, in 10 plain-English modules. '
@@ -76,7 +83,8 @@ def main():
            '<h2>Built for the doctors we help every week.</h2>'
            '<p><strong>GPs:</strong> billing splits, DPA locations and whether you can use the new fast-track pathway (UK, Irish and NZ GPs often can).</p>'
            '<p><strong>Psychiatrists:</strong> RANZCP assessment or the fast track for UK MRCPsych holders, and where the demand is.</p>'
-           '<p><strong>Other specialists and junior doctors:</strong> your registration pathway, the AMC exams if you need them, and how hospital recruitment works.</p></div>'
+           '<p><strong>Other specialists:</strong> your college assessment, supervision and where to look for work.</p>'
+           '<p><strong>Non-specialists:</strong> hospital doctors, registrars and medical officers get their own, lower-priced course, with the AMC exams, workplace-based assessment and how hospital recruitment works.</p></div>'
            '<div><h2>Why from us?</h2><p>The Doctor Network is an Australian medical recruitment agency. We place overseas-trained doctors into Australian roles, '
            'so we know where people get stuck: the paperwork that expires, the Medicare rule nobody mentions, the job that can\'t supervise you.</p>'
            '<p>Pay and job numbers in the course come from the live roles on our own jobs board.</p></div></div></section>')
@@ -88,15 +96,26 @@ def main():
                 f'<p style="font-family:var(--head);font-size:40px;font-weight:800;color:var(--ink);margin:6px 0 14px">A${price}</p>'
                 f'<ul style="margin:0 0 22px;padding-left:20px;color:var(--ink-2)">{li}</ul>'
                 f'<a class="{cls}" href="{href}" data-buy="{kind}">Buy now →</a></article>')
+    def group(title, sub, cards):
+        return (f'<h3 style="margin:34px 0 6px">{e(title)}</h3><p style="color:var(--ink-2);margin:0 0 18px">{e(sub)}</p>'
+                f'<div class="spec-links">{cards}</div>')
     pricing = ('<section class="section white" id="pricing"><div class="shell"><div class="section-heading"><div class="kicker">Pricing</div>'
-               '<h2>One payment. Yours to keep.</h2></div><div class="spec-links">' +
-               card("Doctor to Australia course", PRICE_COURSE,
-                    ["All 10 modules and checklists", "Timeline, budget planner and country notes", "Links to every official source",
-                     "Updates when the rules change"], BUY_COURSE, "course", True) +
-               card("Course + 1:1 pathway call", PRICE_CALL,
-                    ["Everything in the course", "45-minute video call with The Doctor Network",
-                     "Your likely pathway, roles, locations and timeline", "Book a time that suits you"], BUY_CALL, "course_call", False) +
-               '</div><p style="margin-top:20px;color:var(--muted);font-size:15px">Prices in Australian dollars. Payment is handled securely by Stripe. '
+               '<h2>Two courses. One payment. Yours to keep.</h2></div>' +
+               group("For specialists", "GPs, psychiatrists and other specialists who've finished specialist training.",
+                     card("Specialist course", PRICE_COURSE,
+                          ["All 10 modules and checklists, with specialist college assessment", "Timeline, budget planner and country notes",
+                           "Links to every official source", "Updates when the rules change"], BUY_COURSE, "course", True) +
+                     card("Specialist course + 1:1 pathway call", PRICE_CALL,
+                          ["Everything in the specialist course", "45-minute video call with The Doctor Network",
+                           "Your likely pathway, roles, locations and timeline", "Book a time that suits you"], BUY_CALL, "course_call", False)) +
+               group("For non-specialists", "Hospital doctors, registrars and medical officers who haven't finished specialist training.",
+                     card("Non-specialist course", PRICE_GEN_COURSE,
+                          ["All 10 modules and checklists, with AMC exams and hospital jobs", "Timeline, budget planner and country notes",
+                           "Links to every official source", "Updates when the rules change"], BUY_GEN_COURSE, "gen_course", True) +
+                     card("Non-specialist course + 1:1 pathway call", PRICE_GEN_CALL,
+                          ["Everything in the non-specialist course", "45-minute video call with The Doctor Network",
+                           "Your likely pathway, roles, locations and timeline", "Book a time that suits you"], BUY_GEN_CALL, "gen_course_call", False)) +
+               '<p style="margin-top:20px;color:var(--muted);font-size:15px">Prices in Australian dollars. Payment is handled securely by Stripe. '
                '<strong>All sales are final. We don\'t offer refunds for change of mind.</strong> This doesn\'t affect your rights under the Australian Consumer Law.</p>'
                '<p style="color:var(--muted);font-size:15px">Already bought it? <a class="text-link" href="course.html">Open your course →</a></p></div></section>')
 
@@ -110,7 +129,7 @@ def main():
                   'Buying the course is separate from our recruitment service and doesn\'t guarantee a role.</p></div></section>')
 
     track = ('<script>document.addEventListener("click",function(ev){var a=ev.target.closest("[data-buy]");'
-             'if(a&&window.gtag)gtag("event","begin_checkout",{currency:"AUD",value:a.dataset.buy==="course_call"?' + PRICE_CALL + ':' + PRICE_COURSE +
+             'if(a&&window.gtag)gtag("event","begin_checkout",{currency:"AUD",value:({course:' + PRICE_COURSE + ',course_call:' + PRICE_CALL + ',gen_course:' + PRICE_GEN_COURSE + ',gen_course_call:' + PRICE_GEN_CALL + '})[a.dataset.buy]||0'
              ',items:[{item_id:a.dataset.buy,item_name:"Doctor to Australia "+a.dataset.buy}]});});</script>')
     main = hero + inside + who + pricing + faq + disclaimer + track
     h = re.sub(r"<main>.*?</main>", lambda m: "<main>" + main + "</main>", h, count=1, flags=re.S)
@@ -118,16 +137,17 @@ def main():
     course_ld = {"@context": "https://schema.org", "@type": "Course", "name": "Doctor to Australia",
                  "description": desc, "url": url, "inLanguage": "en-AU",
                  "provider": {"@type": "Organization", "name": "The Doctor Network", "sameAs": SITE + "/"},
-                 "offers": [{"@type": "Offer", "category": "Paid", "price": PRICE_COURSE, "priceCurrency": "AUD", "url": url},
-                            {"@type": "Offer", "category": "Paid", "price": PRICE_CALL, "priceCurrency": "AUD", "url": url}],
+                 "offers": [{"@type": "Offer", "category": "Paid", "price": p, "priceCurrency": "AUD", "url": url}
+                            for p in (PRICE_GEN_COURSE, PRICE_COURSE, PRICE_GEN_CALL, PRICE_CALL)],
                  "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT3H"}}
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (course_ld, faq_ld))
     h = h.replace("</head>", ld + "</head>", 1)
     if not LIVE:
-        h = h.replace(BUY_COURSE, SOON).replace(BUY_CALL, SOON)
-        h = h.replace("Buy now →", "Launching soon: email us →").replace(f"Get the course: A${PRICE_COURSE} →", "Launching soon: email us to hear first →")
+        for link in BUY_LINKS:
+            h = h.replace(link, SOON)
+        h = h.replace("Buy now →", "Launching soon: email us →")
     write(FNAME, h)
     print("built", FNAME)
 
