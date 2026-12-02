@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Builds doctor-to-australia.html, the sales page for the Doctor to Australia online course.
+
+    python3 scripts/build_course_sales_page.py
+
+The page shell (header, footer, analytics) comes from about.html. The buy buttons point at the Stripe
+payment links below. The course content itself is never in this repo: it is served to paid buyers only,
+from Supabase, by course.html.
+"""
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_job_pages import SITE, read, write, set_head, e  # noqa: E402
+
+FNAME = "doctor-to-australia.html"
+BUY_COURSE = "https://buy.stripe.com/COURSE_LINK"        # A$149, set once the live payment link exists
+BUY_CALL = "https://buy.stripe.com/COURSE_CALL_LINK"     # A$449
+PRICE_COURSE, PRICE_CALL = "149", "449"
+LIVE = "_LINK" not in BUY_COURSE + BUY_CALL   # until the real payment links are set, the page is hidden from Google and shows "launching soon"
+SOON = "mailto:hello@thedoctornetwork.com.au?subject=Doctor%20to%20Australia%20course"
+
+MODULES = [
+    ("Is Australia right for you?", "Where the work is, what it pays, and metro versus regional life."),
+    ("Medical registration pathways", "Expedited specialist, specialist, competent authority and standard pathways, and which one is yours."),
+    ("Specialist college assessment", "How RANZCP, RACGP and the other colleges assess overseas specialists, and how long it takes."),
+    ("Your paperwork", "Primary source verification, the April 2026 English test scores, good standing and criminal history checks."),
+    ("Visas", "How employer-sponsored visas work, what they cost and the road to permanent residency."),
+    ("Medicare and where you can work", "The 10-year moratorium, DPA and DWS, provider numbers and how to shorten the 10 years."),
+    ("Landing the job", "The three checks for every role, an Australian-style CV, interviews and sponsorship."),
+    ("Before day one", "Credentialing, police and Working with Children Checks, immunisation and indemnity."),
+    ("Money", "Tax file number, employee or contractor, super and banking."),
+    ("The move", "Health cover, housing, schools, driving and your first 30 days."),
+]
+
+FAQ = [
+    ("Who is this course for?", "Overseas-trained doctors at any level who want to work in Australia, from junior doctors to consultants. There's extra depth for GPs and psychiatrists, because that's where we recruit most."),
+    ("How do I get access?", "Straight after you pay, we email you a private link to your course. It works on any device, and you can get a fresh link any time from the course page using the email you paid with."),
+    ("Is the information up to date?", "Every rule, fee and timeframe was checked against official sources in December 2026, and each module links to them. We update the course when the rules change. Registration and visa rules change often, so always check the official sources before you act."),
+    ("Is this migration or legal advice?", "No. The course is general information only. It explains how the system works, but it isn't migration, legal, tax or financial advice. For advice about your own visa, speak to a registered migration agent."),
+    ("Does buying the course mean you'll find me a job?", "No. The course is completely separate from our recruitment service. We're paid by employers, never by doctors, so you never pay us to find you a job. If you'd like help finding a role, you can join the Network for free."),
+    ("What happens on the 1:1 pathway call?", "A 45-minute Google Meet call with The Doctor Network. We look at your qualifications and experience, the registration pathway you're likely on, the kinds of roles and locations that suit you, and a realistic timeline. Visa questions are best taken to a registered migration agent."),
+    ("Can I get a refund?", "All sales are final, and we don't offer refunds for change of mind. This doesn't affect your rights under the Australian Consumer Law. If something's wrong with the course or you can't access it, email hello@thedoctornetwork.com.au and we'll fix it."),
+]
+
+
+def main():
+    url = f"{SITE}/{FNAME}"
+    title = "Doctor to Australia: Online Course for Overseas Doctors | The Doctor Network"
+    desc = ("The complete online course for overseas-trained doctors moving to Australia: registration pathways, "
+            "Medicare, visas, finding a job and the move. A$149.")[:158]
+    h = set_head(read("about.html"), title, desc, url, og_type="website")
+    h = re.sub(r'<meta name="robots"[^>]*>', "", h)
+    if not LIVE:
+        h = h.replace("</head>", '<meta name="robots" content="noindex, nofollow"></head>', 1)
+
+    buy = (f'<a class="button coral" href="{BUY_COURSE}" data-buy="course">Get the course: A${PRICE_COURSE} →</a>'
+           f'<a class="button outline" href="{BUY_CALL}" data-buy="course_call">Course + 1:1 call: A${PRICE_CALL}</a>')
+    hero = (f'<section class="page-hero"><div class="shell"><div class="kicker">Online course for overseas doctors</div>'
+            f'<h1>Your complete guide to working as a doctor in Australia.</h1>'
+            f'<p>Registration, Medicare, visas, finding your first job and the move itself, in 10 plain-English modules. '
+            f'Written by Australian medical recruiters and checked against the official sources.</p>'
+            f'<div class="hero-actions">{buy}</div></div></section>')
+
+    mods = "".join(f'<article class="feature-card"><h3>Module {i}: {e(t)}</h3><p>{e(d)}</p></article>'
+                   for i, (t, d) in enumerate(MODULES, 1))
+    inside = (f'<section class="section white"><div class="shell"><div class="section-heading"><div class="kicker">What\'s inside</div>'
+              f'<h2>Ten modules, from deciding to move to your first 30 days.</h2></div>'
+              f'<div class="feature-grid">{mods}</div>'
+              f'<p style="margin-top:24px">Every module ends with a checklist, so you always know your next step. Plus a timeline, a budget planner, '
+              f'notes for doctors from the UK, Ireland, NZ, India, South Africa and more, and links to every official source.</p></div></section>')
+
+    who = ('<section class="section"><div class="shell content-grid"><div><div class="kicker">Who it\'s for</div>'
+           '<h2>Built for the doctors we help every week.</h2>'
+           '<p><strong>GPs:</strong> billing splits, DPA locations and whether you can use the new fast-track pathway (UK, Irish and NZ GPs often can).</p>'
+           '<p><strong>Psychiatrists:</strong> RANZCP assessment or the fast track for UK MRCPsych holders, and where the demand is.</p>'
+           '<p><strong>Other specialists and junior doctors:</strong> your registration pathway, the AMC exams if you need them, and how hospital recruitment works.</p></div>'
+           '<div><h2>Why from us?</h2><p>The Doctor Network is an Australian medical recruitment agency. We place overseas-trained doctors into Australian roles, '
+           'so we know where people get stuck: the paperwork that expires, the Medicare rule nobody mentions, the job that can\'t supervise you.</p>'
+           '<p>Pay and job numbers in the course come from the live roles on our own jobs board.</p></div></div></section>')
+
+    def card(name, price, points, href, kind, primary):
+        li = "".join(f"<li>{e(p)}</li>" for p in points)
+        cls = "button coral" if primary else "button outline"
+        return (f'<article class="feature-card" style="padding:32px"><h3>{e(name)}</h3>'
+                f'<p style="font-family:var(--head);font-size:40px;font-weight:800;color:var(--ink);margin:6px 0 14px">A${price}</p>'
+                f'<ul style="margin:0 0 22px;padding-left:20px;color:var(--ink-2)">{li}</ul>'
+                f'<a class="{cls}" href="{href}" data-buy="{kind}">Buy now →</a></article>')
+    pricing = ('<section class="section white" id="pricing"><div class="shell"><div class="section-heading"><div class="kicker">Pricing</div>'
+               '<h2>One payment. Yours to keep.</h2></div><div class="spec-links">' +
+               card("Doctor to Australia course", PRICE_COURSE,
+                    ["All 10 modules and checklists", "Timeline, budget planner and country notes", "Links to every official source",
+                     "Updates when the rules change"], BUY_COURSE, "course", True) +
+               card("Course + 1:1 pathway call", PRICE_CALL,
+                    ["Everything in the course", "45-minute video call with The Doctor Network",
+                     "Your likely pathway, roles, locations and timeline", "Book a time that suits you"], BUY_CALL, "course_call", False) +
+               '</div><p style="margin-top:20px;color:var(--muted);font-size:15px">Prices in Australian dollars. Payment is handled securely by Stripe. '
+               '<strong>All sales are final. We don\'t offer refunds for change of mind.</strong> This doesn\'t affect your rights under the Australian Consumer Law.</p>'
+               '<p style="color:var(--muted);font-size:15px">Already bought it? <a class="text-link" href="course.html">Open your course →</a></p></div></section>')
+
+    faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ)
+    faq = (f'<section class="section"><div class="shell faq-grid"><div><div class="kicker">Questions</div><h2>Good to know.</h2>'
+           f'<p>Anything else? Email <a class="text-link" href="mailto:hello@thedoctornetwork.com.au">hello@thedoctornetwork.com.au</a>.</p></div>'
+           f'<div class="faq left">{faq_html}</div></div></section>')
+    disclaimer = ('<section class="section white"><div class="shell"><p style="color:var(--muted);font-size:14px;max-width:820px">'
+                  'Doctor to Australia is general information only, current at the date shown in each module. It isn\'t migration, legal, tax or financial advice. '
+                  'Rules change often, so always check the official sources linked in the course. For advice about your own visa, speak to a registered migration agent. '
+                  'Buying the course is separate from our recruitment service and doesn\'t guarantee a role.</p></div></section>')
+
+    track = ('<script>document.addEventListener("click",function(ev){var a=ev.target.closest("[data-buy]");'
+             'if(a&&window.gtag)gtag("event","begin_checkout",{currency:"AUD",value:a.dataset.buy==="course_call"?' + PRICE_CALL + ':' + PRICE_COURSE +
+             ',items:[{item_id:a.dataset.buy,item_name:"Doctor to Australia "+a.dataset.buy}]});});</script>')
+    main = hero + inside + who + pricing + faq + disclaimer + track
+    h = re.sub(r"<main>.*?</main>", lambda m: "<main>" + main + "</main>", h, count=1, flags=re.S)
+
+    course_ld = {"@context": "https://schema.org", "@type": "Course", "name": "Doctor to Australia",
+                 "description": desc, "url": url, "inLanguage": "en-AU",
+                 "provider": {"@type": "Organization", "name": "The Doctor Network", "sameAs": SITE + "/"},
+                 "offers": [{"@type": "Offer", "category": "Paid", "price": PRICE_COURSE, "priceCurrency": "AUD", "url": url},
+                            {"@type": "Offer", "category": "Paid", "price": PRICE_CALL, "priceCurrency": "AUD", "url": url}],
+                 "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT3H"}}
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (course_ld, faq_ld))
+    h = h.replace("</head>", ld + "</head>", 1)
+    if not LIVE:
+        h = h.replace(BUY_COURSE, SOON).replace(BUY_CALL, SOON)
+        h = h.replace("Buy now →", "Launching soon: email us →").replace(f"Get the course: A${PRICE_COURSE} →", "Launching soon: email us to hear first →")
+    write(FNAME, h)
+    print("built", FNAME)
+
+
+if __name__ == "__main__":
+    main()
