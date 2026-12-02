@@ -13,6 +13,7 @@ The JSON file holds:
   minutes      read time
   date         YYYY-MM-DD (defaults to today, Sydney time)
   body_html    the article body: <p>, <h2>, <h3>, <ul>, <table class="rate-table"> etc.
+  home         optional, false to leave the article off the homepage (it still goes on Insights)
 
 The page shell (header, footer, analytics, styles) is copied from an existing article, so it stays in step
 with the site. The script also adds the article to the top of Insights and the homepage, and to the sitemap.
@@ -121,7 +122,7 @@ def main():
     home = read("index.html")
     lines = home.split("\n")
     idx = [i for i, l in enumerate(lines) if l.strip().startswith('<article class="insight">')]
-    if idx:
+    if idx and a.get("home", True):
         cards = [lines[i] for i in idx if f'href="{slug}.html"' not in lines[i]]
         indent = re.match(r"\s*", lines[idx[0]]).group(0)
         cards = [indent + card(a, arrow="")] + cards

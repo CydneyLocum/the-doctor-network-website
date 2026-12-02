@@ -131,7 +131,14 @@ def main():
     track = ('<script>document.addEventListener("click",function(ev){var a=ev.target.closest("[data-buy]");'
              'if(a&&window.gtag)gtag("event","begin_checkout",{currency:"AUD",value:({course:' + PRICE_COURSE + ',course_call:' + PRICE_CALL + ',gen_course:' + PRICE_GEN_COURSE + ',gen_course_call:' + PRICE_GEN_CALL + '})[a.dataset.buy]||0'
              ',items:[{item_id:a.dataset.buy,item_name:"Doctor to Australia "+a.dataset.buy}]});});</script>')
-    main = hero + inside + who + pricing + faq + disclaimer + track
+    countries = [("uk", "UK"), ("ireland", "Ireland"), ("new-zealand", "New Zealand"), ("south-africa", "South Africa"),
+                 ("india", "India"), ("nigeria", "Nigeria"), ("the-philippines", "Philippines")]
+    guides = ('<section class="section white"><div class="shell"><div class="section-heading"><div class="kicker">Free guides</div>'
+              '<h2>Moving from your country.</h2></div><div class="spec-pills">' +
+              "".join(f'<a class="pill hub-link" href="moving-to-australia-as-a-doctor-from-{c}.html">{n}</a>' for c, n in countries) +
+              '</div><p style="margin-top:18px"><a class="text-link" href="ahpra-english-test-requirements-doctors-2026.html">AHPRA English test scores 2026 →</a><br>'
+              '<a class="text-link" href="expedited-specialist-pathway-australia.html">The Expedited Specialist pathway explained →</a></p></div></section>')
+    main = hero + inside + who + pricing + guides + faq + disclaimer + track
     h = re.sub(r"<main>.*?</main>", lambda m: "<main>" + main + "</main>", h, count=1, flags=re.S)
 
     course_ld = {"@context": "https://schema.org", "@type": "Course", "name": "Doctor to Australia",
