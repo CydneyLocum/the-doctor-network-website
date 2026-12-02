@@ -63,8 +63,8 @@ def main():
     if not LIVE:
         h = h.replace("</head>", '<meta name="robots" content="noindex, nofollow"></head>', 1)
 
-    buy = (f'<a class="button coral" href="#pricing">Specialists: from A${PRICE_COURSE} →</a>'
-           f'<a class="button outline" href="#pricing">Non-specialists: from A${PRICE_GEN_COURSE}</a>')
+    buy = (f'<a class="button coral" href="#specialists">Specialists: from A${PRICE_COURSE} →</a>'
+           f'<a class="button outline" href="#non-specialists">Non-specialists: from A${PRICE_GEN_COURSE}</a>')
     hero = (f'<section class="page-hero"><div class="shell"><div class="kicker">Online course for overseas doctors</div>'
             f'<h1>Your complete guide to working as a doctor in Australia.</h1>'
             f'<p>Registration, Medicare, visas, finding your first job and the move itself, in 10 plain-English modules. '
@@ -96,19 +96,19 @@ def main():
                 f'<p style="font-family:var(--head);font-size:40px;font-weight:800;color:var(--ink);margin:6px 0 14px">A${price}</p>'
                 f'<ul style="margin:0 0 22px;padding-left:20px;color:var(--ink-2)">{li}</ul>'
                 f'<a class="{cls}" href="{href}" data-buy="{kind}">Buy now →</a></article>')
-    def group(title, sub, cards):
-        return (f'<h3 style="margin:34px 0 6px">{e(title)}</h3><p style="color:var(--ink-2);margin:0 0 18px">{e(sub)}</p>'
+    def group(gid, title, sub, cards):
+        return (f'<h3 id="{gid}" style="margin:34px 0 6px;scroll-margin-top:110px">{e(title)}</h3><p style="color:var(--ink-2);margin:0 0 18px">{e(sub)}</p>'
                 f'<div class="spec-links">{cards}</div>')
     pricing = ('<section class="section white" id="pricing"><div class="shell"><div class="section-heading"><div class="kicker">Pricing</div>'
                '<h2>Two courses. One payment. Yours to keep.</h2></div>' +
-               group("For specialists", "GPs, psychiatrists and other specialists who've finished specialist training.",
+               group("specialists", "For specialists", "GPs, psychiatrists and other specialists who've finished specialist training.",
                      card("Specialist course", PRICE_COURSE,
                           ["All 10 modules and checklists, with specialist college assessment", "Timeline, budget planner and country notes",
                            "Links to every official source", "Updates when the rules change"], BUY_COURSE, "course", True) +
                      card("Specialist course + 1:1 pathway call", PRICE_CALL,
                           ["Everything in the specialist course", "45-minute video call with The Doctor Network",
                            "Your likely pathway, roles, locations and timeline", "Book a time that suits you"], BUY_CALL, "course_call", False)) +
-               group("For non-specialists", "Hospital doctors, registrars and medical officers who haven't finished specialist training.",
+               group("non-specialists", "For non-specialists", "Hospital doctors, registrars and medical officers who haven't finished specialist training.",
                      card("Non-specialist course", PRICE_GEN_COURSE,
                           ["All 10 modules and checklists, with AMC exams and hospital jobs", "Timeline, budget planner and country notes",
                            "Links to every official source", "Updates when the rules change"], BUY_GEN_COURSE, "gen_course", True) +
