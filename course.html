@@ -13,11 +13,12 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QEE73VMZ5W"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QEE73VMZ5W',{page_location:location.origin+location.pathname});</script>
 <style>
-  :root{--cream:#FAF9F6;--ink:#142328;--coral:#F76747;--coral-soft:#FDE3DC;--green:#1F574C;--green-soft:#E3EEEB;--muted:#5B6B70;--line:#E7E3DA;}
+  :root{--cream:#FAF9F6;--ink:#142328;--coral:#F76747;--coral-soft:#FDE3DC;--green:#1F574C;--green-soft:#E3EEEB;--muted:#5B6B70;--line:#E7E3DA;--ease:cubic-bezier(.2,.8,.2,1);}
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{font-family:'Manrope',Arial,sans-serif;margin:0;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;}
-  .wrap{max-width:1120px;margin:0 auto;padding:24px 20px 48px;}
+  #scrollbar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--coral),#FFB199);z-index:50;border-radius:0 4px 4px 0;}
+  .wrap{max-width:1160px;margin:0 auto;padding:24px 20px 48px;}
   .narrow{max-width:560px;margin:0 auto;}
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;}
   .logo{text-decoration:none;color:var(--ink);display:inline-block;}
@@ -29,76 +30,147 @@
   .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 1px 2px rgba(20,35,40,.04);}
   h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);}
   h1{font-size:26px;font-weight:800;margin:0 0 6px;letter-spacing:-.01em;line-height:1.25;}
-  h2{font-size:22px;font-weight:800;margin:0 0 14px;line-height:1.3;}
-  h3{font-size:17px;font-weight:700;margin:26px 0 10px;}
-  p,li{font-size:15px;line-height:1.65;}
+  h3{font-size:18px;font-weight:800;margin:30px 0 10px;}
+  p,li{font-size:15.5px;line-height:1.7;}
   .sub{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0 0 20px;}
   label.f{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px;font-weight:700;}
-  input[type=email]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit;background:var(--cream);color:var(--ink);}
+  input[type=email],input[type=number]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit;background:var(--cream);color:var(--ink);}
   input:focus{outline:2px solid var(--coral);outline-offset:1px;border-color:transparent;}
-  .btn{display:inline-block;background:var(--coral);color:#fff;border:none;padding:12px 24px;border-radius:999px;font-size:14.5px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit;}
-  .btn:hover{background:#E4532F;}
+  .btn{display:inline-block;background:var(--coral);color:#fff;border:none;padding:12px 24px;border-radius:999px;font-size:14.5px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit;transition:transform .2s var(--ease),box-shadow .2s,background .15s;}
+  .btn:hover{background:#E4532F;transform:translateY(-2px);box-shadow:0 8px 20px rgba(247,103,71,.3);}
+  .btn:active{transform:translateY(0);}
   .btn:disabled{opacity:.65;cursor:default;}
-  .btn-secondary,.btn-secondary:hover{background:var(--green-soft);color:var(--green);}
+  .btn-secondary,.btn-secondary:hover{background:var(--green-soft);color:var(--green);box-shadow:none;}
+  .btn-ghost,.btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;}
   .note{background:var(--green-soft);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--green);margin:0 0 18px;line-height:1.55;}
   .note-error{background:var(--coral-soft);color:#B83F22;}
   .hp{position:absolute;left:-9999px;}
-  /* course layout */
   .layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;align-items:start;}
   .side{position:sticky;top:16px;}
   .side .card{padding:18px;}
-  .progress-label{font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 8px;}
-  .bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px;}
-  .bar span{display:block;height:100%;background:var(--coral);border-radius:999px;width:0;transition:width .3s;}
+  .ringrow{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+  .ring{position:relative;width:64px;height:64px;flex:none;}
+  .ring svg{transform:rotate(-90deg);width:100%;height:100%;}
+  .ring circle{fill:none;stroke-width:7;}
+  .ring .bg{stroke:var(--line);}
+  .ring .fg{stroke:var(--coral);stroke-linecap:round;transition:stroke-dashoffset .9s var(--ease);}
+  .ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;}
+  .ring.big{width:132px;height:132px;}
+  .ring.big b{font-size:30px;color:#fff;}
+  .ring.big .bg{stroke:rgba(255,255,255,.18);}
   .nav{list-style:none;margin:0;padding:0;}
-  .nav li{margin:0;}
-  .nav a{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;line-height:1.35;}
-  .nav a:hover{background:var(--cream);}
+  .nav a{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;line-height:1.35;transition:background .15s,transform .2s var(--ease);}
+  .nav a:hover{background:var(--cream);transform:translateX(3px);}
   .nav a.active{background:var(--coral-soft);color:#B83F22;}
-  .nav .tick{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid var(--line);margin-top:1px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:#fff;}
-  .nav .tick.part{border-color:var(--coral);}
-  .nav .tick.done{background:var(--green);border-color:var(--green);}
+  .tick{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid var(--line);margin-top:1px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:#fff;transition:all .3s var(--ease);}
+  .tick.part{border-color:var(--coral);}
+  .tick.done{background:var(--green);border-color:var(--green);animation:pop .4s var(--ease);}
   .call-box{background:var(--green-soft);border-radius:16px;padding:14px;margin-top:14px;font-size:13.5px;color:var(--green);line-height:1.5;}
   .call-box a{color:var(--green);font-weight:800;}
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#142328 0%,#1F574C 100%);color:#fff;border-radius:22px;padding:36px 36px 34px;margin-bottom:18px;}
+  .hero h2{color:#fff;font-size:30px;font-weight:800;line-height:1.2;margin:6px 0 10px;letter-spacing:-.015em;max-width:640px;position:relative;}
+  .hero p{color:rgba(255,255,255,.82);margin:0;max-width:600px;position:relative;font-size:16px;}
+  .hero .kicker{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#FFB199;position:relative;}
+  .hero .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;position:relative;}
+  .hero .chip{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;backdrop-filter:blur(4px);}
+  .blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:float 12s ease-in-out infinite;}
+  .blob.a{width:240px;height:240px;background:var(--coral);right:-60px;top:-80px;}
+  .blob.b{width:180px;height:180px;background:#3FA58F;right:160px;bottom:-110px;animation-delay:-5s;}
+  .bignum{position:absolute;right:28px;bottom:-34px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:170px;line-height:1;color:rgba(255,255,255,.07);user-select:none;}
+  .hero.home{display:flex;gap:28px;align-items:center;flex-wrap:wrap;}
+  .hero.home > div{position:relative;}
   .content{padding:32px 36px;}
-  .content .kicker{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin-bottom:6px;}
   .content a{color:#B83F22;font-weight:700;}
   .content ul,.content ol{padding-left:22px;}
   .content li{margin-bottom:6px;}
-  .rate-table-wrap{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:14px;}
+  .body > *{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease);}
+  .body > .in{opacity:1;transform:none;}
+  .body h3{display:flex;align-items:center;gap:10px;}
+  .body h3:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--coral);flex:none;box-shadow:0 0 0 5px var(--coral-soft);}
+  .rate-table-wrap{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:16px;}
   .rate-table{border-collapse:collapse;width:100%;font-size:14px;}
-  .rate-table th,.rate-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5;}
+  .rate-table th,.rate-table td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5;}
   .rate-table th{background:var(--cream);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;}
   .rate-table tr:last-child td{border-bottom:none;}
+  .rate-table tbody tr{transition:background .15s;}
+  .rate-table tbody tr:hover{background:#FFF6F3;}
   .course-checklist{list-style:none;padding:0 !important;margin:8px 0 0;}
-  .course-checklist li{background:var(--cream);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;}
-  .course-checklist label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;cursor:pointer;font-size:15px;line-height:1.5;}
-  .course-checklist input{width:18px;height:18px;margin-top:3px;accent-color:var(--green);flex:0 0 18px;}
-  .course-checklist input:checked + span{color:var(--muted);text-decoration:line-through;}
+  .course-checklist li{background:var(--cream);border:1.5px solid var(--line);border-radius:14px;margin-bottom:9px;transition:transform .2s var(--ease),border-color .2s,background .2s;}
+  .course-checklist li:hover{transform:translateX(4px);border-color:var(--coral);}
+  .course-checklist li.on{background:var(--green-soft);border-color:transparent;}
+  .course-checklist label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;cursor:pointer;font-size:15px;line-height:1.5;}
+  .course-checklist input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:1px 0 0;border:2px solid #C9C3B6;border-radius:7px;flex:0 0 22px;background:#fff;cursor:pointer;transition:all .2s var(--ease);position:relative;}
+  .course-checklist input:checked{background:var(--green);border-color:var(--green);animation:pop .35s var(--ease);}
+  .course-checklist input:checked:after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);}
+  .course-checklist input:checked + span{color:var(--green);}
+  /* widgets */
+  .widget{background:linear-gradient(135deg,#FFF6F3,#FDE3DC);border-radius:20px;padding:24px;margin:22px 0;}
+  .widget h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;margin:0 0 4px;}
+  .widget .wk{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B83F22;margin-bottom:6px;}
+  .widget p{margin:6px 0 14px;font-size:15px;}
+  .opts{display:flex;gap:10px;flex-wrap:wrap;}
+  .opt{background:#fff;border:2px solid transparent;border-radius:14px;padding:11px 18px;font:700 14.5px 'Manrope',sans-serif;color:var(--ink);cursor:pointer;transition:all .2s var(--ease);}
+  .opt:hover{border-color:var(--coral);transform:translateY(-2px);}
+  .wstep{animation:slide .45s var(--ease);}
+  .result{background:#fff;border-radius:16px;padding:18px;border-left:5px solid var(--green);}
+  .result strong.big{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;color:var(--green);margin-bottom:4px;}
+  .linkbtn{background:none;border:none;color:#B83F22;font:700 13.5px 'Manrope',sans-serif;cursor:pointer;padding:0;margin-top:12px;}
+  .calc{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:380px;}
+  .calc input{background:#fff;}
+  .total{font-family:'Plus Jakarta Sans',sans-serif;font-size:34px;font-weight:800;color:var(--ink);margin-top:14px;}
+  .small{font-size:12.5px;color:var(--muted);}
+  /* home grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;}
+  .mcard{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s,border-color .2s;opacity:0;animation:rise .6s var(--ease) forwards;}
+  .mcard:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(20,35,40,.1);border-color:var(--coral);}
+  .mcard .n{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:13px;color:#B83F22;background:var(--coral-soft);border-radius:999px;padding:4px 10px;display:inline-block;margin-bottom:12px;}
+  .mcard.done .n{background:var(--green-soft);color:var(--green);}
+  .mcard h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:16.5px;margin:0 0 6px;line-height:1.3;}
+  .mcard p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.5;}
+  .mcard .mini{height:5px;background:var(--line);border-radius:999px;margin-top:14px;overflow:hidden;}
+  .mcard .mini span{display:block;height:100%;background:var(--coral);border-radius:999px;transition:width .8s var(--ease);}
+  .mcard.done .mini span{background:var(--green);}
   .pager{display:flex;justify-content:space-between;gap:12px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap;}
   .tools{display:flex;gap:14px;align-items:center;margin-top:12px;flex-wrap:wrap;font-size:13px;}
   .tools button{background:none;border:none;color:var(--muted);font-family:inherit;font-weight:700;cursor:pointer;padding:0;font-size:13px;}
   .menu-btn{display:none;}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;font-weight:700;font-size:14.5px;z-index:60;transition:transform .5s var(--ease);box-shadow:0 12px 30px rgba(0,0,0,.25);white-space:nowrap;}
+  .toast.show{transform:translate(-50%,0);}
+  .confetti{position:fixed;top:-12px;width:10px;height:14px;z-index:55;pointer-events:none;animation:fall linear forwards;}
+  .view{animation:slide .5s var(--ease);}
   .footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px;line-height:1.7;}
   .footer a{color:var(--coral);font-weight:700;text-decoration:none;}
+  @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-24px,22px) scale(1.12)}}
+  @keyframes slide{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
   @media (max-width:860px){
     .layout{grid-template-columns:1fr;}
     .side{position:static;}
     .side .nav-wrap{display:none;}
-    .side.open .nav-wrap{display:block;}
-    .menu-btn{display:inline-block;margin-bottom:4px;}
+    .side.open .nav-wrap{display:block;margin-top:12px;}
+    .menu-btn{display:inline-block;}
     .content{padding:24px 18px;}
+    .hero{padding:26px 22px;}
+    .hero h2{font-size:24px;}
+    .bignum{font-size:110px;}
     .logo-word{font-size:20px;}
   }
+  @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}.body > *{opacity:1;transform:none;}.mcard{opacity:1;}}
   @media print{
-    .side,.topbar,.pager,.tools,.footer{display:none !important;}
+    .side,.topbar,.pager,.tools,.footer,.widget,#scrollbar,.blob{display:none !important;}
     .layout{display:block;}
     .card{border:none;box-shadow:none;padding:0;}
+    .hero{background:none;color:#000;padding:0;}.hero h2,.hero p{color:#000;}
+    .body > *{opacity:1;transform:none;}
     body{background:#fff;}
   }
 </style>
 </head>
 <body>
+<div id="scrollbar"></div>
 <div class="wrap">
   <div class="topbar">
     <a class="logo" href="https://thedoctornetwork.com.au/" aria-label="The Doctor Network">
@@ -109,6 +181,7 @@
   <div id="app"><div class="card narrow"><p class="sub">Loading your course&hellip;</p></div></div>
   <div class="footer">Questions about the course? Email <a href="mailto:hello@thedoctornetwork.com.au">hello@thedoctornetwork.com.au</a><br>General information only, not migration, legal, tax or financial advice. Doctors are better connected.</div>
 </div>
+<div class="toast" id="toast"></div>
 <script>
 var API = "https://vgavcmazlmgflyqlmbns.supabase.co/functions/v1/course-portal";
 var KEY = "tdn_course_t", app = document.getElementById("app");
@@ -116,6 +189,7 @@ var data = null, current = null;
 function store(k, v){ try{ if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){ return null; } }
 function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function post(body){ return fetch(API, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(body) }).then(function(r){ return r.json().then(function(j){ return { ok: r.ok, status: r.status, body: j }; }); }); }
+function short(t){ return t.replace(/^Module \d+: /, ""); }
 
 var params = new URLSearchParams(location.search);
 var token = params.get("t") || store(KEY) || "";
@@ -125,7 +199,7 @@ if (params.get("t")){
 }
 
 function signIn(msg, isPaid){
-  app.innerHTML = '<div class="card narrow">' +
+  app.innerHTML = '<div class="card narrow view">' +
     (isPaid ? '<h1>Thanks, payment received</h1><p class="sub">Your private course link is on its way to the email you used at checkout. It usually arrives within a minute or two, so check your junk folder too.</p><div class="note">Didn\'t get it? Enter your email below and we\'ll send it again.</div>'
             : '<h1>Open your course</h1><p class="sub">Enter the email you used to buy <strong>Doctor to Australia</strong> and we\'ll email you a private link to your course.</p>') +
     (msg ? '<div class="note ' + (msg.err ? "note-error" : "") + '">' + esc(msg.text) + '</div>' : '') +
@@ -144,51 +218,136 @@ function signIn(msg, isPaid){
 }
 
 function checksFor(slug){ try{ return JSON.parse(store("tdn_course_checks_" + slug) || "{}"); }catch(e){ return {}; } }
-function moduleStatus(m){
+function frac(m){
   var total = (m.body_html.match(/type="checkbox"/g) || []).length;
-  if (!total) return store("tdn_course_seen_" + m.slug) ? "done" : "";
+  if (!total) return store("tdn_course_seen_" + m.slug) ? 1 : 0;
   var c = checksFor(m.slug), n = 0; for (var k in c) if (c[k]) n++;
-  return n >= total ? "done" : (n ? "part" : "");
+  return Math.min(1, n / total);
 }
+function overall(){ var s = 0; data.modules.forEach(function(m){ s += frac(m); }); return Math.round(s / data.modules.length * 100); }
+function ring(pct, big){
+  var r = 26, c = 2 * Math.PI * r;
+  return '<div class="ring ' + (big ? "big" : "") + '"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" cx="32" cy="32" r="26" stroke-dasharray="' + c + '" stroke-dashoffset="' + c + '" data-to="' + (c * (1 - pct / 100)) + '"/></svg><b>' + pct + '%</b></div>';
+}
+function animateRings(){ requestAnimationFrame(function(){ setTimeout(function(){ document.querySelectorAll(".ring .fg").forEach(function(el){ el.style.strokeDashoffset = el.dataset.to; }); }, 60); }); }
 function renderNav(){
-  var done = 0;
-  var items = data.modules.map(function(m){
-    var st = moduleStatus(m); if (st === "done") done++;
-    return '<li><a href="#' + m.slug + '" class="' + (current && current.slug === m.slug ? "active" : "") + '"><span class="tick ' + st + '">' + (st === "done" ? "&#10003;" : "") + '</span><span>' + esc(m.title) + '</span></a></li>';
-  }).join("");
-  var pct = Math.round(done / data.modules.length * 100);
   var first = String(data.name || "").trim().split(/\s+/)[0];
-  return '<div class="card"><button class="btn btn-secondary menu-btn" type="button" id="menu">Course menu</button><div class="nav-wrap">' +
-    (first ? '<p style="margin:0 0 10px;font-weight:700">Hi ' + esc(first) + '</p>' : '') +
-    '<p class="progress-label">Your progress: ' + pct + '%</p><div class="bar"><span style="width:' + pct + '%"></span></div>' +
-    '<ul class="nav">' + items + '</ul>' +
+  var items = '<li><a href="#home" class="' + (!current ? "active" : "") + '"><span class="tick" style="border:none">&#8962;</span><span>Your journey</span></a></li>' +
+    data.modules.map(function(m){
+      var f = frac(m), st = f >= 1 ? "done" : (f > 0 ? "part" : "");
+      return '<li><a href="#' + m.slug + '" class="' + (current && current.slug === m.slug ? "active" : "") + '"><span class="tick ' + st + '">' + (st === "done" ? "&#10003;" : "") + '</span><span>' + esc(m.title) + '</span></a></li>';
+    }).join("");
+  return '<div class="card"><div class="ringrow">' + ring(overall()) + '<div><div style="font-weight:800;font-family:\'Plus Jakarta Sans\',sans-serif">' + (first ? "Hi " + esc(first) : "Your progress") + '</div><div class="small">Your move, step by step</div></div></div>' +
+    '<button class="btn btn-secondary menu-btn" type="button" id="menu">Course menu</button><div class="nav-wrap"><ul class="nav">' + items + '</ul>' +
     (data.bookingUrl ? '<div class="call-box"><strong>Your 1:1 pathway call</strong><br>45 minutes with The Doctor Network on Google Meet. Skim Modules 1 to 3 first.<br><a href="' + esc(data.bookingUrl) + '" target="_blank" rel="noopener">Book your call &rarr;</a></div>' : '') +
     '</div></div>';
 }
+function refreshNav(){ document.getElementById("side").innerHTML = renderNav(); bindMenu(); animateRings(); }
+function bindMenu(){ var b = document.getElementById("menu"); if (b) b.onclick = function(){ document.getElementById("side").classList.toggle("open"); }; }
+
+function toast(t){ var el = document.getElementById("toast"); el.textContent = t; el.classList.add("show"); setTimeout(function(){ el.classList.remove("show"); }, 3200); }
+function confetti(){
+  if (window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  var cols = ["#F76747","#1F574C","#FFB199","#3FA58F","#FDE3DC","#142328"];
+  for (var i = 0; i < 70; i++){
+    var d = document.createElement("i"); d.className = "confetti";
+    d.style.left = Math.random() * 100 + "vw"; d.style.background = cols[i % cols.length];
+    d.style.animationDuration = (1.6 + Math.random() * 1.8) + "s"; d.style.animationDelay = (Math.random() * .5) + "s";
+    d.style.borderRadius = i % 3 ? "2px" : "50%"; d.style.transform = "rotate(" + Math.random() * 360 + "deg)";
+    document.body.appendChild(d); (function(n){ setTimeout(function(){ n.remove(); }, 4200); })(d);
+  }
+}
+
+/* interactive tools */
+var PATHS = {
+  q1:{ q:"Have you finished specialist training? (GP training counts.)", a:[["Yes","q2"],["No, not yet","q3"]] },
+  q2:{ q:"Is your qualification on the fast-track list? For example UK MRCGP or MRCPsych with a CCT, Irish MICGP with CSCST, or NZ FRNZCGP.", a:[["Yes","r_exp"],["No","r_spec"],["Not sure","r_spec"]] },
+  q3:{ q:"Did you train, or pass the licensing exams, in the UK, Ireland, the US, Canada or New Zealand?", a:[["Yes","r_ca"],["No","r_std"]] },
+  r_exp:{ r:"Expedited Specialist pathway", t:"The fast track. You apply straight to Ahpra and usually do about 6 months of supervised practice. Read the fast-track section below, then check the Board's accepted list." },
+  r_spec:{ r:"Specialist pathway (college assessment)", t:"Your college assesses how comparable your training is. If you weren't sure about the fast-track list, check it first. Then go to Module 3." },
+  r_ca:{ r:"Competent Authority pathway", t:"AMC verification, a job offer, provisional registration and 12 months of supervised practice, then general registration." },
+  r_std:{ r:"Standard pathway (AMC exams)", t:"Start with the AMC MCQ exam, then the clinical exam or workplace-based assessment. Book the MCQ early." }
+};
+function pathStep(box, id){
+  var s = PATHS[id], h;
+  if (s.q) h = '<div class="wstep"><p><strong>' + esc(s.q) + '</strong></p><div class="opts">' + s.a.map(function(a){ return '<button type="button" class="opt" data-go="' + a[1] + '">' + esc(a[0]) + '</button>'; }).join("") + '</div></div>';
+  else { h = '<div class="wstep result"><span class="small">Your likely pathway</span><strong class="big">' + esc(s.r) + '</strong>' + esc(s.t) + '<br><button type="button" class="linkbtn" data-go="q1">&#8635; Start again</button></div><p class="small" style="margin:10px 0 0">A guide only. Ahpra and your college make the decision.</p>'; if (window.gtag) gtag("event","course_pathway_result",{ pathway:id }); }
+  box.querySelector(".wbody").innerHTML = h;
+  box.querySelectorAll("[data-go]").forEach(function(b){ b.onclick = function(){ pathStep(box, b.dataset.go); }; });
+}
+function addWidgets(slug, body){
+  var w = document.createElement("div"); w.className = "widget";
+  if (slug === "module-2"){
+    w.innerHTML = '<div class="wk">Interactive</div><h4>Find your pathway in 3 clicks</h4><div class="wbody"></div>';
+    body.insertBefore(w, body.children[1] || null); pathStep(w, "q1");
+  } else if (slug === "module-5"){
+    w.innerHTML = '<div class="wk">Interactive</div><h4>Visa cost calculator</h4><p>Skills in Demand (482) application charges for you and your family.</p><div class="calc"><div><label class="f">Other adults</label><input type="number" id="ca" min="0" max="6" value="1"></div><div><label class="f">Children</label><input type="number" id="cc" min="0" max="10" value="0"></div></div><div class="total" id="ct"></div><div class="small">You A$4,015, each other adult A$4,015, each child A$1,005 (from 1 July 2026). Health checks and agent fees are extra.</div>';
+    var hs = body.querySelectorAll("h3"), anchor = null; hs.forEach(function(h){ if (/What it costs/.test(h.textContent)) anchor = h; });
+    body.insertBefore(w, anchor);
+    var up = function(){ var a = Math.max(0, +w.querySelector("#ca").value || 0), c = Math.max(0, +w.querySelector("#cc").value || 0); w.querySelector("#ct").textContent = "A$" + (4015 + a * 4015 + c * 1005).toLocaleString("en-AU"); };
+    w.querySelector("#ca").oninput = up; w.querySelector("#cc").oninput = up; up();
+  }
+}
+
+function home(){
+  current = null;
+  var pct = overall(), first = String(data.name || "").trim().split(/\s+/)[0];
+  var next = data.modules.filter(function(m){ return frac(m) < 1; })[0] || data.modules[0];
+  var cards = data.modules.map(function(m, i){
+    var f = frac(m), isMod = m.slug.indexOf("module-") === 0;
+    return '<a class="mcard ' + (f >= 1 ? "done" : "") + '" href="#' + m.slug + '" style="animation-delay:' + (i * 55) + 'ms"><span class="n">' + (f >= 1 ? "&#10003; Done" : (isMod ? "Module " + m.slug.split("-")[1] : (i === 0 ? "Start here" : "Reference"))) + '</span><h4>' + esc(short(m.title)) + '</h4><p>' + esc(m.summary || "") + '</p><div class="mini"><span style="width:' + Math.round(f * 100) + '%"></span></div></a>';
+  }).join("");
+  app.innerHTML = '<div class="layout"><aside class="side" id="side">' + renderNav() + '</aside><div class="view">' +
+    '<div class="hero home"><span class="blob a"></span><span class="blob b"></span><div>' + ring(pct, true) + '</div><div style="flex:1;min-width:240px"><div class="kicker">Doctor to Australia</div><h2>' + (first ? esc(first) + ", your" : "Your") + ' move to Australia ' + (pct ? "is under way." : "starts here.") + '</h2><p>Ten modules, one step at a time. Tick off each checklist and watch your progress grow.</p><div class="meta"><a class="btn" href="#' + next.slug + '">' + (pct ? "Continue: " : "Start: ") + esc(short(next.title)) + ' &rarr;</a></div></div></div>' +
+    '<div class="grid">' + cards + '</div></div></div>';
+  bindMenu(); animateRings(); window.scrollTo(0, 0);
+}
 function show(slug){
-  var i = 0; data.modules.forEach(function(m, k){ if (m.slug === slug) i = k; });
+  if (!slug || slug === "home") return home();
+  var i = -1; data.modules.forEach(function(m, k){ if (m.slug === slug) i = k; });
+  if (i < 0) return home();
   current = data.modules[i];
-  store("tdn_course_seen_" + current.slug, "1");
-  var prev = data.modules[i - 1], next = data.modules[i + 1];
-  var kicker = i === 0 ? "Start here" : (current.slug.indexOf("module-") === 0 ? "Module " + current.slug.split("-")[1] + " of 10" : "Reference");
-  var title = current.title.replace(/^Module \d+: /, "");
-  app.innerHTML = '<div class="layout"><aside class="side" id="side">' + renderNav() + '</aside>' +
-    '<article class="card content"><div class="kicker">' + esc(kicker) + '</div><h2>' + esc(title) + '</h2>' + current.body_html +
-    '<div class="pager">' + (prev ? '<a class="btn btn-secondary" href="#' + prev.slug + '">&larr; ' + esc(prev.title.replace(/^Module \d+: /, "")) + '</a>' : '<span></span>') +
-    (next ? '<a class="btn" href="#' + next.slug + '">' + esc(next.title.replace(/^Module \d+: /, "")) + ' &rarr;</a>' : '<span></span>') + '</div>' +
+  store("tdn_course_seen_" + current.slug, "1"); store("tdn_course_last", current.slug);
+  var prev = data.modules[i - 1], next = data.modules[i + 1], isMod = current.slug.indexOf("module-") === 0;
+  var kicker = i === 0 ? "Start here" : (isMod ? "Module " + current.slug.split("-")[1] + " of 10" : "Reference");
+  var mins = Math.max(3, Math.round(current.body_html.replace(/<[^>]+>/g, " ").split(/\s+/).length / 180));
+  var nChecks = (current.body_html.match(/type="checkbox"/g) || []).length;
+  app.innerHTML = '<div class="layout"><aside class="side" id="side">' + renderNav() + '</aside><div class="view">' +
+    '<div class="hero"><span class="blob a"></span><span class="blob b"></span>' + (isMod ? '<span class="bignum">' + current.slug.split("-")[1] + '</span>' : '') +
+    '<div class="kicker">' + esc(kicker) + '</div><h2>' + esc(short(current.title)) + '</h2><p>' + esc(current.summary || "") + '</p><div class="meta"><span class="chip">' + mins + ' min read</span>' + (nChecks ? '<span class="chip">' + nChecks + ' checklist items</span>' : '') + '</div></div>' +
+    '<article class="card content"><div class="body">' + current.body_html + '</div>' +
+    '<div class="pager">' + (prev ? '<a class="btn btn-secondary" href="#' + prev.slug + '">&larr; ' + esc(short(prev.title)) + '</a>' : '<a class="btn btn-secondary" href="#home">&larr; Your journey</a>') +
+    (next ? '<a class="btn" href="#' + next.slug + '">Next: ' + esc(short(next.title)) + ' &rarr;</a>' : '<a class="btn" href="#home">Back to your journey &rarr;</a>') + '</div>' +
     '<div class="tools"><button type="button" onclick="window.print()">Print or save this module as PDF</button>' +
-    (data.updatedAt ? '<span style="color:var(--muted)">Last updated ' + new Date(data.updatedAt).toLocaleDateString("en-AU", { day:"numeric", month:"long", year:"numeric" }) + '</span>' : '') + '</div></article></div>';
-  var saved = checksFor(current.slug);
-  app.querySelectorAll('.content input[type=checkbox]').forEach(function(cb, k){
-    cb.checked = !!saved[k];
-    cb.addEventListener("change", function(){ var c = checksFor(current.slug); c[k] = cb.checked; store("tdn_course_checks_" + current.slug, JSON.stringify(c)); document.getElementById("side").innerHTML = renderNav(); bindMenu(); });
+    (data.updatedAt ? '<span style="color:var(--muted)">Last updated ' + new Date(data.updatedAt).toLocaleDateString("en-AU", { day:"numeric", month:"long", year:"numeric" }) + '</span>' : '') + '</div></article></div></div>';
+  var body = app.querySelector(".body");
+  addWidgets(current.slug, body);
+  var saved = checksFor(current.slug), boxes = body.querySelectorAll('.course-checklist input[type=checkbox]');
+  boxes.forEach(function(cb, k){
+    cb.checked = !!saved[k]; cb.closest("li").classList.toggle("on", cb.checked);
+    cb.addEventListener("change", function(){
+      var c = checksFor(current.slug); c[k] = cb.checked; store("tdn_course_checks_" + current.slug, JSON.stringify(c));
+      cb.closest("li").classList.toggle("on", cb.checked);
+      var done = 0; boxes.forEach(function(b){ if (b.checked) done++; });
+      if (cb.checked && done === boxes.length){ confetti(); toast(overall() >= 100 ? "Course complete. You're ready for Australia!" : "Module complete. Nice work!"); if (window.gtag) gtag("event","course_module_complete",{ module: current.slug }); }
+      refreshNav();
+    });
   });
-  bindMenu();
-  window.scrollTo(0, 0);
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }); }, { rootMargin:"0px 0px -8% 0px" });
+    Array.prototype.forEach.call(body.children, function(el){ io.observe(el); });
+  } else Array.prototype.forEach.call(body.children, function(el){ el.classList.add("in"); });
+  bindMenu(); animateRings(); window.scrollTo(0, 0);
   if (window.gtag) gtag("event", "course_module_view", { module: current.slug });
 }
-function bindMenu(){ var b = document.getElementById("menu"); if (b) b.onclick = function(){ document.getElementById("side").classList.toggle("open"); }; }
-window.addEventListener("hashchange", function(){ if (data) show(location.hash.slice(1) || data.modules[0].slug); });
+window.addEventListener("hashchange", function(){ if (data) show(location.hash.slice(1)); });
+window.addEventListener("scroll", function(){ var h = document.documentElement, max = h.scrollHeight - h.clientHeight; document.getElementById("scrollbar").style.width = (current && max > 0 ? h.scrollTop / max * 100 : 0) + "%"; }, { passive:true });
+window.addEventListener("keydown", function(e){
+  if (!data || !current || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  var i = data.modules.indexOf(current);
+  if (e.key === "ArrowRight" && data.modules[i + 1]) location.hash = data.modules[i + 1].slug;
+  if (e.key === "ArrowLeft" && data.modules[i - 1]) location.hash = data.modules[i - 1].slug;
+});
 
 if (!token){ signIn(null, params.get("paid") === "1"); }
 else {
@@ -196,8 +355,7 @@ else {
     if (!r.ok || !r.body.modules){ store(KEY, null); signIn({ text: "That course link isn't working any more. Enter your email and we'll send you a fresh one.", err: true }); return; }
     data = r.body;
     if (!data.modules.length){ app.innerHTML = '<div class="card narrow"><p>Your course is being updated. Please check back shortly.</p></div>'; return; }
-    show(location.hash.slice(1) || store("tdn_course_last") || data.modules[0].slug);
-    window.addEventListener("hashchange", function(){ store("tdn_course_last", location.hash.slice(1)); });
+    show(location.hash.slice(1));
   }).catch(function(){ app.innerHTML = '<div class="card narrow"><p>We couldn\'t load your course just now. Please refresh the page, or email hello@thedoctornetwork.com.au if it keeps happening.</p></div>'; });
 }
 </script>
