@@ -93,14 +93,14 @@ function render(d){
       fetch(API_BASE + "?token=" + encodeURIComponent(token), { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ name: name, agree: true }) })
         .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
         .then(function(res){
-          if (!res.ok){ btn.disabled = false; btn.textContent = "Accept booking"; err.textContent = res.j.error || "Something went wrong - please try again."; return; }
+          if (!res.ok){ btn.disabled = false; btn.textContent = "Accept booking"; err.textContent = res.j.error || "Sorry, something went wrong. Please try again in a moment."; return; }
           render(res.j); window.scrollTo({ top: 0, behavior: "smooth" });
         })
-        .catch(function(){ btn.disabled = false; btn.textContent = "Accept booking"; err.textContent = "Couldn't connect - please check your internet and try again."; });
+        .catch(function(){ btn.disabled = false; btn.textContent = "Accept booking"; err.textContent = "We couldn't connect. Please check your internet and try again."; });
     });
   }
 }
-if (!token){ app.innerHTML = '<div class="card"><p>This link is missing its code. Please use the button in your email.</p></div>'; }
+if (!token){ app.innerHTML = '<div class="card"><p>This link looks incomplete. Please use the button in your email, or contact hello@thedoctornetwork.com.au and we’ll help.</p></div>'; }
 else {
   fetch(API_BASE + "?token=" + encodeURIComponent(token))
     .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })

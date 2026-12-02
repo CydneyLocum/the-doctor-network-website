@@ -61,7 +61,7 @@ function renderError(message){
 }
 
 if (!token){
-  renderError("This link is missing its access token.");
+  renderError("This link looks incomplete. Please use the button in your email.");
 } else {
   loadData();
 }
@@ -111,7 +111,7 @@ function renderDoctor(data, errorMsg){
         return { date: e.date, hours: hoursInput ? hoursInput.value : "", notes: notesInput ? notesInput.value : "" };
       });
       apiPost({ entries: entries }).then(function(r){
-        if (!r.ok){ renderDoctor(data, (r.body && r.body.error) || "Something went wrong. Please try again."); return; }
+        if (!r.ok){ renderDoctor(data, (r.body && r.body.error) || "Sorry, something went wrong. Please try again in a moment."); return; }
         app.innerHTML = "<h1>Thanks, " + esc(data.doctorName) + "!</h1><p>Your hours for " + esc(fmtDate(data.periodStart)) + " to " + esc(fmtDate(data.periodEnd)) + " have been submitted for approval. No further action needed for now.</p>";
       }).catch(function(){ renderDoctor(data, "We couldn't save your hours right now. Please try again shortly."); });
     });
@@ -120,12 +120,12 @@ function renderDoctor(data, errorMsg){
 
 function renderApprover(data, errorMsg, prefillName){
   if (data.mode === "waiting"){
-    app.innerHTML = "<h1>Not ready yet</h1><p>" + esc(data.waitingMessage) + "</p>";
+    app.innerHTML = "<h1>Not quite ready yet</h1><p>" + esc(data.waitingMessage) + "</p>";
     return;
   }
   if (data.mode === "done"){
     var when = data.approvedAt ? fmtDate(data.approvedAt.slice(0,10)) : "";
-    app.innerHTML = "<h1>Already handled</h1><p>This timesheet was " + (data.status === "Approved" ? "approved" : "actioned") + " by " + esc(data.approvedByName || "") + (when ? " on " + when : "") + ".</p>";
+    app.innerHTML = "<h1>All done here</h1><p>This timesheet was " + (data.status === "Approved" ? "approved" : "actioned") + " by " + esc(data.approvedByName || "") + (when ? " on " + when : "") + ".</p>";
     return;
   }
 
@@ -158,7 +158,7 @@ function renderApprover(data, errorMsg, prefillName){
     if (!confirmHours){ renderApprover(data, "Please tick the box confirming the hours are accurate before approving.", name); return; }
     btn.disabled = true; btn.textContent = "Approving...";
     apiPost({ approverName: name, confirmHours: true, action: "approve" }).then(function(r){
-      if (!r.ok){ renderApprover(data, (r.body && r.body.error) || "Something went wrong. Please try again.", name); return; }
+      if (!r.ok){ renderApprover(data, (r.body && r.body.error) || "Sorry, something went wrong. Please try again in a moment.", name); return; }
       app.innerHTML = "<h1>Approved</h1><p>Thanks " + esc(r.body.approverName) + ", these hours are confirmed. The Doctor Network will take it from here.</p>";
     }).catch(function(){ renderApprover(data, "We couldn't save this right now. Please try again shortly.", name); });
   });
@@ -170,7 +170,7 @@ function renderApprover(data, errorMsg, prefillName){
     if (!name){ renderApprover(data, "Please enter your full name.", name); return; }
     btn.disabled = true; btn.textContent = "Sending...";
     apiPost({ approverName: name, action: "request_changes", changeNotes: notes }).then(function(r){
-      if (!r.ok){ renderApprover(data, (r.body && r.body.error) || "Something went wrong. Please try again.", name); return; }
+      if (!r.ok){ renderApprover(data, (r.body && r.body.error) || "Sorry, something went wrong. Please try again in a moment.", name); return; }
       app.innerHTML = "<h1>Changes requested</h1><p>Thanks " + esc(r.body.approverName) + ", we've asked the doctor to update their hours.</p>";
     }).catch(function(){ renderApprover(data, "We couldn't save this right now. Please try again shortly.", name); });
   });

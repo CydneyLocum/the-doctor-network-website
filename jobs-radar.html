@@ -58,13 +58,13 @@
     var d={firstName:f.firstName.value.trim(),lastName:f.lastName.value.trim(),email:f.email.value.trim(),
       specialty:f.specialty.value,grade:f.grade.value,mobile:f.mobile.value.trim(),consent:f.consent.checked,website:f.website.value,src:src};
     if(!d.firstName||!d.lastName) return say('Please add your first and last name.','error');
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return say('Please check your email address.','error');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return say('That email address doesn’t look quite right. Could you check it?','error');
     if(!d.consent) return say('Please tick the box so we can email you your link.','error');
     btn.disabled=true; btn.textContent='Sending...'; say('');
     fetch('https://vgavcmazlmgflyqlmbns.supabase.co/functions/v1/radar-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
       .then(function(r){return r.json().then(function(b){return {ok:r.ok,b:b};});})
       .then(function(r){
-        if(!r.ok){btn.disabled=false;btn.textContent='Email me my radar link';return say((r.b&&r.b.error)||'Something went wrong. Please try again.','error');}
+        if(!r.ok){btn.disabled=false;btn.textContent='Email me my radar link';return say((r.b&&r.b.error)||'Sorry, something went wrong. Please try again in a moment.','error');}
         f.querySelector('.form-grid').innerHTML='<div class="field full"><h3>Check your inbox.</h3><p>We\'ve emailed your radar link to '+d.email.replace(/[<>&"]/g,'')+'. It can take a couple of minutes, so check your junk folder too. Questions? Email <a href="mailto:hello@thedoctornetwork.com.au">hello@thedoctornetwork.com.au</a>.</p></div>';
         if(window.gtag) gtag('event','radar_request',{specialty:d.specialty});
       })

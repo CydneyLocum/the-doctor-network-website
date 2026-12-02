@@ -252,7 +252,7 @@ function submit(e){
       if (res.ok && res.j.ok) return thanks(res.j.firstName || data.firstName);
       if (res.j && res.j.mode === "completed") return thanks(data.firstName);
       btn.disabled = false; btn.textContent = "Send my feedback";
-      err.innerHTML = '<div class="msg err">' + esc((res.j && res.j.error) || "Something went wrong. Please try again.") + '</div>';
+      err.innerHTML = '<div class="msg err">' + esc((res.j && res.j.error) || "Sorry, something went wrong. Please try again in a moment.") + '</div>';
     })
     .catch(function(){
       btn.disabled = false; btn.textContent = "Send my feedback";

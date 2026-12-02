@@ -462,7 +462,7 @@ async function loadJobDetail(){
   if(!title) return;
   const id=new URLSearchParams(location.search).get('id');
   if(!id){
-    title.textContent='Opportunity not found';
+    title.textContent='We couldn’t find this role';
     return;
   }
   try{
@@ -549,7 +549,7 @@ async function loadJobDetail(){
     script.textContent=JSON.stringify(schema);
     document.head.appendChild(script);
   }catch(err){
-    title.textContent='Opportunity not found';
+    title.textContent='We couldn’t find this role';
     document.getElementById('jobSummary').textContent='This role may have closed or is no longer published. You can still join the network for future opportunities.';
     document.getElementById('jobDetail').innerHTML='<a class="button coral" href="join.html">Join the Network</a>';
   }

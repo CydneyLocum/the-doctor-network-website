@@ -244,7 +244,7 @@ function submit(){
   .then(function(r){
     if (r.ok){ showSigned(r.body.firstName, r.body.signedAt, r.body.emailedTo, r.body.copyDelayed); return; }
     if (r.body && r.body.mode === "signed"){ showSigned(data.firstName, null, null, false); return; }
-    msg.innerHTML = '<div class="msg err">' + esc((r.body && r.body.error) || "Something went wrong. Please try again.") + '</div>';
+    msg.innerHTML = '<div class="msg err">' + esc((r.body && r.body.error) || "Sorry, something went wrong. Please try again in a moment.") + '</div>';
     btn.textContent = "Sign and submit"; update();
   }).catch(function(){
     msg.innerHTML = '<div class="msg err">We couldn’t reach our server. Check your connection and try again.</div>';

@@ -127,14 +127,14 @@ def signup_page():
     script = ('<script>(function(){var f=document.getElementById("leadForm");if(!f)return;var st=document.getElementById("lfStatus"),go=document.getElementById("lfGo");'
               'var p=new URLSearchParams(location.search);var src=["utm_source","utm_medium","utm_campaign"].map(function(k){return p.get(k)}).filter(Boolean).join(" / ")||document.referrer||"website";'
               'f.addEventListener("submit",function(ev){ev.preventDefault();var d=new FormData(f);var email=String(d.get("email")||"").trim();'
-              'if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)){st.textContent="Please check your email address.";return;}'
+              'if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)){st.textContent="That email address doesn\'t look quite right. Could you check it?";return;}'
               'go.disabled=true;st.textContent="Sending…";'
               f'fetch("{API}",{{method:"POST",headers:{{"Content-Type":"application/json"}},body:JSON.stringify({{action:"signup",name:d.get("name"),email:email,track:d.get("track"),country:d.get("country"),website:d.get("website"),source:String(src).slice(0,120)}})}})'
               '.then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(x){'
-              'if(!x.ok){st.textContent=(x.j&&x.j.error)||"Something went wrong. Please try again.";go.disabled=false;return;}'
+              'if(!x.ok){st.textContent=(x.j&&x.j.error)||"Sorry, something went wrong. Please try again in a moment.";go.disabled=false;return;}'
               'f.hidden=true;document.getElementById("leadDone").hidden=false;'
               'if(window.gtag)gtag("event","generate_lead",{lead_type:"dta_checklist",track:d.get("track")});'
-              '}).catch(function(){st.textContent="Something went wrong. Please try again.";go.disabled=false;});});})();</script>')
+              '}).catch(function(){st.textContent="Sorry, something went wrong. Please try again in a moment.";go.disabled=false;});});})();</script>')
     h = put_main(h, main + script)
     write(fname, h)
     print("built", fname)
@@ -171,7 +171,7 @@ def checklist_page():
         '<p>The <strong>Doctor to Australia</strong> course walks you through each of these steps in plain English, with the fees, timeframes and official links, '
         'written by Australian medical recruiters. From A$99.</p>'
         '<p><a class="button coral" href="doctor-to-australia.html">See the course →</a> <a class="button outline" href="join.html">Talk to us about roles</a></p></div>'
-        '<p style="color:var(--muted);font-size:14px;margin-top:24px">General information only, current as at December 2026. Not migration, legal, tax or financial advice. '
+        '<p style="color:var(--muted);font-size:14px;margin-top:24px">General information only, current as at December 2026. It isn\'t migration, legal, tax or financial advice. '
         'Rules change often, so always check the official sources.</p></div></section>'
     )
     script = ('<script>(function(){var K="dta_checklist_v1",s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}'

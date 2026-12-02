@@ -113,7 +113,7 @@ function renderError(message){
 }
 
 if (!token){
-  renderError("This link is missing its access token.");
+  renderError("This link looks incomplete. Please use the button in your email.");
 } else {
   loadData();
 }
@@ -208,7 +208,7 @@ function doSave(data, payload, buttons){
   buttons.forEach(function(b){ if (b){ b.disabled = true; b.textContent = "Saving..."; } });
   var firstSave = !data.radarSaved;
   apiPost(payload).then(function(r){
-    if (!r.ok){ renderPage(data, (r.body && r.body.error) || "Something went wrong. Please try again.", true); return; }
+    if (!r.ok){ renderPage(data, (r.body && r.body.error) || "Sorry, something went wrong. Please try again in a moment.", true); return; }
     editing = false; dirty = false;
     r.body.radarSaved = true; r.body.radarUnsubscribed = false;
     renderPage(r.body, firstSave
@@ -382,7 +382,7 @@ function renderPage(data, statusMsg, statusIsError){
       var jobId = btn.getAttribute("data-interest");
       btn.disabled = true; btn.textContent = "Sending...";
       apiPost({ action: "express_interest", jobId: jobId }).then(function(r){
-        if (!r.ok){ btn.disabled = false; btn.textContent = "I'm interested"; renderPage(data, (r.body && r.body.error) || "Something went wrong. Please try again.", true); return; }
+        if (!r.ok){ btn.disabled = false; btn.textContent = "I'm interested"; renderPage(data, (r.body && r.body.error) || "Sorry, something went wrong. Please try again in a moment.", true); return; }
         btn.classList.add("btn-secondary");
         btn.textContent = "✓ We'll be in touch";
         var job = jobs.filter(function(j){ return j.id === jobId; })[0];

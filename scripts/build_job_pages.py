@@ -44,6 +44,40 @@ def e(v):
     return html.escape(str(v or ""), quote=True)
 
 
+# Friendlier wording for job text that comes straight from clients' sheets and job notes.
+# Each rule rewrites a blunt phrase into the site's warmer tone without changing what the role needs.
+A = r"(?:'|’|&#x27;|&#39;)"
+FRIENDLY = [
+    (r"[,;]?\s*don" + A + r"?t want IMG" + A + r"?s\b\.?", ""),          # never publish an exclusion like this
+    (r"(?im)^[ \t]*Domestic GPs only\.?[ \t]*\n?", ""),
+    (r"\bOnly local VR GP\b", "VR GP"),
+    (r"\bVR female only\b", "VR, and the practice is looking for a female GP"),
+    (r"(?<=[a-z0-9])[ \t]+female only\b", ". The practice is looking for a female GP"),
+    (r"\bfemale only\b", "The practice is looking for a female GP"),
+    (r"\bVR only please\b", "VR GPs, please"),
+    (r"-\s*No superviosion\s*-\s*only VR needed", "- no supervision on site, so it suits a VR GP"),
+    (r"\bNot looking for a locum at this stage\b", "Permanent role for now, rather than a locum"),
+    (r"\bNot looking for locum\b", "Permanent role, rather than a locum"),
+    (r"\bLooking for permanent only\b", "Looking for a permanent GP"),
+    (r"\bMust have paediatrics and womens health experience\b", "Experience in paediatrics and women" + "'" + "s health is needed"),
+    (r"\bApplicants must hold FRACGP or FACRRM\.", "You" + "'" + "ll need FRACGP or FACRRM."),
+    (r"\bMust be able to work flexibly across the service" + A + r"s mental health facilities\.", "You" + "'" + "ll work flexibly across the service" + "'" + "s mental health facilities."),
+    (r"\(must cover all dates\)", "(ideally covering all dates)"),
+    (r"\bFull dates required;", "Ideally covering the full dates;"),
+    (r"\bOn-call is required and may include public holidays\.", "Includes on-call, which may fall on public holidays."),
+    (r"\bParticipation in the on-call roster is required and is included in the daily rate", "The role includes the on-call roster, which is covered in the daily rate"),
+    (r"\bOn-call required\.", "Includes on-call."),
+]
+
+
+def friendly(v):
+    if not isinstance(v, str) or not v:
+        return v
+    for pat, rep in FRIENDLY:
+        v = re.sub(pat, rep, v, flags=re.I)
+    return v
+
+
 def para(v):
     return e(v).replace("\n", "<br>")
 
@@ -236,6 +270,7 @@ def sub(j):
 
 
 def build_page(template, j, name, posted):
+    j = {k: friendly(v) for k, v in j.items()}
     url = f"{SITE}/{name}"
     where = place(j)
     kind = f"{j.get('employmentType')} job" if j.get("employmentType") else "Job"
@@ -484,7 +519,7 @@ def build_hubs(template, items):
          "For most regional and remote locums, yes: flights, accommodation and often a car are covered on top of the day rate. "
          "Check each role, as packages differ."),
         ("Do registrars and CMOs earn the same?",
-         "No. These figures are for consultant roles only. Registrar, trainee and career medical officer locums are paid at different rates."),
+         "Not quite. These figures are for consultant roles. Registrar, trainee and career medical officer locums are paid at different rates, so get in touch and we'll give you a guide."),
     ]
     faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faq)
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
@@ -633,7 +668,8 @@ def gp_record(cols):
     if sm:
         start = dt.date.fromisoformat(sm.group(1)).strftime("%-d %b %Y") if sm.group(1) >= TODAY else "ASAP"
     # never show the practice: remove its name (and contact details, just in case) from the free-text details
-    details = offer
+    details = friendly(offer)
+    perm = friendly(perm)
     if practice:
         details = re.sub(re.escape(practice), "the practice", details, flags=re.I)
     details = re.sub(r"\S+@\S+|https?://\S+|www\.\S+|(\+61|\b0)[\d\s]{8,}", "", details)
@@ -695,7 +731,7 @@ def build_gp_page(template, g, name, posted):
     body = [f'<ul class="job-facts">{facts_html}</ul>']
     if g["details"]:
         body.append(f"<h2>About the role</h2><p>{para(g['details'])}</p>")
-    body.append("<p>We don't name practices publicly. Send an enquiry and we'll share the full details in a confidential conversation.</p>")
+    body.append("<p>We keep practice names confidential. Send an enquiry and we'll happily share the full details with you.</p>")
     if g["state"]:
         body.append(f'<p class="job-more"><a class="text-link" href="{gp_state_page(g["state"])}">More GP jobs in {g["state"]} →</a><br>'
                     f'<a class="text-link" href="GPJobsBoard/">Browse the full GP Jobs Board →</a></p>')

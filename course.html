@@ -221,7 +221,7 @@ function signIn(msg, isPaid){
     post({ action:"link", email: document.getElementById("em").value, website: document.getElementById("website").value }).then(function(r){
       if (r.body && r.body.error){ signIn({ text: r.body.error, err: true }, isPaid); return; }
       signIn({ text: "If that email has bought the course, your link is on its way. Check your inbox (and junk folder) in a minute or two." }, isPaid);
-    }).catch(function(){ signIn({ text: "Something went wrong. Please try again.", err: true }, isPaid); });
+    }).catch(function(){ signIn({ text: "Sorry, something went wrong. Please try again in a moment.", err: true }, isPaid); });
   });
 }
 
