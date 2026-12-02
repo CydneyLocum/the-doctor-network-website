@@ -117,7 +117,10 @@ def main():
                            "Your likely pathway, roles, locations and timeline", "Book a time that suits you"], BUY_GEN_CALL, "gen_course_call", False)) +
                '<p style="margin-top:20px;color:var(--muted);font-size:15px">Prices in Australian dollars and include any GST. Payment is handled securely by Stripe. '
                '<strong>All sales are final. We don\'t offer refunds for change of mind.</strong> This doesn\'t affect your rights under the Australian Consumer Law.</p>'
-               '<p style="color:var(--muted);font-size:15px">Already bought it? <a class="text-link" href="course.html">Open your course →</a></p></div></section>')
+               '<p style="color:var(--muted);font-size:15px">Already bought it? <a class="text-link" href="course.html">Open your course →</a></p>'
+               '<div class="feature-card" style="padding:26px;margin-top:26px"><h3 style="margin-top:0">Not ready to buy yet?</h3>'
+               '<p>Start with our free checklist: every step of the move, in the right order. We\'ll email it to you straight away.</p>'
+               '<a class="button outline" href="free-checklist.html">Get the free checklist →</a></div></div></section>')
 
     faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ)
     faq = (f'<section class="section"><div class="shell faq-grid"><div><div class="kicker">Questions</div><h2>Good to know.</h2>'
