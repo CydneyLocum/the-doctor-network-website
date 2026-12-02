@@ -49,7 +49,7 @@ FAQ = [
     ("Is this migration or legal advice?", "No. The course is general information only. It explains how the system works, but it isn't migration, legal, tax or financial advice. For advice about your own visa, speak to a registered migration agent."),
     ("Does buying the course mean you'll find me a job?", "No. The course is completely separate from our recruitment service. We're paid by employers, never by doctors, so you never pay us to find you a job. If you'd like help finding a role, you can join the Network for free."),
     ("What happens on the 1:1 pathway call?", "A 45-minute Google Meet call with The Doctor Network. We look at your qualifications and experience, the registration pathway you're likely on, the kinds of roles and locations that suit you, and a realistic timeline. Visa questions are best taken to a registered migration agent."),
-    ("Can I get a refund?", "All sales are final, and we don't offer refunds for change of mind. This doesn't affect your rights under the Australian Consumer Law. If something's wrong with the course or you can't access it, email hello@thedoctornetwork.com.au and we'll fix it."),
+    ("What if I change my mind?", "Because you get the whole course the moment you buy, all sales are final and we don't offer refunds for change of mind. This doesn't affect your rights under the Australian Consumer Law. If you can't get in, or something in the course isn't clear for your situation, email hello@thedoctornetwork.com.au and we'll sort it out. We also love hearing what doctors would like us to add, so tell us any time."),
 ]
 
 
