@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doctor to Australia | Your course | The Doctor Network</title>
+<title>The Australia Roadmap for Doctors | Your course | The Doctor Network</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -182,7 +182,7 @@
     <a class="logo" href="https://thedoctornetwork.com.au/" aria-label="The Doctor Network">
       <span class="logo-word">The <span class="doc">D<span class="o">o</span>ct<span class="o">o</span>r<svg class="smile" viewBox="0 0 60 12" aria-hidden="true"><path d="M4 3 Q30 16 56 3" fill="none" stroke="#F76747" stroke-width="3.2" stroke-linecap="round"/></svg></span> Network</span>
     </a>
-    <span class="pill-label">Doctor to Australia</span>
+    <span class="pill-label">The Australia Roadmap for Doctors</span>
   </div>
   <div id="app"><div class="card narrow"><p class="sub">Loading your course&hellip;</p></div></div>
   <div class="footer">Questions about the course? Email <a href="mailto:hello@thedoctornetwork.com.au">hello@thedoctornetwork.com.au</a><br>General information only, not migration, legal, tax or financial advice. Doctors are better connected.</div>
@@ -209,7 +209,7 @@ if (params.get("t")){
 function signIn(msg, isPaid){
   app.innerHTML = '<div class="card narrow view">' +
     (isPaid ? '<h1>Thanks, payment received</h1><p class="sub">Your private course link is on its way to the email you used at checkout. It usually arrives within a minute or two, so check your junk folder too.</p><div class="note">Didn\'t get it? Enter your email below and we\'ll send it again.</div>'
-            : '<h1>Open your course</h1><p class="sub">Enter the email you used to buy <strong>Doctor to Australia</strong> and we\'ll email you a private link to your course.</p>') +
+            : '<h1>Open your course</h1><p class="sub">Enter the email you used to buy <strong>The Australia Roadmap for Doctors</strong> and we\'ll email you a private link to your course.</p>') +
     (msg ? '<div class="note ' + (msg.err ? "note-error" : "") + '">' + esc(msg.text) + '</div>' : '') +
     '<form id="f"><label class="f" for="em">Email</label><input type="email" id="em" required autocomplete="email" placeholder="you@example.com">' +
     '<input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
@@ -320,7 +320,7 @@ function home(){
     return '<a class="mcard ' + (f >= 1 ? "done" : "") + '" href="#' + m.slug + '" style="animation-delay:' + (i * 55) + 'ms"><span class="n">' + (f >= 1 ? "&#10003; Done" : (isMod ? "Module " + m.slug.split("-")[1] : (i === 0 ? "Start here" : "Reference"))) + '</span><h4>' + esc(short(m.title)) + '</h4><p>' + esc(m.summary || "") + '</p><div class="mini"><span style="width:' + Math.round(f * 100) + '%"></span></div></a>';
   }).join("");
   app.innerHTML = '<div class="layout"><aside class="side" id="side">' + renderNav() + '</aside><div class="view">' +
-    '<div class="hero home"><span class="blob a"></span><span class="blob b"></span><div>' + ring(pct, true) + '</div><div style="flex:1;min-width:240px"><div class="kicker">Doctor to Australia</div><h2>' + (first ? esc(first) + ", your" : "Your") + ' move to Australia ' + (pct ? "is under way." : "starts here.") + '</h2><p>Ten modules, one step at a time. Tick off each checklist and watch your progress grow.</p><div class="meta"><a class="btn" href="#' + next.slug + '">' + (pct ? "Continue: " : "Start: ") + esc(short(next.title)) + ' &rarr;</a></div></div></div>' +
+    '<div class="hero home"><span class="blob a"></span><span class="blob b"></span><div>' + ring(pct, true) + '</div><div style="flex:1;min-width:240px"><div class="kicker">The Australia Roadmap for Doctors</div><h2>' + (first ? esc(first) + ", your" : "Your") + ' move to Australia ' + (pct ? "is under way." : "starts here.") + '</h2><p>Ten modules, one step at a time. Tick off each checklist and watch your progress grow.</p><div class="meta"><a class="btn" href="#' + next.slug + '">' + (pct ? "Continue: " : "Start: ") + esc(short(next.title)) + ' &rarr;</a></div></div></div>' +
     '<div class="grid">' + cards + '</div></div></div>';
   bindMenu(); animateRings(); window.scrollTo(0, 0);
 }

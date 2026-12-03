@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds doctor-to-australia.html, the sales page for the Doctor to Australia online course.
+"""Builds doctor-to-australia.html, the sales page for The Australia Roadmap for Doctors online course.
 
     python3 scripts/build_course_sales_page.py
 
@@ -55,7 +55,7 @@ FAQ = [
 
 def main():
     url = f"{SITE}/{FNAME}"
-    title = "Doctor to Australia: Online Course for Overseas Doctors | The Doctor Network"
+    title = "The Australia Roadmap for Doctors: Online Course for Overseas-Trained Doctors | The Doctor Network"
     desc = ("The complete online course for overseas-trained doctors moving to Australia: registration pathways, "
             "Medicare, visas, finding a job and the move. From A$99.")[:158]
     h = set_head(read("about.html"), title, desc, url, og_type="website")
@@ -65,7 +65,7 @@ def main():
 
     buy = (f'<a class="button coral" href="#specialists">Specialists: from A${PRICE_COURSE} →</a>'
            f'<a class="button outline" href="#non-specialists">Non-specialists: from A${PRICE_GEN_COURSE}</a>')
-    hero = (f'<section class="page-hero"><div class="shell"><div class="kicker">Online course for overseas doctors</div>'
+    hero = (f'<section class="page-hero"><div class="shell"><div class="kicker">The Australia Roadmap for Doctors · For overseas-trained doctors</div>'
             f'<h1>Your complete guide to working as a doctor in Australia.</h1>'
             f'<p>Registration, Medicare, visas, finding your first job and the move itself, in 10 plain-English modules. '
             f'Written by Australian medical recruiters and checked against the official sources.</p>'
@@ -127,13 +127,13 @@ def main():
            f'<p>Anything else? Email <a class="text-link" href="mailto:hello@thedoctornetwork.com.au">hello@thedoctornetwork.com.au</a>.</p></div>'
            f'<div class="faq left">{faq_html}</div></div></section>')
     disclaimer = ('<section class="section white"><div class="shell"><p style="color:var(--muted);font-size:14px;max-width:820px">'
-                  'Doctor to Australia is general information only, current at the date shown in each module. It isn\'t migration, legal, tax or financial advice. '
+                  'The Australia Roadmap for Doctors is general information only, current at the date shown in each module. It isn\'t migration, legal, tax or financial advice. '
                   'Rules change often, so always check the official sources linked in the course. For advice about your own visa, speak to a registered migration agent. '
                   'Buying the course is separate from our recruitment service and doesn\'t guarantee a role.</p></div></section>')
 
     track = ('<script>document.addEventListener("click",function(ev){var a=ev.target.closest("[data-buy]");'
              'if(a&&window.gtag)gtag("event","begin_checkout",{currency:"AUD",value:({course:' + PRICE_COURSE + ',course_call:' + PRICE_CALL + ',gen_course:' + PRICE_GEN_COURSE + ',gen_course_call:' + PRICE_GEN_CALL + '})[a.dataset.buy]||0'
-             ',items:[{item_id:a.dataset.buy,item_name:"Doctor to Australia "+a.dataset.buy}]});});</script>')
+             ',items:[{item_id:a.dataset.buy,item_name:"Australia Roadmap "+a.dataset.buy}]});});</script>')
     countries = [("uk", "UK"), ("ireland", "Ireland"), ("new-zealand", "New Zealand"), ("south-africa", "South Africa"),
                  ("india", "India"), ("nigeria", "Nigeria"), ("the-philippines", "Philippines")]
     guides = ('<section class="section white"><div class="shell"><div class="section-heading"><div class="kicker">Free guides</div>'
@@ -144,7 +144,7 @@ def main():
     main = hero + inside + who + pricing + guides + faq + disclaimer + track
     h = re.sub(r"<main>.*?</main>", lambda m: "<main>" + main + "</main>", h, count=1, flags=re.S)
 
-    course_ld = {"@context": "https://schema.org", "@type": "Course", "name": "Doctor to Australia",
+    course_ld = {"@context": "https://schema.org", "@type": "Course", "name": "The Australia Roadmap for Doctors",
                  "description": desc, "url": url, "inLanguage": "en-AU",
                  "provider": {"@type": "Organization", "name": "The Doctor Network", "sameAs": SITE + "/"},
                  "offers": [{"@type": "Offer", "category": "Paid", "price": p, "priceCurrency": "AUD", "url": url}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the free lead magnet for the Doctor to Australia course.
+"""Builds the free lead magnet for The Australia Roadmap for Doctors course.
 
     python3 scripts/build_course_checklist.py
 
@@ -121,7 +121,7 @@ def signup_page():
         f'<div class="feature-grid">{inside}</div></div></section>'
         '<section class="section"><div class="shell"><p style="color:var(--muted);font-size:14px;max-width:820px">'
         'General information only, not migration, legal, tax or financial advice. For advice about your own visa, speak to a registered migration agent.</p>'
-        '<p style="font-size:15px">Want the full step-by-step guide? <a class="text-link" href="doctor-to-australia.html">See the Doctor to Australia course →</a></p>'
+        '<p style="font-size:15px">Want the full step-by-step guide? <a class="text-link" href="doctor-to-australia.html">See The Australia Roadmap for Doctors →</a></p>'
         '</div></section>'
     )
     script = ('<script>(function(){var f=document.getElementById("leadForm");if(!f)return;var st=document.getElementById("lfStatus"),go=document.getElementById("lfGo");'
@@ -168,7 +168,7 @@ def checklist_page():
         f'<section class="section white"><div class="shell"><div class="dta-grid">{"".join(groups)}</div>'
         '<div class="feature-card no-print" style="padding:30px;margin-top:26px;background:var(--cream,#F6F3EE)">'
         '<h3 style="margin-top:0">Want every step explained?</h3>'
-        '<p>The <strong>Doctor to Australia</strong> course walks you through each of these steps in plain English, with the fees, timeframes and official links, '
+        '<p><strong>The Australia Roadmap for Doctors</strong> walks you through each of these steps in plain English, with the fees, timeframes and official links, '
         'written by Australian medical recruiters. From A$99.</p>'
         '<p><a class="button coral" href="doctor-to-australia.html">See the course →</a> <a class="button outline" href="join.html">Talk to us about roles</a></p></div>'
         '<p style="color:var(--muted);font-size:14px;margin-top:24px">General information only, current as at December 2026. It isn\'t migration, legal, tax or financial advice. '
