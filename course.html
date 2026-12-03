@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='22' cy='26' r='9' fill='none' stroke='%23F76747' stroke-width='6'/%3E%3Ccircle cx='42' cy='26' r='9' fill='none' stroke='%23F76747' stroke-width='6'/%3E%3Cpath d='M14 44 Q32 58 50 44' fill='none' stroke='%23F76747' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QEE73VMZ5W"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QEE73VMZ5W',{page_location:location.origin+location.pathname});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QEE73VMZ5W',{page_location:location.origin+location.pathname});gtag('config','AW-18514369095',{page_location:location.origin+location.pathname});</script>
 <style>
   :root{--cream:#FAF9F6;--ink:#142328;--coral:#F76747;--coral-soft:#FDE3DC;--green:#1F574C;--green-soft:#E3EEEB;--muted:#5B6B70;--line:#E7E3DA;--ease:cubic-bezier(.2,.8,.2,1);}
   *{box-sizing:border-box;}
@@ -371,6 +371,17 @@ window.addEventListener("keydown", function(e){
   if (e.key === "ArrowLeft" && data.modules[i - 1]) location.hash = data.modules[i - 1].slug;
 });
 
+if (params.get("paid") === "1"){
+  // Google Ads purchase conversion, counted once per browser per day so a refresh or a return visit isn't a second sale
+  try {
+    var last = +(localStorage.getItem("tdn_ads_conv") || 0);
+    if (window.gtag && Date.now() - last > 864e5){
+      gtag("event", "conversion", { send_to: "AW-18514369095/pAlQCJ-KscQdEMe0q_xE", currency: "AUD" });
+      gtag("event", "purchase", { currency: "AUD", items: [{ item_name: "The Australia Roadmap for Doctors" }] });
+      localStorage.setItem("tdn_ads_conv", String(Date.now()));
+    }
+  } catch(e){}
+}
 if (!token){ signIn(null, params.get("paid") === "1"); }
 else {
   post({ action:"content", token: token, device: deviceId() }).then(function(r){
