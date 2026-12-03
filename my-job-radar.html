@@ -122,9 +122,28 @@ function srcParam(){
   var src = qs("src");
   return src && /^[a-z0-9_-]{1,30}$/i.test(src) ? "&src=" + encodeURIComponent(src.toLowerCase()) : "";
 }
-function apiGet(){
-  return fetch(API_BASE + "?token=" + encodeURIComponent(token) + srcParam())
-    .then(function(res){ return res.json().then(function(body){ return { ok: res.ok, body: body }; }); });
+// Loads the radar, retrying if the server is slow or busy (up to 4 tries, 15s each).
+function apiGetOnce(){
+  var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 15000) : null;
+  return fetch(API_BASE + "?token=" + encodeURIComponent(token) + srcParam(), ctrl ? { signal: ctrl.signal } : {})
+    .then(function(res){ return res.json().then(function(body){ return { ok: res.ok, status: res.status, body: body }; }); })
+    .finally(function(){ if (timer) clearTimeout(timer); });
+}
+function apiGet(attempt){
+  attempt = attempt || 1;
+  return apiGetOnce().then(function(r){
+    if (!r.ok && r.status >= 500 && attempt < 4) return retry();
+    return r;
+  }, function(){
+    if (attempt < 4) return retry();
+    return { ok: false, body: { error: "We're having trouble loading your radar right now. Please refresh the page in a minute." } };
+  });
+  function retry(){
+    var msg = document.querySelector("#app p");
+    if (msg && attempt === 1) msg.textContent = "Still loading, hang tight...";
+    return new Promise(function(r){ setTimeout(r, 1500 * attempt); }).then(function(){ return apiGet(attempt + 1); });
+  }
 }
 function apiPost(payload){
   return fetch(API_BASE + "?token=" + encodeURIComponent(token) + srcParam(), {
