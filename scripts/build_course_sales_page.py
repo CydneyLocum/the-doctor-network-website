@@ -49,7 +49,7 @@ FAQ = [
     ("Is this migration or legal advice?", "It isn't, but it'll help you understand how it all works. The course is general information only. It explains how the system works, but it isn't migration, legal, tax or financial advice. For advice about your own visa, speak to a registered migration agent."),
     ("Does buying the course mean you'll find me a job?", "Unfortunately not. The course is completely separate from our recruitment service. We're paid by employers, never by doctors, so you never pay us to find you a job. If you'd like help finding a role, you can join the Network for free."),
     ("What happens on the 1:1 pathway call?", "A 45-minute Google Meet call with The Doctor Network. We look at your qualifications and experience, the registration pathway you're likely on, the kinds of roles and locations that suit you, and a realistic timeline. Visa questions are best taken to a registered migration agent."),
-    ("What if I change my mind?", "Because you get the whole course the moment you buy, all sales are final and we don't offer refunds for change of mind. This doesn't affect your rights under the Australian Consumer Law. If you can't get in, or something in the course isn't clear for your situation, email hello@thedoctornetwork.com.au and we'll sort it out. We also love hearing what doctors would like us to add, so tell us any time."),
+    ("Can I get a refund?", "We don't offer refunds if you simply change your mind, because you get the whole course the moment you buy. You're still protected by the Australian Consumer Law: if the course has a problem or isn't as described, email hello@thedoctornetwork.com.au and we'll fix it or refund you, as the law requires. If you can't get in, or something in the course isn't clear for your situation, tell us and we'll sort it out."),
 ]
 
 
@@ -116,7 +116,7 @@ def main():
                           ["Everything in the non-specialist course", "45-minute video call with The Doctor Network",
                            "Your likely pathway, roles, locations and timeline", "Book a time that suits you"], BUY_GEN_CALL, "gen_course_call", False)) +
                '<p style="margin-top:20px;color:var(--muted);font-size:15px">Prices in Australian dollars and include any GST. Payment is handled securely by Stripe. '
-               '<strong>Because you get instant access to everything, all sales are final and we don\'t offer refunds for change of mind.</strong> This doesn\'t affect your rights under the Australian Consumer Law.</p>'
+               '<strong>Because you get instant access to everything, we don\'t offer refunds for change of mind.</strong> This doesn\'t affect your rights under the Australian Consumer Law, including a fix or refund if the course has a problem or isn\'t as described.</p>'
                '<p style="color:var(--muted);font-size:15px">Already bought it? <a class="text-link" href="course.html">Open your course →</a></p>'
                '<div class="feature-card" style="padding:26px;margin-top:26px"><h3 style="margin-top:0">Not quite ready to commit?</h3>'
                '<p>Start with our free checklist: every step of the move, in the right order. We\'ll email it to you straight away.</p>'
