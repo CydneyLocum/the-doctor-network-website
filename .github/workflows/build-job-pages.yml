@@ -45,4 +45,5 @@ jobs:
           else
             git commit -m "Update job pages from the live jobs sheet"
             git push
+            python3 scripts/indexnow.py HEAD~1..HEAD
           fi
