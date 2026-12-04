@@ -28,10 +28,16 @@ def main():
     body = json.dumps({"host": "thedoctornetwork.com.au", "key": KEY, "keyLocation": f"{SITE}/{KEY}.txt", "urlList": urls}).encode()
     req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
     try:
+        with urllib.request.urlopen(f"{SITE}/{KEY}.txt", timeout=30) as k:
+            print("indexnow: key file", k.status, k.read(64).decode(errors="replace"))
+    except Exception as e:
+        print(f"indexnow: key file not reachable ({e})")
+    try:
         with urllib.request.urlopen(req, timeout=30) as r:
             print(f"indexnow: submitted {len(urls)} URLs, HTTP {r.status}")
     except Exception as e:
-        print(f"indexnow: failed ({e}), not fatal")
+        detail = e.read().decode(errors="replace")[:300] if hasattr(e, "read") else ""
+        print(f"indexnow: failed ({e}) {detail}, not fatal")
 
 if __name__ == "__main__":
     main()
