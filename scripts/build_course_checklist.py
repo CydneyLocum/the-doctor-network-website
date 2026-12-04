@@ -95,7 +95,7 @@ def signup_page():
         '<div class="field"><label for="lfName">First name</label><input id="lfName" name="name" required autocomplete="given-name"></div>'
         '<div class="field"><label for="lfEmail">Email</label><input id="lfEmail" name="email" type="email" required autocomplete="email"></div>'
         '<div class="field"><label for="lfTrack">Where are you at?</label><select id="lfTrack" name="track">'
-        '<option value="specialist">Specialist (including GPs)</option><option value="general">Not a specialist yet</option></select></div>'
+        '<option value="specialist">Specialist or GP</option><option value="general">Not a specialist yet</option></select></div>'
         '<div class="field"><label for="lfCountry">Where did you train?</label><input id="lfCountry" name="country" placeholder="e.g. UK, India, South Africa" autocomplete="country-name"></div>'
         '<div class="hp-field" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>'
         '<div class="field full"><button class="button coral" type="submit" id="lfGo">Email me the checklist →</button>'

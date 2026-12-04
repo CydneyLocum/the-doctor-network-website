@@ -26,6 +26,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cleanurls import clean as clean_urls  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://thedoctornetwork.com.au"
 SHELL_FROM = "taking-a-regional-medical-role.html"
@@ -41,6 +44,8 @@ def read(f):
 
 
 def write(f, s):
+    if f.endswith((".html", ".xml")):
+        s = clean_urls(s, os.path.dirname(f))
     open(p(f), "w", encoding="utf-8").write(s)
 
 
@@ -58,7 +63,7 @@ def card(a, tag="article", arrow=" →", cls="insight"):
 
 def existing_cards(text):
     """(kicker, headline, slug) for each article card in Insights, newest first."""
-    return re.findall(r'<div class="card-kicker">([^<]*)</div><h3>([^<]*)</h3><a class="text-link" href="([a-z0-9-]+)\.html">', text)
+    return re.findall(r'<div class="card-kicker">([^<]*)</div><h3>([^<]*)</h3><a class="text-link" href="([a-z0-9-]+)(?:\.html)?">', text)
 
 
 def main():
@@ -67,7 +72,7 @@ def main():
         if not a.get(k):
             raise SystemExit(f"missing {k}")
     a["date"] = a.get("date") or dt.datetime.now(dt.timezone(dt.timedelta(hours=11))).date().isoformat()
-    slug, url = a["slug"], f"{SITE}/{a['slug']}.html"
+    slug, url = a["slug"], f"{SITE}/{a['slug']}"
     title = f"{a['seo_title']} | The Doctor Network"
     month = dt.date.fromisoformat(a["date"]).strftime("%B %Y")
 
@@ -114,7 +119,7 @@ def main():
 
     # Insights page: newest first
     new_card = card(a)
-    insights = re.sub(rf'<article class="insight">(?:(?!</article>).)*?href="{slug}\.html".*?</article>', "", insights, flags=re.S)
+    insights = re.sub(rf'<article class="insight">(?:(?!</article>).)*?href="{slug}(?:\.html)?".*?</article>', "", insights, flags=re.S)
     insights = insights.replace('<div class="shell insight-grid">', '<div class="shell insight-grid">' + new_card, 1)
     write("insights.html", insights)
 
@@ -123,7 +128,7 @@ def main():
     lines = home.split("\n")
     idx = [i for i, l in enumerate(lines) if l.strip().startswith('<article class="insight">')]
     if idx and a.get("home", True):
-        cards = [lines[i] for i in idx if f'href="{slug}.html"' not in lines[i]]
+        cards = [lines[i] for i in idx if f'href="{slug}"' not in lines[i] and f'href="{slug}.html"' not in lines[i]]
         indent = re.match(r"\s*", lines[idx[0]]).group(0)
         cards = [indent + card(a, arrow="")] + cards
         cards = cards[:HOME_CARDS]
@@ -136,9 +141,9 @@ def main():
     if f"<loc>{url}</loc>" in sm:
         sm = re.sub(rf"<url><loc>{re.escape(url)}</loc>.*?</url>", entry, sm)
     else:
-        sm = re.sub(r"(<url><loc>https://thedoctornetwork\.com\.au/insights\.html</loc>)<lastmod>[^<]*</lastmod>",
+        sm = re.sub(r"(<url><loc>https://thedoctornetwork\.com\.au/insights</loc>)<lastmod>[^<]*</lastmod>",
                     rf"\g<1><lastmod>{a['date']}</lastmod>", sm)
-        sm = sm.replace(f"<url><loc>{SITE}/insights.html</loc>", entry + f"\n<url><loc>{SITE}/insights.html</loc>", 1)
+        sm = sm.replace(f"<url><loc>{SITE}/insights</loc>", entry + f"\n<url><loc>{SITE}/insights</loc>", 1)
     write("sitemap.xml", sm)
     print(f"published {slug}.html")
 

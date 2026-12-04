@@ -21,7 +21,7 @@ def main():
         urls = re.findall(r"<loc>([^<]+)</loc>", open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read())
     else:
         files = changed(sys.argv[1] if len(sys.argv) > 1 else "HEAD~1..HEAD")
-        urls = [SITE + "/" if f == "index.html" else f"{SITE}/{f}" for f in files]
+        urls = [SITE + "/" if f == "index.html" else f"{SITE}/{f[:-5]}" for f in files]
     urls = sorted(set(urls))[:10000]
     if not urls:
         print("indexnow: nothing to submit"); return

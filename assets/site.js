@@ -120,7 +120,7 @@ async function loadJobPages(){
 }
 function jobLink(job){
   const page=JOB_PAGES[String(job.jobId||'').trim()];
-  return page && page.page ? page.page : 'opportunity.html?id=' + encodeURIComponent(job.jobId || '');
+  return page && page.page ? page.page.replace(/\.html$/,'') : 'opportunity?id=' + encodeURIComponent(job.jobId || '');
 }
 
 // "19/10/2026" -> "19 Oct 2026"; other text ("ASAP", "Ongoing", "Feb 2027") is shown as written.
@@ -176,7 +176,7 @@ function fromCard(el){
     location:parts.length>1?parts.slice(1).join(' · '):meta,
     state:d.state||'', type:d.type||pills[0]||'', sector:d.sector||pills[1]||'',
     summary:text('p'), dates:text('.job-dates'), rate:text('.job-rate'),
-    link:el.querySelector('a')?.getAttribute('href')||'opportunities.html'
+    link:el.querySelector('a')?.getAttribute('href')||'opportunities'
   };
 }
 
@@ -265,7 +265,7 @@ function jobsUrl(f){
   const p=new URLSearchParams();
   Object.entries(f).forEach(([k,v])=>{ if(v) p.set(k,v); });
   const s=p.toString();
-  return 'opportunities.html' + (s ? '?' + s : '');
+  return 'opportunities' + (s ? '?' + s : '');
 }
 
 // ----- Jobs page: search, filters, sort, shareable filter links -----
@@ -276,7 +276,7 @@ async function loadJobsPage(){
   const jobs=await getJobs();
   if(!jobs.length){
     grid.innerHTML='';
-    if(status) status.innerHTML='There are no public opportunities listed right now. <a class="text-link" href="join.html">Join the Network</a>';
+    if(status) status.innerHTML='There are no public opportunities listed right now. <a class="text-link" href="join">Join the Network</a>';
     return;
   }
   const $=id=>document.getElementById(id);
@@ -316,7 +316,7 @@ async function loadJobsPage(){
     const active=Object.values(f).some(Boolean);
     if($('filterReset')) $('filterReset').hidden=!active;
     if(status) status.textContent=list.length ? `${list.length} current opportunit${list.length===1?'y':'ies'}${active?' match your filters':''}` : 'No current opportunities match those filters.';
-    try{ history.replaceState(null,'',jobsUrl(f).replace('opportunities.html',location.pathname)); }catch(e){}
+    try{ history.replaceState(null,'',jobsUrl(f).replace(/^opportunities/,location.pathname)); }catch(e){}
   }
   $('specialty')?.addEventListener('input',()=>refreshSubs(''));
   ['search','specialty','subspecialty','state','type','sector','sort'].forEach(id=>$(id)?.addEventListener('input',()=>{limit=PAGE;render();}));
@@ -439,7 +439,7 @@ function paySnapshot(jobs){
     const mn=Math.min(...xs), mx=Math.max(...xs), md=median(xs);
     const known=STATE_ORDER.includes(s);
     const inner=`<span class="st">${esc(s)}</span><span class="pay-track"><span class="pay-range" style="left:${pos(mn)};width:max(6px,calc(${pos(mx)} - ${pos(mn)}))"></span><span class="pay-median" style="left:${pos(md)}"></span></span><span class="val">${money(md)}<small>${xs.length} role${xs.length===1?'':'s'}</small></span>`;
-    return known ? `<a class="pay-row" href="locum-psychiatrist-jobs-${s.toLowerCase()}.html" aria-label="${esc(s)}: median ${money(md)} per day across ${xs.length} roles">${inner}</a>` : `<div class="pay-row">${inner}</div>`;
+    return known ? `<a class="pay-row" href="locum-psychiatrist-jobs-${s.toLowerCase()}" aria-label="${esc(s)}: median ${money(md)} per day across ${xs.length} roles">${inner}</a>` : `<div class="pay-row">${inner}</div>`;
   }).join('');
   const set=(id,v)=>{const el=document.getElementById(id); if(el) el.textContent=v;};
   set('payMedian',money(median(all)));
@@ -490,7 +490,7 @@ async function loadJobDetail(){
     detail.innerHTML=parts.join('') || '<p>Further details are available in a confidential conversation.</p>';
 
     // SEO: page-specific description, canonical and share tags
-    const pageUrl='https://thedoctornetwork.com.au/opportunity.html?id='+encodeURIComponent(j.jobId || id);
+    const pageUrl='https://thedoctornetwork.com.au/opportunity?id='+encodeURIComponent(j.jobId || id);
     const metaDesc=(j.shortSummary || `${j.positionTitle || 'Medical opportunity'} in ${[j.location,j.state].filter(Boolean).join(', ')}`).slice(0,155);
     setHeadTag('meta[name="description"]',{name:'description'},'content',metaDesc);
     setHeadTag('link[rel="canonical"]',{rel:'canonical'},'href',pageUrl);
@@ -551,7 +551,7 @@ async function loadJobDetail(){
   }catch(err){
     title.textContent='We couldn’t find this role';
     document.getElementById('jobSummary').textContent='This role may have closed or is no longer published. You can still join the network for future opportunities.';
-    document.getElementById('jobDetail').innerHTML='<a class="button coral" href="join.html">Join the Network</a>';
+    document.getElementById('jobDetail').innerHTML='<a class="button coral" href="join">Join the Network</a>';
   }
 }
 
@@ -562,22 +562,22 @@ loadJobDetail();
 // ----- Navigation: real dropdowns + current-page marker (added here so every page gets them) -----
 (function(){
   const menus={
-    'doctors.html':[
-      ['doctors.html','For doctors','How the network works for you'],
-      ['opportunities.html','Psychiatry jobs','Locum and permanent roles, all states'],
+    'doctors':[
+      ['doctors','For doctors','How the network works for you'],
+      ['opportunities','Psychiatry jobs','Locum and permanent roles, all states'],
       ['GPJobsBoard/','GP Jobs Board','Locum, float and permanent GP roles'],
-      ['jobs-radar.html','Jobs Radar','Roles that fit, sent to you weekly'],
-      ['locum-psychiatrist-pay-rates.html','Locum pay rates','What psychiatrists are being offered now'],
-      ['join.html','Join the Network','You don’t need to be actively looking']
+      ['jobs-radar','Jobs Radar','Roles that fit, sent to you weekly'],
+      ['locum-psychiatrist-pay-rates','Locum pay rates','What psychiatrists are being offered now'],
+      ['join','Join the Network','You don’t need to be actively looking']
     ],
-    'organisations.html':[
-      ['organisations.html','How we help','Targeted search, quality over volume'],
-      ['psychiatry-recruitment.html','Psychiatry recruitment','Locum, permanent and leadership roles'],
-      ['gp-recruitment.html','GP recruitment','Locums, float cover and permanent GPs'],
-      ['find-a-doctor.html','Find a Doctor','Send us the brief']
+    'organisations':[
+      ['organisations','How we help','Targeted search, quality over volume'],
+      ['psychiatry-recruitment','Psychiatry recruitment','Locum, permanent and leadership roles'],
+      ['gp-recruitment','GP recruitment','Locums, float cover and permanent GPs'],
+      ['find-a-doctor','Find a Doctor','Send us the brief']
     ]
   };
-  const here=(location.pathname.split('/').pop()||'index.html');
+  const here=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');
   document.querySelectorAll('.desktop-nav>a').forEach(a=>{
     const href=a.getAttribute('href');
     if(href===here) a.classList.add('is-current');

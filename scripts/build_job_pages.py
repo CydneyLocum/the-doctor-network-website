@@ -20,6 +20,9 @@ import re
 import sys
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cleanurls import clean as clean_urls  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://thedoctornetwork.com.au"
 MANIFEST = "job-pages.json"
@@ -36,6 +39,8 @@ def read(p):
 
 
 def write(p, text):
+    if p.endswith((".html", ".xml")):
+        text = clean_urls(text, os.path.dirname(p))
     with open(path(p), "w", encoding="utf-8") as f:
         f.write(text)
 
