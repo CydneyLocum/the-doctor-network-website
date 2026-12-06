@@ -113,8 +113,6 @@ def signup_page():
         '<h1>Moving to Australia as a doctor? Start here.</h1>'
         '<p>Every step of the move in one checklist, in the right order: registration, the paperwork that expires, '
         'finding a first job that can sponsor you, Medicare and your first 30 days.</p>'
-        '<p style="margin-top:18px;color:var(--muted)">From The Doctor Network, an Australian medical recruitment agency. '
-        'We\'re paid by employers, never by doctors.</p>'
         f'</div><div>{form}</div></div></section>'
         '<section class="section white"><div class="shell"><div class="section-heading"><div class="kicker">What\'s inside</div>'
         f'<h2>{sum(len(i) for _, _, i in CHECKLIST)} steps in 8 stages, from deciding to move to your first 30 days.</h2></div>'
