@@ -30,9 +30,9 @@ SOON = "mailto:hello@thedoctornetwork.com.au?subject=Doctor%20to%20Australia%20c
 
 MODULES = [
     ("Is Australia right for you?", "Where the work is, what it pays, and metro versus regional life."),
-    ("Medical registration pathways", "Expedited specialist, specialist, competent authority and standard pathways, and which one is yours."),
-    ("Specialist college assessment, or AMC exams and hospital jobs", "Specialist course: how RANZCP, RACGP and the other colleges assess overseas specialists. Non-specialist course: the AMC exams, workplace-based assessment and how hospitals recruit, plus an AMC exam preparation module with a 3, 6 or 9-month study plan."),
-    ("Your paperwork", "Primary source verification, the April 2026 English test scores, good standing and criminal history checks."),
+    ("Medical registration pathways", "Expedited specialist, specialist, competent authority and standard pathways, which one is yours, and limited registration and area of need explained."),
+    ("Specialist college assessment, or AMC exams and hospital jobs", "Specialist course: how RANZCP, RACGP and the other colleges assess overseas specialists. Non-specialist course: the AMC exams, workplace-based assessment and how hospitals recruit, plus an AMC exam preparation module with a 3, 6 or 9-month study plan, hospital doctor pay by state, and a module on becoming a GP or specialist."),
+    ("Your paperwork", "Primary source verification, the April 2026 English test scores, good standing and criminal history checks, and Ahpra's fees."),
     ("Visas", "How employer-sponsored visas work, what they cost and the road to permanent residency."),
     ("Medicare and where you can work", "The 10-year moratorium, DPA and DWS, provider numbers and how to shorten the 10 years."),
     ("Landing the job", "The three checks for every role, an Australian-style CV, interviews and sponsorship."),
@@ -50,6 +50,7 @@ FAQ = [
     ("Does buying the course mean you'll find me a job?", "Unfortunately not. The course is completely separate from our recruitment service. We're paid by employers, never by doctors, so you never pay us to find you a job. If you'd like help finding a role, you can join the Network for free."),
     ("What happens on the 1:1 pathway call?", "A 45-minute Google Meet call with The Doctor Network. We look at your qualifications and experience, the registration pathway you're likely on, the kinds of roles and locations that suit you, and a realistic timeline. Visa questions are best taken to a registered migration agent."),
     ("Does the course help with AMC exam preparation?", "Yes, the non-specialist course has a full module on it: how the AMC MCQ and clinical exam work, how to book them, the MCQ blueprint, a 3, 6 or 9-month study plan, the free official resources, and where overseas doctors most often lose marks. It isn't a question bank, so you'll still revise the medicine itself, but it makes sure your study goes to the right places."),
+    ("Does the course cover becoming a GP or specialist?", "Yes. The non-specialist course has a module on the GP training programs open to overseas doctors (AGPT, RVTS, the RACGP Fellowship Support Program and ACRRM's Independent Pathway), how specialist college training works, and how to use your first years in Australia to get there. Already a GP or specialist at home? The specialist course covers college assessment and the fast track."),
     ("Can I get a refund?", "We don't offer refunds if you change your mind, because you get the whole course the moment you buy. You're still protected by the Australian Consumer Law: if the course has a problem or isn't as described, email hello@thedoctornetwork.com.au and we'll fix it or refund you, as the law requires. If you can't get in, or something in the course isn't clear for your situation, tell us and we'll sort it out."),
 ]
 
@@ -111,7 +112,7 @@ def main():
                            "Your likely pathway, roles, locations and timeline", "Book a time that suits you"], BUY_CALL, "course_call", False)) +
                group("non-specialists", "For non-specialists", "Hospital doctors, registrars and medical officers who haven't finished specialist training.",
                      card("Non-specialist course", PRICE_GEN_COURSE,
-                          ["All 10 modules and checklists, with AMC exams and hospital jobs", "AMC exam preparation: study plan, MCQ blueprint and clinical exam tips", "Timeline, budget planner and country notes",
+                          ["All 10 modules and checklists, with AMC exams and hospital jobs", "AMC exam preparation: study plan, MCQ blueprint and clinical exam tips", "Becoming a GP or specialist: AGPT, RVTS, FSP and college training", "Timeline, budget planner and country notes",
                            "Links to every official source", "Updates when the rules change"], BUY_GEN_COURSE, "gen_course", True) +
                      card("Non-specialist course + 1:1 pathway call", PRICE_GEN_CALL,
                           ["Everything in the non-specialist course", "45-minute video call with The Doctor Network",
@@ -141,7 +142,7 @@ def main():
               '<h2>Moving from your country.</h2></div><div class="spec-pills">' +
               "".join(f'<a class="pill hub-link" href="moving-to-australia-as-a-doctor-from-{c}.html">{n}</a>' for c, n in countries) +
               '</div><p style="margin-top:18px"><a class="text-link" href="ahpra-english-test-requirements-doctors-2026.html">AHPRA English test scores 2026 →</a><br>'
-              '<a class="text-link" href="expedited-specialist-pathway-australia.html">The Expedited Specialist pathway explained →</a><br><a class="text-link" href="how-to-prepare-for-the-amc-exam.html">How to prepare for the AMC exam →</a></p></div></section>')
+              '<a class="text-link" href="expedited-specialist-pathway-australia.html">The Expedited Specialist pathway explained →</a><br><a class="text-link" href="how-to-prepare-for-the-amc-exam.html">How to prepare for the AMC exam →</a><br><a class="text-link" href="how-to-become-a-gp-in-australia.html">How to become a GP in Australia →</a><br><a class="text-link" href="doctor-salary-in-australia.html">Doctor salary in Australia →</a></p></div></section>')
     main = hero + inside + who + pricing + guides + faq + disclaimer + track
     h = re.sub(r"<main>.*?</main>", lambda m: "<main>" + main + "</main>", h, count=1, flags=re.S)
 
