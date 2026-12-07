@@ -531,3 +531,5 @@ a.hub-link:hover{background:var(--green);color:#fff}
 .field .pkg-option,.pkg-option{font-weight:500}
 .pkg-body>span{font-weight:500}
 .pkg-body strong{font-weight:700}
+
+.live-role{transition:opacity .15s ease}

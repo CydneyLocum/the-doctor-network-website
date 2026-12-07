@@ -407,16 +407,19 @@ function liveCard(jobs){
   card.querySelector('[data-live-count]').textContent=`${jobs.length} roles open right now`;
   const slot=card.querySelector('.live-role');
   const picks=jobs.slice(0,6); let i=0;
-  const show=()=>{
+  const paint=()=>{
     const m=picks[i%picks.length]; i++;
     slot.innerHTML=`<strong>${esc(m.title)}</strong><span>${esc([m.sub||m.specialty,m.location].filter(Boolean).join(', '))}</span><span>${m.rate?`<b>${esc(prettyRate(m.rate))}</b>`:esc(m.dates)}</span>`;
     slot.href=m.link;
+    slot.style.opacity=1;
   };
-  show(); card.hidden=false;
+  const show=()=>{ slot.style.opacity=0; setTimeout(paint,150); };
+  paint(); card.hidden=false;
   if(picks.length>1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    let timer=setInterval(show,4200);
+    const MS=3000;
+    let timer=setInterval(show,MS);
     card.addEventListener('mouseenter',()=>clearInterval(timer));
-    card.addEventListener('mouseleave',()=>{timer=setInterval(show,4200);});
+    card.addEventListener('mouseleave',()=>{timer=setInterval(show,MS);});
   }
 }
 
