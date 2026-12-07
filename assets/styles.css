@@ -544,3 +544,9 @@ a.hub-link:hover{background:var(--green);color:#fff}
 .done-box-end{margin:44px 0 0;padding:30px}
 .article-body>.done-box+p{font-size:21px;color:var(--ink)}
 @media(max-width:600px){.done-box{padding:20px}.done-box .button{width:100%}}
+.radar-banner-text{color:#FFF3C4;font-size:15px;text-shadow:0 0 10px rgba(255,200,60,.6);animation:radarGlow 2.6s ease-in-out infinite}
+.radar-banner-badge{box-shadow:0 0 0 0 rgba(247,103,71,.6);animation:radarPulse 2.6s ease-out infinite}
+@keyframes radarGlow{0%,100%{text-shadow:0 0 6px rgba(255,196,60,.4)}50%{text-shadow:0 0 16px rgba(255,205,70,1),0 0 4px rgba(255,225,130,.8)}}
+@keyframes radarPulse{0%{box-shadow:0 0 0 0 rgba(247,103,71,.6)}70%,100%{box-shadow:0 0 0 9px rgba(247,103,71,0)}}
+@media(max-width:760px){.radar-banner-text{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.radar-banner-text,.radar-banner-badge{animation:none}}
