@@ -669,3 +669,14 @@ if(siteHeader){
     if(msg) msg.placeholder='Tell us a little about your practice plans: specialty, location and when you hope to open.';
   }catch(e){}
 })();
+
+
+// ----- Launch your practice page: preselect a package from ?package=launch|grow|complete -----
+(function(){
+  try{
+    const k=new URLSearchParams(location.search).get('package'); if(!k) return;
+    const want={launch:'Launch',grow:'Launch + Grow',complete:'Launch + Grow + Support'}[k]; if(!want) return;
+    const r=[...document.querySelectorAll('input[name="package"]')].find(i=>i.value===want);
+    if(r) r.checked=true;
+  }catch(e){}
+})();
