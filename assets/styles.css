@@ -559,3 +559,15 @@ a.hub-link:hover{background:var(--green);color:#fff}
 
 .section-heading .why-sub{font-family:var(--head);font-weight:700;font-size:22px;color:var(--ink);margin:0 0 10px;letter-spacing:-.01em}
 @media(max-width:760px){.why-grid{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .finder .chips{flex-wrap:wrap;overflow:visible;margin:0;padding:0;gap:8px}
+  .finder .chip{flex:0 1 auto;padding:9px 13px;font-size:14px;border-color:rgba(255,255,255,.45);color:#fff;background:rgba(255,255,255,.06)}
+  .finder .chip small{opacity:.8}
+  .finder .chip[aria-pressed="true"]{background:var(--coral);border-color:var(--coral)}
+  .finder-controls{gap:16px}
+  .finder-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .finder-row .chips{grid-column:1/-1}
+  .finder select{width:100%;min-width:0;border-color:rgba(255,255,255,.45);padding-top:11px;padding-bottom:11px}
+  .finder .split-head .button{width:100%}
+  .finder-foot .button{width:100%}
+}
