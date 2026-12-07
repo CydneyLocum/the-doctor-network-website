@@ -568,6 +568,7 @@ loadJobDetail();
       ['GPJobsBoard/','GP Jobs Board','Locum, float and permanent GP roles'],
       ['jobs-radar','Jobs Radar','Roles that fit, sent to you weekly'],
       ['locum-psychiatrist-pay-rates','Locum pay rates','What psychiatrists are being offered now'],
+      ['launch-your-practice','Launch your practice','One flat-fee package for private practice'],
       ['join','Join the Network','You don’t need to be actively looking']
     ],
     'organisations':[
@@ -654,4 +655,17 @@ if(siteHeader){
   btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
   document.body.appendChild(btn);
   window.addEventListener('scroll',()=>{btn.classList.toggle('visible', window.scrollY>700);},{passive:true});
+})();
+
+
+// ----- Contact form: preselect the enquiry type from ?enquiry=launch (used by the Launch your practice page) -----
+(function(){
+  try{
+    if(new URLSearchParams(location.search).get('enquiry')!=='launch') return;
+    const sel=document.querySelector('select[name="enquiryType"]'); if(!sel) return;
+    const opt=[...sel.options].find(o=>/launch your practice/i.test(o.textContent)); if(!opt) return;
+    sel.value=opt.value||opt.textContent;
+    const msg=document.querySelector('textarea[name="message"]');
+    if(msg) msg.placeholder='Tell us a little about your practice plans: specialty, location and when you hope to open.';
+  }catch(e){}
 })();
