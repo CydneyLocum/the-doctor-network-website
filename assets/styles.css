@@ -528,3 +528,6 @@ a.hub-link:hover{background:var(--green);color:#fff}
 .beyond-card h3{color:#fff;font-size:26px;margin:0}
 .beyond-card p{color:#d6e6e1;font-size:17px;margin:0 0 6px}
 @media(max-width:860px){.beyond{padding:56px 0}.beyond-cards{grid-template-columns:1fr}.beyond-card{padding:24px}}
+.field .pkg-option,.pkg-option{font-weight:500}
+.pkg-body>span{font-weight:500}
+.pkg-body strong{font-weight:700}
