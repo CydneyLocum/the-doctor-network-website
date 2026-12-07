@@ -241,8 +241,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 
 /* ---------- pay bars ---------- */
 .pay{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:center}
-.pay-figure{font-family:var(--head);font-size:clamp(52px,6vw,84px);font-weight:800;letter-spacing:-.05em;line-height:1;margin:6px 0 10px}
-.pay-figure small{font-size:.28em;letter-spacing:-.01em;color:var(--muted);font-weight:700;margin-left:6px}
+.pay-figure{white-space:nowrap;font-family:var(--head);font-size:clamp(44px,5vw,72px);font-weight:800;letter-spacing:-.05em;line-height:1;margin:6px 0 10px}
+.pay-figure small{white-space:nowrap;font-size:.28em;letter-spacing:-.01em;color:var(--muted);font-weight:700;margin-left:6px}
 .pay-note{font-size:14px;color:var(--muted);margin-top:18px}
 .pay-bars{display:grid;gap:6px}
 .pay-row{display:grid;grid-template-columns:54px 1fr 92px;gap:14px;align-items:center;padding:9px 12px;border-radius:14px;color:var(--ink);transition:background .18s}
