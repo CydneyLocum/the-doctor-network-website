@@ -594,6 +594,13 @@ loadJobDetail();
     if(items.some(([h])=>h===here)) a.classList.add('is-current');
     wrap.addEventListener('keydown',e=>{ if(e.key==='Escape'){ a.focus(); document.activeElement.blur(); } });
   });
+  // Mobile menu: list the same sub-pages under each main link
+  document.querySelectorAll('.mobile-nav>a:not(.button)').forEach(a=>{
+    const items=menus[a.getAttribute('href')];
+    if(!items) return;
+    a.classList.add('has-sub');
+    a.insertAdjacentHTML('afterend','<div class="mobile-sub">'+items.slice(1).map(([h,t])=>`<a href="${h}"${h===here?' class="is-current"':''}>${t}</a>`).join('')+'</div>');
+  });
 })();
 
 // ----- Tabs / switches: <div data-tabs="scopeId"> buttons[data-tab] show [data-panel] inside the scope -----
