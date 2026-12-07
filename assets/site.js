@@ -1,3 +1,15 @@
+// Old ".html" addresses: GitHub Pages can't send real 301 redirects, so send visitors to the clean URL here.
+// (Each page's canonical tag already tells Google the clean URL is the real one.)
+(function(){
+  try{
+    if(!/(^|\.)thedoctornetwork\.com\.au$/.test(location.hostname)) return;
+    var p=location.pathname;
+    if(!/\.html$/.test(p)) return;
+    p=p.replace(/\.html$/,'').replace(/(^|\/)index$/,'$1');
+    location.replace((p||'/')+location.search+location.hash);
+  }catch(e){}
+})();
+
 
 const CONFIG = window.TDN_CONFIG || {};
 const API_URL = CONFIG.APPS_SCRIPT_URL || "";
