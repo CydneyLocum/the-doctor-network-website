@@ -419,12 +419,6 @@
   "page": "job-consultant-psychiatrist-blacktown-tdn-0095.html",
   "title": "Consultant Psychiatrist"
  },
- "TDN-0096": {
-  "firstPublished": "2026-11-18",
-  "lastmod": "2026-11-18",
-  "page": "job-consultant-psychiatrist-blacktown-tdn-0096.html",
-  "title": "Consultant Psychiatrist"
- },
  "TDN-0097": {
   "firstPublished": "2026-11-18",
   "lastmod": "2026-11-18",
@@ -517,7 +511,7 @@
  },
  "TDN-0112": {
   "firstPublished": "2026-10-27",
-  "lastmod": "2026-10-27",
+  "lastmod": "2026-12-07",
   "page": "job-consultant-psychiatrist-brisbane-tdn-0112.html",
   "title": "Consultant Psychiatrist"
  },
@@ -1156,5 +1150,47 @@
   "lastmod": "2026-12-04",
   "page": "job-consultant-psychiatrist-community-maryborough-tdn-0222.html",
   "title": "Consultant Psychiatrist \u2013 Community"
+ },
+ "TDN-0223": {
+  "firstPublished": "2026-12-07",
+  "lastmod": "2026-12-07",
+  "page": "job-consultant-psychiatrist-addiction-launceston-tdn-0223.html",
+  "title": "Consultant Psychiatrist \u2013 Addiction"
+ },
+ "TDN-0224": {
+  "firstPublished": "2026-12-07",
+  "lastmod": "2026-12-07",
+  "page": "job-consultant-psychiatrist-wangaratta-tdn-0224.html",
+  "title": "Consultant Psychiatrist"
+ },
+ "TDN-0225": {
+  "firstPublished": "2026-12-07",
+  "lastmod": "2026-12-07",
+  "page": "job-consultant-psychiatrist-acute-community-intervention-albury-wodonga-tdn-0225.html",
+  "title": "Consultant Psychiatrist \u2013 Acute Community Intervention"
+ },
+ "TDN-0226": {
+  "firstPublished": "2026-12-07",
+  "lastmod": "2026-12-07",
+  "page": "job-consultant-psychiatrist-early-psychosis-nepean-penrith-tdn-0226.html",
+  "title": "Consultant Psychiatrist \u2013 Early Psychosis"
+ },
+ "TDN-0227": {
+  "firstPublished": "2026-12-07",
+  "lastmod": "2026-12-07",
+  "page": "job-consultant-psychiatrist-older-persons-nepean-penrith-tdn-0227.html",
+  "title": "Consultant Psychiatrist \u2013 Older Persons"
+ },
+ "TDN-0228": {
+  "firstPublished": "2026-12-07",
+  "lastmod": "2026-12-07",
+  "page": "job-consultant-psychiatrist-consultation-liaison-brisbane-tdn-0228.html",
+  "title": "Consultant Psychiatrist \u2013 Consultation-Liaison"
+ },
+ "TDN-0229": {
+  "firstPublished": "2026-12-07",
+  "lastmod": "2026-12-07",
+  "page": "job-consultant-psychiatrist-older-persons-brisbane-tdn-0229.html",
+  "title": "Consultant Psychiatrist \u2013 Older Persons"
  }
 }
