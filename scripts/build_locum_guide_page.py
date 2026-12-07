@@ -54,13 +54,13 @@ def main():
     )
 
     hero = (
-        '<section class="page-hero"><div class="shell content-grid"><div>'
+        '<section class="page-hero" id="get-the-guide"><div class="shell content-grid"><div>'
         '<div class="kicker">Free guide for doctors</div>'
         '<h1>The free guide to starting locum work as a doctor</h1>'
         '<p>Moving from a salaried role into locum, VMO or contractor work? This guide walks you through everything a locum doctor needs to set up, '
         'from your ABN and Medicare provider number to tax, insurance and credentialing. It is written in plain English, so you can start locum work with the paperwork sorted.</p>'
         '<p>Whether you&rsquo;re a GP looking at locum work or a locum psychiatrist, this guide gets you set up.</p>'
-        '</div><div id="get-the-guide">' + form + '</div></div></section>'
+        '</div><div>' + form + '</div></div></section>'
     )
 
     steps = "".join(
@@ -96,7 +96,7 @@ def main():
     )
 
     h = re.sub(r"<main>.*?</main>", lambda m: "<main>" + hero + inside + script + "</main>", h, count=1, flags=re.S)
-    h = re.sub(r'styles\.css\?v=\d+', 'styles.css?v=20261218', h)
+    h = re.sub(r'styles\.css\?v=\d+', 'styles.css?v=20261219', h)
     h = re.sub(r'site\.js\?v=\d+', 'site.js?v=20261218', h)
     write(FNAME, clean(h))
     print("built", FNAME)

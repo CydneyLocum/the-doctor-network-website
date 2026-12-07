@@ -583,3 +583,6 @@ a.hub-link:hover{background:var(--green);color:#fff}
 .guide-cover{width:100%;height:auto;border-radius:var(--radius-md,16px);box-shadow:var(--shadow);border:1px solid var(--line);display:block}
 .guide-cover-note{font-size:16px;color:var(--ink-2,#3b4a4f);margin:20px 0 16px}
 @media(max-width:860px){.guide-inside{grid-template-columns:1fr;gap:36px}.guide-cover-wrap{position:static;max-width:360px}}
+
+/* Links that jump to a section (e.g. /#why) stop below the sticky header instead of underneath it */
+html{scroll-padding-top:104px}
