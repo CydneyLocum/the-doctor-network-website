@@ -556,3 +556,6 @@ a.hub-link:hover{background:var(--green);color:#fff}
 .mobile-sub{display:grid;border-bottom:1px solid var(--line);padding:0 0 10px 14px;border-left:0}
 .mobile-nav .mobile-sub a{padding:8px 0 8px 14px;border-bottom:0;border-left:2px solid var(--line);font-weight:600;font-size:15px;color:var(--ink-2,#3b4a4f)}
 .mobile-nav .mobile-sub a.is-current{border-left-color:var(--coral);color:var(--ink)}
+
+.section-heading .why-sub{font-family:var(--head);font-weight:700;font-size:22px;color:var(--ink);margin:0 0 10px;letter-spacing:-.01em}
+@media(max-width:760px){.why-grid{grid-template-columns:1fr}}
