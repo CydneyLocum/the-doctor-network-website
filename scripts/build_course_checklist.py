@@ -92,7 +92,8 @@ def signup_page():
                      for t, when, items in CHECKLIST)
     form = (
         '<form class="form-card" id="leadForm" novalidate><div class="form-grid">'
-        '<div class="field"><label for="lfName">First name</label><input id="lfName" name="name" required autocomplete="given-name"></div>'
+        '<div class="field"><label for="lfName">First name</label><input id="lfName" name="first_name" required autocomplete="given-name"></div>'
+        '<div class="field"><label for="lfLast">Last name</label><input id="lfLast" name="last_name" required autocomplete="family-name"></div>'
         '<div class="field"><label for="lfEmail">Email</label><input id="lfEmail" name="email" type="email" required autocomplete="email"></div>'
         '<div class="field"><label for="lfTrack">Where are you at?</label><select id="lfTrack" name="track">'
         '<option value="specialist">Specialist or GP</option><option value="general">Not a specialist yet</option></select></div>'
@@ -125,9 +126,10 @@ def signup_page():
     script = ('<script>(function(){var f=document.getElementById("leadForm");if(!f)return;var st=document.getElementById("lfStatus"),go=document.getElementById("lfGo");'
               'var p=new URLSearchParams(location.search);var src=["utm_source","utm_medium","utm_campaign"].map(function(k){return p.get(k)}).filter(Boolean).join(" / ")||document.referrer||"website";'
               'f.addEventListener("submit",function(ev){ev.preventDefault();var d=new FormData(f);var email=String(d.get("email")||"").trim();'
+              'var fn=String(d.get("first_name")||"").trim(),ln=String(d.get("last_name")||"").trim();if(!fn||!ln){st.textContent="Please add your first and last name.";return;}'
               'if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)){st.textContent="That email address doesn\'t look quite right. Could you check it?";return;}'
               'go.disabled=true;st.textContent="Sending…";'
-              f'fetch("{API}",{{method:"POST",headers:{{"Content-Type":"application/json"}},body:JSON.stringify({{action:"signup",name:d.get("name"),email:email,track:d.get("track"),country:d.get("country"),website:d.get("website"),source:String(src).slice(0,120)}})}})'
+              f'fetch("{API}",{{method:"POST",headers:{{"Content-Type":"application/json"}},body:JSON.stringify({{action:"signup",name:fn+" "+ln,email:email,track:d.get("track"),country:d.get("country"),website:d.get("website"),source:String(src).slice(0,120)}})}})'
               '.then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(x){'
               'if(!x.ok){st.textContent=(x.j&&x.j.error)||"Sorry, something went wrong. Please try again in a moment.";go.disabled=false;return;}'
               'f.hidden=true;document.getElementById("leadDone").hidden=false;'
