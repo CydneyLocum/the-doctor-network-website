@@ -396,7 +396,7 @@ async function loadHomeJobs(){
   function render(){
     syncChips();
     const list=sorted(jobs.filter(j=>matches(j,f)),sortSel?.value);
-    grid.innerHTML=list.slice(0,6).map(jobCard).join('');
+    grid.innerHTML=list.slice(0,grid.classList.contains('swipe-track')?12:6).map(jobCard).join('');
     const kind=[f.sub||f.specialty,f.type&&f.type.toLowerCase()].filter(Boolean).join(' ');
     const place=f.state?` in ${f.state}`:'';
     const noun=n=>`${kind?kind+' ':''}role${n===1?'':'s'}${place}`;
@@ -701,4 +701,25 @@ if(siteHeader){
     const r=[...document.querySelectorAll('input[name="package"]')].find(i=>i.value===want);
     if(r) r.checked=true;
   }catch(e){}
+})();
+
+
+// ----- Homepage jobs: one card at a time. Swipe, scroll, or use the arrows. No auto-rotation. -----
+(function(){
+  const wrap=document.getElementById('jobSwipe'); if(!wrap) return;
+  const track=wrap.querySelector('.swipe-track'), prev=wrap.querySelector('.prev'), next=wrap.querySelector('.next');
+  const count=document.getElementById('swipeCount');
+  const cards=()=>[...track.children];
+  const index=()=>{ const c=cards(); if(!c.length) return 0; const x=track.scrollLeft+track.clientWidth/2; let best=0,d=1e9; c.forEach((el,i)=>{const m=el.offsetLeft+el.offsetWidth/2, dd=Math.abs(m-x); if(dd<d){d=dd;best=i;}}); return best; };
+  const mark=()=>{ const i=index(); cards().forEach((el,k)=>el.classList.toggle('is-current',k===i)); return i; };
+  const sync=()=>{ const n=cards().length, i=mark(); prev.disabled=i<=0; next.disabled=i>=n-1; if(count) count.textContent=n?`${i+1} of ${n}`:''; };
+  const go=d=>{ const c=cards(), i=Math.max(0,Math.min(c.length-1,index()+d)); if(c[i]) track.scrollTo({left:c[i].offsetLeft-(track.clientWidth-c[i].offsetWidth)/2,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); };
+  prev.addEventListener('click',()=>go(-1)); next.addEventListener('click',()=>go(1));
+  track.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft'){e.preventDefault();go(-1);} if(e.key==='ArrowRight'){e.preventDefault();go(1);} });
+  let t, raf; track.addEventListener('scroll',()=>{ cancelAnimationFrame(raf); raf=requestAnimationFrame(mark); clearTimeout(t); t=setTimeout(sync,60); },{passive:true});
+  // the smaller cards either side are previews: clicking one brings it into focus instead of opening it
+  track.addEventListener('click',e=>{ const card=e.target.closest('.job-card'); if(!card||card.classList.contains('is-current')) return; e.preventDefault(); const c=cards(); go(c.indexOf(card)-index()); },true);
+  new MutationObserver(()=>{track.scrollLeft=0;sync();}).observe(track,{childList:true});
+  window.addEventListener('resize',sync);
+  sync();
 })();
