@@ -91,6 +91,15 @@ def main():
            'so we know where people get stuck: the paperwork that expires, the Medicare rule nobody mentions, the job that can\'t supervise you.</p>'
            '<p>Pay and job numbers in the course come from the live roles on our own jobs board.</p></div></div></section>')
 
+    perm = ('<section class="section white" id="permanent-roles"><div class="shell"><div class="feature-card" style="padding:32px">'
+            '<div class="kicker">Open permanent roles</div>'
+            '<h2 style="margin-top:6px">Start with a permanent role.</h2>'
+            '<p>If you\'re coming to Australia on a work visa, your first job will almost always be a permanent role with an employer '
+            'who can sponsor you. Locum work usually comes later, once you have full working rights. Doctors from New Zealand, '
+            'or with full working rights already, can do either.</p>'
+            '<p>Here are the permanent roles we\'re recruiting for right now, updated every week.</p>'
+            '<div class="hero-actions"><a class="button coral" href="opportunities?type=Permanent">See permanent roles →</a></div>'
+            '</div></div></section>')
     def card(name, price, points, href, kind, primary):
         li = "".join(f"<li>{e(p)}</li>" for p in points)
         cls = "button coral" if primary else "button outline"
@@ -143,7 +152,7 @@ def main():
               "".join(f'<a class="pill hub-link" href="moving-to-australia-as-a-doctor-from-{c}.html">{n}</a>' for c, n in countries) +
               '</div><p style="margin-top:18px"><a class="text-link" href="ahpra-english-test-requirements-doctors-2026.html">AHPRA English test scores 2026 →</a><br>'
               '<a class="text-link" href="expedited-specialist-pathway-australia.html">The Expedited Specialist pathway explained →</a><br><a class="text-link" href="how-to-prepare-for-the-amc-exam.html">How to prepare for the AMC exam →</a><br><a class="text-link" href="how-to-become-a-gp-in-australia.html">How to become a GP in Australia →</a><br><a class="text-link" href="doctor-salary-in-australia.html">Doctor salary in Australia →</a></p></div></section>')
-    main = hero + inside + who + pricing + guides + faq + disclaimer + track
+    main = hero + inside + who + perm + pricing + guides + faq + disclaimer + track
     h = re.sub(r"<main>.*?</main>", lambda m: "<main>" + main + "</main>", h, count=1, flags=re.S)
 
     course_ld = {"@context": "https://schema.org", "@type": "Course", "name": "The Australia Roadmap for Doctors",
