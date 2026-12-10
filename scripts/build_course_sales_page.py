@@ -297,7 +297,7 @@ def main():
              'if(x.isIntersecting){g("event","section_view",{section:x.target.dataset.section});io.unobserve(x.target);}});},{threshold:0.4});'
              'document.querySelectorAll("[data-section]").forEach(function(s){io.observe(s);});}})();</script>')
 
-    main = (f'<div class="cs">{hero}{snap}{inside}{preview}{get_html}{who}{compare}{pricing}{free}{faq}{jobs}{disclaimer}</div>' + track)
+    main = (f'<div class="cs">{hero}{inside}{preview}{get_html}{who}{compare}{pricing}{free}{faq}{jobs}{disclaimer}</div>' + track)
     h = re.sub(r"<main>.*?</main>", lambda m: "<main>" + main + "</main>", h, count=1, flags=re.S)
 
     course_ld = {"@context": "https://schema.org", "@type": "Course", "name": "The Australia Roadmap for Doctors",
