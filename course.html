@@ -170,6 +170,7 @@
     .body > *{opacity:1;transform:none;}
     body{background:#fff;}
   }
+.checked{margin:0 0 18px;padding:8px 14px;border-radius:10px;background:var(--green-soft);color:var(--green);font-size:14px;font-weight:600}.call-box.in-body{margin:18px 0 24px}
 .licence{margin:0 0 18px;padding:10px 14px;border-radius:12px;background:rgba(20,35,40,.04);color:var(--muted);font-size:13px}
 .body + .licence{margin:22px 0 0}
 @media print{.licence{background:none;border:1px solid #ccc}}
@@ -196,6 +197,13 @@ function store(k, v){ try{ if (v === undefined) return localStorage.getItem(k); 
 function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function post(body){ return fetch(API, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(body) }).then(function(r){ return r.json().then(function(j){ return { ok: r.ok, status: r.status, body: j }; }); }); }
 function deviceId(){ var d = store("tdn_course_dev"); if (!d){ d = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now(); store("tdn_course_dev", d); } return d || ""; }
+// Date every module was last checked against official sources. Change it here after each 6-monthly review.
+var LAST_CHECKED = "December 2026";
+function checkedLine(){ return '<p class="checked">Last checked against official sources: ' + LAST_CHECKED + '.</p>'; }
+function bookingBox(){
+  if (!data || !data.bookingUrl) return "";
+  return '<div class="call-box in-body"><strong>Book your 1:1 pathway call</strong><br>Pick a time in our <a href="' + esc(data.bookingUrl) + '" target="_blank" rel="noopener">booking calendar</a>. The times show in your own time zone. The call is 45 minutes on Google Meet. Skim Modules 1 to 3 first so we can go deeper.</div>';
+}
 function licence(){ return data && data.licensee ? '<p class="licence">Licensed to ' + esc(data.licensee) + '. For your personal use only. Please don\'t share or copy.</p>' : ""; }
 function short(t){ return t.replace(/^Module \d+: /, ""); }
 
@@ -247,7 +255,7 @@ function renderNav(){
     }).join("");
   return '<div class="card"><div class="ringrow">' + ring(overall()) + '<div><div style="font-weight:800;font-family:\'Plus Jakarta Sans\',sans-serif">' + (first ? "Hi " + esc(first) : "Your progress") + '</div><div class="small">Your move, step by step</div></div></div>' +
     '<button class="btn btn-secondary menu-btn" type="button" id="menu">Course menu</button><div class="nav-wrap"><ul class="nav">' + items + '</ul>' +
-    (data.bookingUrl ? '<div class="call-box"><strong>Your 1:1 pathway call</strong><br>45 minutes with The Doctor Network on Google Meet. Skim Modules 1 to 3 first.<br><a href="' + esc(data.bookingUrl) + '" target="_blank" rel="noopener">Book your call &rarr;</a></div>' : '') +
+    (data.bookingUrl ? '<div class="call-box"><strong>Your 1:1 pathway call</strong><br>45 minutes on Google Meet. Pick a time in our booking calendar: times show in your own time zone.<br><a href="' + esc(data.bookingUrl) + '" target="_blank" rel="noopener">Book your call &rarr;</a></div>' : '') +
     '</div></div>';
 }
 function refreshNav(){ document.getElementById("side").innerHTML = renderNav(); bindMenu(); animateRings(); }
@@ -337,7 +345,7 @@ function show(slug){
   app.innerHTML = '<div class="layout"><aside class="side" id="side">' + renderNav() + '</aside><div class="view">' +
     '<div class="hero"><span class="blob a"></span><span class="blob b"></span>' + (isMod ? '<span class="bignum">' + current.slug.split("-")[1] + '</span>' : '') +
     '<div class="kicker">' + esc(kicker) + '</div><h2>' + esc(short(current.title)) + '</h2><p>' + esc(current.summary || "") + '</p><div class="meta"><span class="chip">' + mins + ' min read</span>' + (nChecks ? '<span class="chip">' + nChecks + ' checklist items</span>' : '') + '</div></div>' +
-    '<article class="card content">' + licence() + '<div class="body">' + current.body_html + '</div>' + licence() +
+    '<article class="card content">' + licence() + checkedLine() + '<div class="body">' + current.body_html.replace('<div data-booking></div>', bookingBox()) + '</div>' + licence() +
     '<div class="pager">' + (prev ? '<a class="btn btn-secondary" href="#' + prev.slug + '">&larr; ' + esc(short(prev.title)) + '</a>' : '<a class="btn btn-secondary" href="#home">&larr; Your journey</a>') +
     (next ? '<a class="btn" href="#' + next.slug + '">Next: ' + esc(short(next.title)) + ' &rarr;</a>' : '<a class="btn" href="#home">Back to your journey &rarr;</a>') + '</div>' +
     '<div class="tools"><button type="button" onclick="window.print()">Print or save this module as PDF</button>' +
