@@ -132,6 +132,14 @@ STYLE = """<style>
 .cs .section{padding:60px 0}
 .cs .section-heading{margin-bottom:28px}
 @media(max-width:860px){.cs .section{padding:44px 0}.cs .section-heading{margin-bottom:22px}}
+.cs .vp{background:var(--ink);border-color:var(--ink);color:#fff}
+.cs .vp h3,.cs .vp .vp-q{color:#fff}
+.cs .vp .vp-sub{color:rgba(255,255,255,.75)}
+.cs .vp-opts button{background:#fff;border-color:#fff;color:var(--ink)}
+.cs .vp-opts button:hover{background:#ffe4dc;border-color:#ff9a7f}
+.cs .vp-res{background:#fff;color:var(--ink)}
+.cs .vp-res h4{color:var(--ink)}
+.cs .vp-back{color:rgba(255,255,255,.85)}
 </style>"""
 
 
