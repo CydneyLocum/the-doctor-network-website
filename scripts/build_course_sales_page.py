@@ -102,6 +102,19 @@ STYLE = """<style>
 .cs #jobs p{margin:0 0 12px}
 .cs-buy-note{color:var(--muted);font-size:15px;margin:10px 0 0}
 @media (max-width:760px){.cs-preview,.cs-after{grid-template-columns:1fr}}
+.vp{margin-top:30px;border:1px solid var(--line);border-radius:18px;background:#fff;padding:28px}
+.vp h3{margin:0 0 4px}
+.vp .vp-sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+.vp-q{font-weight:700;font-size:18px;color:var(--ink);margin:0 0 14px}
+.vp-opts{display:flex;flex-wrap:wrap;gap:10px}
+.vp-opts button{font:inherit;font-weight:700;font-size:15px;border:1.5px solid rgba(20,35,40,.28);background:#fff;color:var(--ink);border-radius:999px;padding:11px 20px;cursor:pointer}
+.vp-opts button:hover{border-color:var(--ink)}
+.vp-res{background:#f7f6f1;border-radius:14px;padding:22px}
+.vp-res .vp-tag{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.vp-res h4{font-family:var(--head);font-size:24px;margin:4px 0 8px}
+.vp-res p{margin:0 0 16px}
+.vp-back{font:inherit;background:none;border:0;color:var(--ink-2);text-decoration:underline;cursor:pointer;padding:0;margin-top:14px;font-size:14px}
+.vp-step{display:none}.vp-step.on{display:block}
 </style>"""
 
 
@@ -196,11 +209,7 @@ def main():
                '<div class="cs-table-wrap"><table class="cs-table"><caption class="sr-only" style="position:absolute;left:-9999px">Specialist and non-specialist versions compared</caption>'
                '<thead><tr><th scope="col"></th><th scope="col">Specialist version</th><th scope="col">Non-specialist version</th></tr></thead>'
                f'<tbody>{trs}</tbody></table></div>'
-               '<h3 style="margin-top:30px">Not sure? Use these rules</h3><ul class="cs-rules">'
-               '<li><strong>Finished specialist training (including GP training) and hold your qualification:</strong> the specialist version, even if your qualification isn\'t on the fast-track list.</li>'
-               '<li><strong>Still in training, even if you\'re close to finishing, and moving before you finish:</strong> the non-specialist version.</li>'
-               '<li><strong>Already assessed by an Australian college as "not comparable":</strong> the non-specialist version, because you\'ll go through the general pathways.</li></ul>'
-               '<p>Still not sure? <a class="text-link" href="mailto:hello@thedoctornetwork.com.au?subject=Which%20course%20version%3F" data-ev="cta_click" data-label="compare_email">Email us before you buy →</a></p>'
+               '<div class="vp" id="picker"><h3>Not sure which version? Answer one or two questions.</h3><p class="vp-sub">Takes about 10 seconds.</p><div class="vp-step on" data-step="q1"><p class="vp-q">Have you finished specialist training (including GP training) and hold your specialist qualification?</p><div class="vp-opts"><button data-go="q2" data-a="q1_yes">Yes, I\'ve finished</button><button data-go="gen" data-a="q1_training">No, I\'m still training</button><button data-go="gen" data-a="q1_no">No, I\'m not a specialist</button><button data-go="unsure" data-a="q1_unsure">I\'m not sure</button></div></div><div class="vp-step" data-step="q2"><p class="vp-q">Has an Australian college already assessed you as "not comparable"?</p><div class="vp-opts"><button data-go="spec" data-a="q2_no">No, or not assessed yet</button><button data-go="gen" data-a="q2_yes">Yes, "not comparable"</button></div><button class="vp-back" data-go="q1">← Back</button></div><div class="vp-step" data-step="spec"><div class="vp-res"><div class="vp-tag">Your version</div><h4>The specialist course</h4><p>Module 3 covers college assessment and the fast track. This is right even if your qualification isn\'t on the fast-track list.</p><div class="hero-actions"><a class="button coral" href="#specialists" data-ev="picker_result" data-label="specialist">See specialist prices ↓</a></div></div><button class="vp-back" data-go="q1">← Start again</button></div><div class="vp-step" data-step="gen"><div class="vp-res"><div class="vp-tag">Your version</div><h4>The non-specialist course</h4><p>Module 3 covers the AMC exams and hospital jobs, plus extra modules on AMC exam preparation and becoming a GP or specialist.</p><div class="hero-actions"><a class="button coral" href="#non-specialists" data-ev="picker_result" data-label="non_specialist">See non-specialist prices ↓</a></div></div><button class="vp-back" data-go="q1">← Start again</button></div><div class="vp-step" data-step="unsure"><div class="vp-res"><div class="vp-tag">Let\'s check together</div><h4>Email us before you buy</h4><p>Tell us your qualification and where you trained, and we\'ll tell you which version fits.</p><div class="hero-actions"><a class="button outline" href="mailto:hello@thedoctornetwork.com.au?subject=Which%20course%20version%3F" data-ev="picker_result" data-label="unsure_email">Email us →</a></div></div><button class="vp-back" data-go="q1">← Start again</button></div></div>'
                '</div></section>')
 
     # 8. Prices and buy
@@ -286,7 +295,7 @@ def main():
 
     # Tracking: begin_checkout on buy buttons; cta_click and friends on [data-ev]; section_view once per section; faq_open.
     vals = f'{{course:{PRICE_COURSE},course_call:{PRICE_CALL},gen_course:{PRICE_GEN_COURSE},gen_course_call:{PRICE_GEN_CALL}}}'
-    track = ('<script>(function(){function g(){if(window.gtag)gtag.apply(null,arguments);}'
+    track = ('<script>(function(){var r=document.getElementById("picker");r.addEventListener("click",function(ev){var b=ev.target.closest("button[data-go]");if(!b)return;r.querySelectorAll(".vp-step").forEach(function(s){s.classList.toggle("on",s.dataset.step===b.dataset.go)});if(b.dataset.a&&window.gtag)gtag("event","picker_answer",{answer:b.dataset.a});});})();</script><script>(function(){function g(){if(window.gtag)gtag.apply(null,arguments);}'
              'document.addEventListener("click",function(ev){var a=ev.target.closest("[data-buy]");'
              'if(a){g("event","begin_checkout",{currency:"AUD",value:(' + vals + ')[a.dataset.buy]||0,'
              'items:[{item_id:a.dataset.buy,item_name:"Australia Roadmap "+a.dataset.buy}]});return;}'
