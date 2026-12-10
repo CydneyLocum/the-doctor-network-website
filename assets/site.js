@@ -85,6 +85,14 @@ document.querySelectorAll('.demo-form').forEach(form=>{
         }
       }
 
+      // Copy every enquiry into the TDN CRM as well (doesn't hold up or affect the normal submission).
+      try{
+        fetch('https://vgavcmazlmgflyqlmbns.supabase.co/functions/v1/website-lead',{
+          method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify(Object.fromEntries(payload.entries()))
+        }).catch(()=>{});
+      }catch(_){}
+
       const response=await fetch(API_URL,{
         method:'POST',
         headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
