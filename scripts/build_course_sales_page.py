@@ -5,7 +5,11 @@
 
 The page shell (header, footer, analytics) comes from about.html. The buy buttons point at the Stripe
 payment links below. The course content itself is never in this repo: it is served to paid buyers only,
-from Supabase, by course.html.
+from Supabase, by course.html. The short preview on this page is copied word for word from the course
+(module-1 and module-4 in the course_modules table): update it here if those modules change.
+
+Layout (Option A, Dec 2026): hero -> snapshot -> what's inside -> preview -> what you get -> who we are ->
+compare versions -> prices and buy -> free checklist and guides -> FAQ -> where a job fits -> disclaimer.
 """
 import json
 import os
@@ -16,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_job_pages import SITE, read, write, set_head, e  # noqa: E402
 
 FNAME = "doctor-to-australia.html"
-# Two courses: specialist (GPs, psychiatrists, other specialists) and non-specialist. Each has a course-only
+# Two versions: specialist (GPs, psychiatrists, other specialists) and non-specialist. Each has a course-only
 # option and a course + 1:1 call option. The Stripe webhook maps each payment link to the right course.
 BUY_COURSE = "https://buy.stripe.com/5kQ28sdnm4zX4q39da9sk00"          # specialist course, A$149
 BUY_CALL = "https://buy.stripe.com/eVqdRa2II0jHg8Lahe9sk01"            # specialist course + call, A$449
@@ -27,32 +31,78 @@ BUY_LINKS = (BUY_COURSE, BUY_CALL, BUY_GEN_COURSE, BUY_GEN_CALL)
 # Set LIVE = True once test purchases have worked. Until then the page is hidden from Google and shows "launching soon".
 LIVE = True
 SOON = "mailto:hello@thedoctornetwork.com.au?subject=Doctor%20to%20Australia%20course"
+CHECKED = "December 2026"   # date of the last full check against official sources
 
+# Acronyms are spelled out the first time they appear on the page (this list comes first after the hero).
 MODULES = [
-    ("Is Australia right for you?", "Where the work is, what it pays, and metro versus regional life."),
-    ("Medical registration pathways", "Expedited specialist, specialist, competent authority and standard pathways, which one is yours, and limited registration and area of need explained."),
-    ("Specialist college assessment, or AMC exams and hospital jobs", "Specialist course: how RANZCP, RACGP and the other colleges assess overseas specialists. Non-specialist course: the AMC exams, workplace-based assessment and how hospitals recruit, plus an AMC exam preparation module with a 3, 6 or 9-month study plan, hospital doctor pay by state, and a module on becoming a GP or specialist."),
-    ("Your paperwork", "Primary source verification, the April 2026 English test scores, good standing and criminal history checks, and Ahpra's fees."),
-    ("Visas", "How employer-sponsored visas work, what they cost and the road to permanent residency."),
-    ("Medicare and where you can work", "The 10-year moratorium, DPA and DWS, provider numbers and how to shorten the 10 years."),
-    ("Landing the job", "The three checks for every role, an Australian-style CV, interviews and sponsorship."),
-    ("Before day one", "Credentialing, police and Working with Children Checks, immunisation and indemnity."),
-    ("Money", "Tax file number, employee or contractor, super and banking."),
-    ("The move", "Health cover, housing, schools, driving and your first 30 days."),
+    ("Is Australia right for you?", "Where the work is, what it pays, and metro versus regional life.", None),
+    ("Medical registration pathways", "Expedited specialist, specialist, competent authority and standard pathways, which one is yours, and limited registration and area of need explained.", None),
+    ("College assessment, or AMC exams and hospital jobs",
+     "Specialist version: how the Royal Australian and New Zealand College of Psychiatrists (RANZCP), the Royal Australian College of General Practitioners (RACGP) and the other colleges assess overseas specialists. "
+     "Non-specialist version: the Australian Medical Council (AMC) exams, workplace-based assessment and how hospitals recruit, plus two extra modules on AMC exam preparation and on becoming a GP or specialist.",
+     "Differs by version"),
+    ("Your paperwork", "Primary source verification, the April 2026 English test scores, good standing and criminal history checks, and the fees charged by Ahpra (the Australian Health Practitioner Regulation Agency).", None),
+    ("Visas", "How employer-sponsored visas work, what they cost and the road to permanent residency.", None),
+    ("Medicare and where you can work", "The 10-year moratorium, Distribution Priority Areas (DPA) and Districts of Workforce Shortage (DWS), provider numbers and how to shorten the 10 years.", None),
+    ("Landing the job", "The three checks for every role, an Australian-style CV, interviews and sponsorship.", None),
+    ("Before day one", "Credentialing, police and Working with Children Checks, immunisation and indemnity.", None),
+    ("Money", "Tax file number, employee or contractor, super and banking.", None),
+    ("The move", "Health cover, housing, schools, driving and your first 30 days.", None),
 ]
 
 FAQ = [
-    ("Who is this course for?", "Overseas-trained doctors at any level who want to work in Australia. There are two versions: one for specialists (including GPs and psychiatrists) and one for non-specialists, such as hospital doctors, registrars and medical officers."),
-    ("Which course is right for me?", "Choose the specialist course if you've finished specialist training at home, including GP training. Choose the non-specialist course if you haven't. The two share most modules. Module 3 is different: specialists get college assessment, non-specialists get the AMC exams and hospital jobs, plus a module on AMC exam preparation. Not sure? Email us before you buy."),
-    ("How do I get access?", "Straight after you pay, we email you a private link to your course. It works on any device, and you can get a fresh link any time from the course page using the email you paid with."),
-    ("Is the information up to date?", "Every rule, fee and timeframe was checked against official sources in December 2026, and each module links to them. We update the course when the rules change. Registration and visa rules change often, so always check the official sources before you act."),
-    ("Is this migration or legal advice?", "It isn't, but it'll help you understand how it all works. The course is general information only. It explains how the system works, but it isn't migration, legal, tax or financial advice. For advice about your own visa, speak to a registered migration agent."),
-    ("Does buying the course mean you'll find me a job?", "Unfortunately not. The course is completely separate from our recruitment service. We're paid by employers, never by doctors, so you never pay us to find you a job. If you'd like help finding a role, you can join the Network for free."),
-    ("What happens on the 1:1 pathway call?", "A 45-minute Google Meet call with The Doctor Network. We look at your qualifications and experience, the registration pathway you're likely on, the kinds of roles and locations that suit you, and a realistic timeline. Visa questions are best taken to a registered migration agent."),
-    ("Does the course help with AMC exam preparation?", "Yes, the non-specialist course has a full module on it: how the AMC MCQ and clinical exam work, how to book them, the MCQ blueprint, a 3, 6 or 9-month study plan, the free official resources, and where overseas doctors most often lose marks. It isn't a question bank, so you'll still revise the medicine itself, but it makes sure your study goes to the right places."),
-    ("Does the course cover becoming a GP or specialist?", "Yes. The non-specialist course has a module on the GP training programs open to overseas doctors (AGPT, RVTS, the RACGP Fellowship Support Program and ACRRM's Independent Pathway), how specialist college training works, and how to use your first years in Australia to get there. Already a GP or specialist at home? The specialist course covers college assessment and the fast track."),
+    ("Is the information up to date?", f"Every rule, fee and timeframe was checked against official sources in {CHECKED}, each module links to them, and the course shows the date we last checked. We review the whole course every 6 months, and update it sooner when a rule changes. Registration and visa rules change often, so always check the official sources before you act."),
+    ("Is this migration or legal advice?", "No. The course is general information only. It explains how the system works, but it isn't migration, legal, tax or financial advice. For advice about your own visa, speak to a registered migration agent."),
+    ("Does buying the course mean you'll find me a job?", "No. The course is completely separate from our recruitment service. We're paid by employers, never by doctors, so you never pay us to find you a job. If you'd like help finding a role, you can join the Network for free."),
+    ("What happens on the 1:1 pathway call?", "A 45-minute Google Meet call with The Doctor Network. We look at your qualifications and experience, the registration pathway you're likely on, the kinds of roles and locations that suit you, and a realistic timeline. You pick a time in our booking calendar, which shows times in your own time zone. Visa questions are best taken to a registered migration agent."),
+    ("Does the course help with AMC exam preparation?", "Yes, the non-specialist version has a full module on it: how the AMC multiple-choice (MCQ) and clinical exams work, how to book them, the MCQ blueprint, a 3, 6 or 9-month study plan, the free official resources, and where overseas doctors most often lose marks. It isn't a question bank, so you'll still revise the medicine itself, but it makes sure your study goes to the right places."),
+    ("Does the course cover becoming a GP or specialist?", "Yes. The non-specialist version has a module on the GP training programs open to overseas doctors (Australian General Practice Training, the Remote Vocational Training Scheme, the RACGP Fellowship Support Program and the Australian College of Rural and Remote Medicine's Independent Pathway), how specialist college training works, and how to use your first years in Australia to get there."),
     ("Can I get a refund?", "We don't offer refunds if you change your mind, because you get the whole course the moment you buy. You're still protected by the Australian Consumer Law: if the course has a problem or isn't as described, email hello@thedoctornetwork.com.au and we'll fix it or refund you, as the law requires. If you can't get in, or something in the course isn't clear for your situation, tell us and we'll sort it out."),
 ]
+
+# Word for word from the course (module-1 opening, module-4 opening and checklist).
+PREVIEW_M1 = ("Australia needs doctors, especially GPs and psychiatrists, and most of the need is outside the big cities. "
+              "If you're open to regional work, you'll have far more choice and a faster route to practising.")
+PREVIEW_M4 = ("Most delays come from paperwork, not from exams. Start on these documents as soon as you decide to move. "
+              "Several of them expire after 3 months, so the order matters.")
+PREVIEW_CHECKLIST = [
+    "Open AMC and ECFMG (EPIC) portfolios and request verification",
+    "Book your English test, or confirm your exemption",
+    "List every regulator you've been registered with",
+    "List every country you've lived in for 6+ months as an adult",
+    "Get passport and qualification copies certified correctly",
+    "Within 3 months of applying: certificates of good standing and criminal history checks",
+]
+
+# Page-only styles. The site coral (#f76747) with white text is 3.01:1, below the 4.5:1 WCAG AA minimum,
+# so buttons on this page use a deeper coral (#c9401f, 4.96:1).
+STYLE = """<style>
+.cs .button.coral{background:#c9401f;box-shadow:0 10px 22px rgba(201,64,31,.25)}
+.cs .button.coral:hover{background:#b83a1a}
+.cs .hero-actions{align-items:center}
+.cs .hero-actions .text-link{margin-left:6px}
+.cs-snap{display:flex;flex-wrap:wrap;gap:10px 12px;list-style:none;margin:0;padding:0}
+.cs-snap li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;color:var(--ink)}
+.cs-badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.cs-preview{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cs-preview .feature-card{padding:28px}
+.cs-check{list-style:none;padding:0;margin:0}
+.cs-check li{padding:8px 0 8px 32px;position:relative;border-bottom:1px solid var(--line)}
+.cs-check li:before{content:"";position:absolute;left:0;top:10px;width:18px;height:18px;border:2px solid var(--ink-2);border-radius:4px}
+.cs-quote{border-left:4px solid #c9401f;padding-left:16px;color:var(--ink)}
+.cs-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:#fff}
+.cs-table{border-collapse:collapse;width:100%;min-width:560px;font-size:16px}
+.cs-table th,.cs-table td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line)}
+.cs-table thead th{font-family:var(--head);font-size:17px;background:#f7f6f1}
+.cs-table tbody th{font-weight:700;color:var(--ink-2);width:24%}
+.cs-table tr:last-child th,.cs-table tr:last-child td{border-bottom:0}
+.cs-rules li{margin-bottom:8px}
+.cs-after{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
+.cs-after .feature-card{padding:24px}
+.cs #jobs p{margin:0 0 12px}
+.cs-buy-note{color:var(--muted);font-size:15px;margin:10px 0 0}
+@media (max-width:760px){.cs-preview,.cs-after{grid-template-columns:1fr}}
+</style>"""
 
 
 def main():
@@ -66,95 +116,188 @@ def main():
     h = re.sub(r'<meta name="robots"[^>]*>', "", h)
     if not LIVE:
         h = h.replace("</head>", '<meta name="robots" content="noindex, nofollow"></head>', 1)
+    h = h.replace("</head>", STYLE + "</head>", 1)
 
-    buy = (f'<a class="button coral" href="#specialists">Specialists: from A${PRICE_COURSE} →</a>'
-           f'<a class="button outline" href="#non-specialists">Non-specialists: from A${PRICE_GEN_COURSE}</a>')
-    hero = (f'<section class="page-hero"><div class="shell"><div class="kicker">The Australia Roadmap for Doctors · For overseas-trained doctors</div>'
-            f'<h1>Your complete guide to working as a doctor in Australia.</h1>'
-            f'<p>Registration, Medicare, visas, finding your first job and the move itself, in 10 plain-English modules. '
-            f'Written by Australian medical recruiters and checked against the official sources.</p>'
-            f'<div class="hero-actions">{buy}</div></div></section>')
+    # 1. Hero
+    hero = ('<section class="page-hero" data-section="hero"><div class="shell"><div class="kicker">The Australia Roadmap for Doctors · For overseas-trained doctors</div>'
+            '<h1>Your complete guide to working as a doctor in Australia.</h1>'
+            '<p>One online course in two versions, for specialists and for non-specialists. Registration, Medicare, visas, '
+            'finding your first job and the move itself, in 10 plain-English modules checked against the official sources.</p>'
+            '<div class="hero-actions"><a class="button coral" href="#inside" data-ev="cta_click" data-label="hero_see_inside">See what\'s in the course ↓</a>'
+            '<a class="text-link" href="#compare" data-ev="cta_click" data-label="hero_compare">Compare versions and prices ↓</a></div></div></section>')
 
-    mods = "".join(f'<article class="feature-card"><h3>Module {i}: {e(t)}</h3><p>{e(d)}</p></article>'
-                   for i, (t, d) in enumerate(MODULES, 1))
-    inside = (f'<section class="section white"><div class="shell"><div class="section-heading"><div class="kicker">What\'s inside</div>'
-              f'<h2>Ten modules, from deciding to move to your first 30 days.</h2></div>'
+    # 2. Snapshot
+    snap_items = ["Online, on any device", "10 modules with checklists", f"From A${PRICE_GEN_COURSE}", "Instant access after you pay",
+                  f"Checked against official sources, {CHECKED}", "General information, not migration advice"]
+    snap = ('<section class="section" style="padding-top:28px;padding-bottom:28px" aria-label="Course at a glance"><div class="shell">'
+            '<ul class="cs-snap">' + "".join(f"<li>{e(x)}</li>" for x in snap_items) + '</ul></div></section>')
+
+    # 3. What's inside
+    def mod(i, t, d, badge):
+        b = f'<span class="cs-badge">{e(badge)}</span>' if badge else ""
+        return f'<article class="feature-card">{b}<h3>Module {i}: {e(t)}</h3><p>{e(d)}</p></article>'
+    mods = "".join(mod(i, t, d, b) for i, (t, d, b) in enumerate(MODULES, 1))
+    inside = ('<section class="section white" id="inside" data-section="inside" style="scroll-margin-top:90px"><div class="shell"><div class="section-heading"><div class="kicker">What\'s inside</div>'
+              '<h2>Ten modules, from deciding to move to your first 30 days.</h2>'
+              '<p>Both versions share nine modules. Only Module 3 is different, and the non-specialist version adds two extra modules.</p></div>'
               f'<div class="feature-grid">{mods}</div>'
-              f'<p style="margin-top:24px">Every module ends with a checklist, so you always know your next step. Plus a timeline, a budget planner, '
-              f'notes for doctors from the UK, Ireland, NZ, India, South Africa and more, and links to every official source.</p></div></section>')
+              '<p style="margin-top:24px">Every module ends with a checklist, so you always know your next step. Plus a timeline, a budget planner, '
+              'notes for doctors from the UK, Ireland, New Zealand, India, South Africa and more, and links to every official source.</p></div></section>')
 
-    who = ('<section class="section"><div class="shell content-grid"><div><div class="kicker">Who it\'s for</div>'
-           '<h2>Built for the doctors we help every week.</h2>'
-           '<p><strong>GPs:</strong> billing splits, DPA locations and whether you can use the new fast-track pathway (UK, Irish and NZ GPs often can).</p>'
+    # 4. Preview
+    chk = "".join(f"<li>{e(x)}</li>" for x in PREVIEW_CHECKLIST)
+    preview = ('<section class="section" id="preview" data-section="preview"><div class="shell"><div class="section-heading"><div class="kicker">See inside</div>'
+               '<h2>A short preview, word for word from the course.</h2></div>'
+               '<div class="cs-preview">'
+               f'<article class="feature-card"><h3>From Module 1: Is Australia right for you?</h3><p class="cs-quote">{e(PREVIEW_M1)}</p>'
+               f'<h3 style="margin-top:22px">From Module 4: Your paperwork</h3><p class="cs-quote">{e(PREVIEW_M4)}</p></article>'
+               f'<article class="feature-card"><h3>The Module 4 checklist</h3><ul class="cs-check">{chk}</ul>'
+               '<p style="margin-top:14px;color:var(--muted);font-size:15px">In the course you can tick these off, and your ticks are saved on your device.</p></article>'
+               '</div></div></section>')
+
+    # 5. What you get that a search doesn't (facts only)
+    gets = [
+        ("Everything in order", "The whole move as one sequence, from choosing a pathway to your first 30 days, so you do things in the right order. Several documents expire after 3 months, so the order matters."),
+        ("A checklist for every module", "Each module ends with the steps to take next."),
+        ("Planning tools", "A typical timeline and a budget planner with the main fees in Australian dollars."),
+        ("Every official source", "Each module links to the Medical Board, Ahpra, AMC, college and government pages it draws on, and the course shows the date we last checked them."),
+    ]
+    get_html = ('<section class="section white" data-section="what_you_get"><div class="shell"><div class="section-heading"><div class="kicker">Why a course</div>'
+                '<h2>What you get that a search doesn\'t.</h2></div><div class="feature-grid">' +
+                "".join(f'<article class="feature-card"><h3>{e(t)}</h3><p>{e(d)}</p></article>' for t, d in gets) +
+                '</div></div></section>')
+
+    # 6. Who we are
+    who = ('<section class="section" data-section="who"><div class="shell content-grid"><div><div class="kicker">Who it\'s from</div>'
+           '<h2>Written by The Doctor Network.</h2>'
+           '<p>We\'re an Australian medical recruitment agency with over 10 years of Australian recruitment experience. '
+           'We help overseas-trained doctors through the registration and visa process and into work in Australia.</p>'
+           '<p>So we know where people get stuck: the paperwork that expires, the Medicare rule nobody mentions, the job that can\'t supervise you.</p></div>'
+           '<div><h2>Who it\'s for</h2>'
+           '<p><strong>GPs:</strong> billing splits, DPA locations and whether you can use the fast-track pathway (UK, Irish and New Zealand GPs often can).</p>'
            '<p><strong>Psychiatrists:</strong> RANZCP assessment or the fast track for UK MRCPsych holders, and where the demand is.</p>'
            '<p><strong>Other specialists:</strong> your college assessment, supervision and where to look for work.</p>'
-           '<p><strong>Non-specialists:</strong> hospital doctors, registrars and medical officers get their own, lower-priced course, with the AMC exams, an AMC exam preparation module and study plan, workplace-based assessment and how hospital recruitment works.</p></div>'
-           '<div><h2>Why from us?</h2><p>The Doctor Network is an Australian medical recruitment agency. We place overseas-trained doctors into Australian roles, '
-           'so we know where people get stuck: the paperwork that expires, the Medicare rule nobody mentions, the job that can\'t supervise you.</p>'
-           '<p>Pay and job numbers in the course come from the live roles on our own jobs board.</p></div></div></section>')
+           '<p><strong>Non-specialists:</strong> hospital doctors, registrars and medical officers, with the AMC exams, exam preparation and how hospital recruitment works.</p></div></div></section>')
 
-    perm = ('<section class="section white" id="permanent-roles"><div class="shell"><div class="feature-card" style="padding:32px">'
-            '<div class="kicker">Open permanent roles</div>'
-            '<h2 style="margin-top:6px">Start with a permanent role.</h2>'
-            '<p>If you\'re coming to Australia on a work visa, your first job will almost always be a permanent role with an employer '
-            'who can sponsor you. Locum work usually comes later, once you have full working rights. Doctors from New Zealand, '
-            'or with full working rights already, can do either.</p>'
-            '<p>Here are the permanent roles we\'re recruiting for right now, updated every week.</p>'
-            '<div class="hero-actions"><a class="button coral" href="opportunities?type=Permanent">See permanent roles →</a></div>'
-            '</div></div></section>')
-    def card(name, price, points, href, kind, primary):
+    # 7. Compare the two versions
+    rows = [
+        ("Who it's for", "<strong>You've finished specialist training</strong>, including GP training, and hold your specialist qualification",
+         "<strong>You haven't finished specialist training</strong>: hospital doctors, registrars and medical officers"),
+        ("Module 3", "<strong>Specialist college assessment</strong> (RANZCP, RACGP and the other colleges)",
+         "<strong>AMC exams, workplace-based assessment and hospital jobs</strong>"),
+        ("Extra modules", "None", "<strong>AMC exam preparation</strong> (3, 6 or 9-month study plan) and <strong>becoming a GP or specialist</strong>"),
+        ("Modules 1, 2 and 4 to 10", "Same in both versions", "Same in both versions"),
+        ("Course only", f"<strong>A${PRICE_COURSE}</strong>", f"<strong>A${PRICE_GEN_COURSE}</strong>"),
+        ("Course + 1:1 call", f"<strong>A${PRICE_CALL}</strong>", f"<strong>A${PRICE_GEN_CALL}</strong>"),
+    ]
+    trs = "".join(f'<tr><th scope="row">{e(r)}</th><td>{a}</td><td>{b}</td></tr>' for r, a, b in rows)
+    compare = ('<section class="section white" id="compare" data-section="compare" style="scroll-margin-top:90px"><div class="shell"><div class="section-heading"><div class="kicker">Compare</div>'
+               '<h2>Which version is yours?</h2><p>Differences are in bold.</p></div>'
+               '<div class="cs-table-wrap"><table class="cs-table"><caption class="sr-only" style="position:absolute;left:-9999px">Specialist and non-specialist versions compared</caption>'
+               '<thead><tr><th scope="col"></th><th scope="col">Specialist version</th><th scope="col">Non-specialist version</th></tr></thead>'
+               f'<tbody>{trs}</tbody></table></div>'
+               '<h3 style="margin-top:30px">Not sure? Use these rules</h3><ul class="cs-rules">'
+               '<li><strong>Finished specialist training (including GP training) and hold your qualification:</strong> the specialist version, even if your qualification isn\'t on the fast-track list.</li>'
+               '<li><strong>Still in training, even if you\'re close to finishing, and moving before you finish:</strong> the non-specialist version.</li>'
+               '<li><strong>Already assessed by an Australian college as "not comparable":</strong> the non-specialist version, because you\'ll go through the general pathways.</li></ul>'
+               '<p>Still not sure? <a class="text-link" href="mailto:hello@thedoctornetwork.com.au?subject=Which%20course%20version%3F" data-ev="cta_click" data-label="compare_email">Email us before you buy →</a></p>'
+               '</div></section>')
+
+    # 8. Prices and buy
+    def card(name, price, points, href, kind, label, primary):
         li = "".join(f"<li>{e(p)}</li>" for p in points)
         cls = "button coral" if primary else "button outline"
         return (f'<article class="feature-card" style="padding:32px"><h3>{e(name)}</h3>'
                 f'<p style="font-family:var(--head);font-size:40px;font-weight:800;color:var(--ink);margin:6px 0 14px">A${price}</p>'
                 f'<ul style="margin:0 0 22px;padding-left:20px;color:var(--ink-2)">{li}</ul>'
-                f'<a class="{cls}" href="{href}" data-buy="{kind}">Buy now →</a></article>')
+                f'<a class="{cls}" href="{href}" data-buy="{kind}">{e(label)} →</a></article>')
     def group(gid, title, sub, cards):
         return (f'<h3 id="{gid}" style="margin:34px 0 6px;scroll-margin-top:110px">{e(title)}</h3><p style="color:var(--ink-2);margin:0 0 18px">{e(sub)}</p>'
                 f'<div class="spec-links">{cards}</div>')
-    pricing = ('<section class="section white" id="pricing"><div class="shell"><div class="section-heading"><div class="kicker">Pricing</div>'
-               '<h2>Two courses. One payment. Yours to keep.</h2></div>' +
-               group("specialists", "For specialists", "GPs, psychiatrists and other specialists who've finished specialist training.",
+    call_points = ["45-minute video call with The Doctor Network", "Your likely pathway, roles, locations and timeline",
+                   "Pick a time in our booking calendar, shown in your time zone"]
+    after = [
+        ("Instant access", "Straight after you pay, we email you a private link to your course."),
+        ("Any device", "It works on your phone, tablet or computer. Get a fresh link any time from the course page, using the email you paid with."),
+        ("Kept up to date", "We review the course every 6 months, and sooner when a rule changes. The course shows the date we last checked."),
+    ]
+    pricing = ('<section class="section" id="pricing" data-section="pricing"><div class="shell"><div class="section-heading"><div class="kicker">Prices</div>'
+               '<h2>One payment. Yours to keep.</h2></div>' +
+               group("specialists", "Specialist version", "For GPs, psychiatrists and other specialists who've finished specialist training.",
                      card("Specialist course", PRICE_COURSE,
                           ["All 10 modules and checklists, with specialist college assessment", "Timeline, budget planner and country notes",
-                           "Links to every official source", "Updates when the rules change"], BUY_COURSE, "course", True) +
-                     card("Specialist course + 1:1 pathway call", PRICE_CALL,
-                          ["Everything in the specialist course", "45-minute video call with The Doctor Network",
-                           "Your likely pathway, roles, locations and timeline", "Book a time that suits you"], BUY_CALL, "course_call", False)) +
-               group("non-specialists", "For non-specialists", "Hospital doctors, registrars and medical officers who haven't finished specialist training.",
+                           "Links to every official source"], BUY_COURSE, "course", f"Buy the specialist course, A${PRICE_COURSE}", True) +
+                     card("Specialist course + 1:1 call", PRICE_CALL,
+                          ["Everything in the specialist course"] + call_points, BUY_CALL, "course_call",
+                          f"Buy the specialist course + call, A${PRICE_CALL}", False)) +
+               group("non-specialists", "Non-specialist version", "For hospital doctors, registrars and medical officers who haven't finished specialist training.",
                      card("Non-specialist course", PRICE_GEN_COURSE,
-                          ["All 10 modules and checklists, with AMC exams and hospital jobs", "AMC exam preparation: study plan, MCQ blueprint and clinical exam tips", "Becoming a GP or specialist: AGPT, RVTS, FSP and college training", "Timeline, budget planner and country notes",
-                           "Links to every official source", "Updates when the rules change"], BUY_GEN_COURSE, "gen_course", True) +
-                     card("Non-specialist course + 1:1 pathway call", PRICE_GEN_CALL,
-                          ["Everything in the non-specialist course", "45-minute video call with The Doctor Network",
-                           "Your likely pathway, roles, locations and timeline", "Book a time that suits you"], BUY_GEN_CALL, "gen_course_call", False)) +
-               '<p style="margin-top:20px;color:var(--muted);font-size:15px">Prices in Australian dollars and include any GST. Payment is handled securely by Stripe. '
+                          ["All 10 modules and checklists, with AMC exams and hospital jobs", "AMC exam preparation: study plan, MCQ blueprint and clinical exam tips",
+                           "Becoming a GP or specialist", "Timeline, budget planner and country notes", "Links to every official source"],
+                          BUY_GEN_COURSE, "gen_course", f"Buy the non-specialist course, A${PRICE_GEN_COURSE}", True) +
+                     card("Non-specialist course + 1:1 call", PRICE_GEN_CALL,
+                          ["Everything in the non-specialist course"] + call_points, BUY_GEN_CALL, "gen_course_call",
+                          f"Buy the non-specialist course + call, A${PRICE_GEN_CALL}", False)) +
+               '<div class="cs-after">' + "".join(f'<article class="feature-card"><h3>{e(t)}</h3><p>{e(d)}</p></article>' for t, d in after) + '</div>'
+               '<p style="margin-top:22px;color:var(--muted);font-size:15px">Prices are in Australian dollars and include any GST (goods and services tax). '
+               'In most countries, checkout shows the price in your local currency. Payment is handled securely by Stripe. '
                '<strong>Because you get instant access to everything, we don\'t offer refunds for change of mind.</strong> This doesn\'t affect your rights under the Australian Consumer Law, including a fix or refund if the course has a problem or isn\'t as described.</p>'
-               '<p style="color:var(--muted);font-size:15px">Already bought it? <a class="text-link" href="course.html">Open your course →</a></p>'
-               '<div class="feature-card" style="padding:26px;margin-top:26px"><h3 style="margin-top:0">Not quite ready to commit?</h3>'
-               '<p>Start with our free checklist: every step of the move, in the right order. We\'ll email it to you straight away.</p>'
-               '<a class="button outline" href="free-checklist.html">Get the free checklist →</a></div></div></section>')
+               '<p class="cs-buy-note">Already bought it? <a class="text-link" href="course">Open your course →</a></p></div></section>')
 
-    faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ)
-    faq = (f'<section class="section"><div class="shell faq-grid"><div><div class="kicker">Questions</div><h2>Good to know.</h2>'
+    # 9. Free checklist and country guides
+    countries = [("uk", "UK"), ("ireland", "Ireland"), ("new-zealand", "New Zealand"), ("south-africa", "South Africa"),
+                 ("india", "India"), ("nigeria", "Nigeria"), ("the-philippines", "Philippines")]
+    articles = [("ahpra-english-test-requirements-doctors-2026", "Ahpra English test scores 2026"),
+                ("expedited-specialist-pathway-australia", "The Expedited Specialist pathway explained"),
+                ("how-to-prepare-for-the-amc-exam", "How to prepare for the AMC exam"),
+                ("how-to-become-a-gp-in-australia", "How to become a GP in Australia"),
+                ("doctor-salary-in-australia", "Doctor salary in Australia")]
+    free = ('<section class="section white" data-section="free"><div class="shell">'
+            '<div class="feature-card" style="padding:26px"><h3 style="margin-top:0">Not quite ready to buy?</h3>'
+            '<p>Start with our free checklist: every step of the move, in the right order. We\'ll email it to you straight away.</p>'
+            '<a class="button outline" href="free-checklist" data-ev="free_checklist_click" data-label="course_page">Get the free checklist →</a></div>'
+            '<div class="section-heading" style="margin-top:40px"><div class="kicker">Free guides</div><h2>Moving from your country.</h2></div><div class="spec-pills">' +
+            "".join(f'<a class="pill hub-link" href="moving-to-australia-as-a-doctor-from-{c}" data-ev="country_guide_click" data-label="{c}">{n}</a>' for c, n in countries) +
+            '</div><p style="margin-top:18px">' +
+            "<br>".join(f'<a class="text-link" href="{s}" data-ev="cta_click" data-label="guide_{s}">{e(t)} →</a>' for s, t in articles) +
+            '</p></div></section>')
+
+    # 10. FAQ
+    faq_html = "".join(f'<details data-faq="{i}"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for i, (q, a) in enumerate(FAQ, 1))
+    faq = (f'<section class="section" data-section="faq"><div class="shell faq-grid"><div><div class="kicker">Questions</div><h2>Good to know.</h2>'
            f'<p>Anything else? Email <a class="text-link" href="mailto:hello@thedoctornetwork.com.au">hello@thedoctornetwork.com.au</a>.</p></div>'
            f'<div class="faq left">{faq_html}</div></div></section>')
-    disclaimer = ('<section class="section white"><div class="shell"><p style="color:var(--muted);font-size:14px;max-width:820px">'
+
+    # 11. Where a job fits
+    jobs = ('<section class="section white" id="jobs" data-section="jobs"><div class="shell"><div class="feature-card" style="padding:32px">'
+            '<div class="kicker">Jobs</div><h2 style="margin-top:6px">Where a job fits in your process.</h2>'
+            '<p><strong>Specialists:</strong> you\'ll usually need a job offer before your registration can be approved, because your supervised practice is tied to a specific role and supervisor. '
+            'Your first job will almost always be a permanent role with an employer who can sponsor your visa.</p>'
+            '<p><strong>Non-specialists:</strong> jobs come later. On the standard pathway, most hospitals won\'t interview you until you\'ve passed the AMC MCQ exam.</p>'
+            '<p>Whenever you\'re ready, join the Network for free and we\'ll show you roles that fit your pathway. We\'re paid by employers, never by doctors, and this is separate from the course.</p>'
+            '<div class="hero-actions"><a class="button outline" href="join" data-ev="jobs_exit_click" data-label="join">Join the Network →</a>'
+            '<a class="text-link" href="opportunities?type=Permanent" data-ev="jobs_exit_click" data-label="permanent_roles">See permanent roles</a></div>'
+            '</div></div></section>')
+
+    disclaimer = ('<section class="section"><div class="shell"><p style="color:var(--muted);font-size:14px;max-width:820px">'
                   'The Australia Roadmap for Doctors is general information only, current at the date shown in each module. It isn\'t migration, legal, tax or financial advice. '
                   'Rules change often, so always check the official sources linked in the course. For advice about your own visa, speak to a registered migration agent. '
                   'Buying the course is separate from our recruitment service and doesn\'t guarantee a role.</p></div></section>')
 
-    track = ('<script>document.addEventListener("click",function(ev){var a=ev.target.closest("[data-buy]");'
-             'if(a&&window.gtag)gtag("event","begin_checkout",{currency:"AUD",value:({course:' + PRICE_COURSE + ',course_call:' + PRICE_CALL + ',gen_course:' + PRICE_GEN_COURSE + ',gen_course_call:' + PRICE_GEN_CALL + '})[a.dataset.buy]||0'
-             ',items:[{item_id:a.dataset.buy,item_name:"Australia Roadmap "+a.dataset.buy}]});});</script>')
-    countries = [("uk", "UK"), ("ireland", "Ireland"), ("new-zealand", "New Zealand"), ("south-africa", "South Africa"),
-                 ("india", "India"), ("nigeria", "Nigeria"), ("the-philippines", "Philippines")]
-    guides = ('<section class="section white"><div class="shell"><div class="section-heading"><div class="kicker">Free guides</div>'
-              '<h2>Moving from your country.</h2></div><div class="spec-pills">' +
-              "".join(f'<a class="pill hub-link" href="moving-to-australia-as-a-doctor-from-{c}.html">{n}</a>' for c, n in countries) +
-              '</div><p style="margin-top:18px"><a class="text-link" href="ahpra-english-test-requirements-doctors-2026.html">AHPRA English test scores 2026 →</a><br>'
-              '<a class="text-link" href="expedited-specialist-pathway-australia.html">The Expedited Specialist pathway explained →</a><br><a class="text-link" href="how-to-prepare-for-the-amc-exam.html">How to prepare for the AMC exam →</a><br><a class="text-link" href="how-to-become-a-gp-in-australia.html">How to become a GP in Australia →</a><br><a class="text-link" href="doctor-salary-in-australia.html">Doctor salary in Australia →</a></p></div></section>')
-    main = hero + inside + who + perm + pricing + guides + faq + disclaimer + track
+    # Tracking: begin_checkout on buy buttons; cta_click and friends on [data-ev]; section_view once per section; faq_open.
+    vals = f'{{course:{PRICE_COURSE},course_call:{PRICE_CALL},gen_course:{PRICE_GEN_COURSE},gen_course_call:{PRICE_GEN_CALL}}}'
+    track = ('<script>(function(){function g(){if(window.gtag)gtag.apply(null,arguments);}'
+             'document.addEventListener("click",function(ev){var a=ev.target.closest("[data-buy]");'
+             'if(a){g("event","begin_checkout",{currency:"AUD",value:(' + vals + ')[a.dataset.buy]||0,'
+             'items:[{item_id:a.dataset.buy,item_name:"Australia Roadmap "+a.dataset.buy}]});return;}'
+             'var t=ev.target.closest("[data-ev]");if(t)g("event",t.dataset.ev,{label:t.dataset.label||"",link_url:t.getAttribute("href")||""});});'
+             'document.querySelectorAll("details[data-faq]").forEach(function(d){d.addEventListener("toggle",function(){'
+             'if(d.open)g("event","faq_open",{label:d.querySelector("summary").textContent});});});'
+             'if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){'
+             'if(x.isIntersecting){g("event","section_view",{section:x.target.dataset.section});io.unobserve(x.target);}});},{threshold:0.4});'
+             'document.querySelectorAll("[data-section]").forEach(function(s){io.observe(s);});}})();</script>')
+
+    main = (f'<div class="cs">{hero}{snap}{inside}{preview}{get_html}{who}{compare}{pricing}{free}{faq}{jobs}{disclaimer}</div>' + track)
     h = re.sub(r"<main>.*?</main>", lambda m: "<main>" + main + "</main>", h, count=1, flags=re.S)
 
     course_ld = {"@context": "https://schema.org", "@type": "Course", "name": "The Australia Roadmap for Doctors",
@@ -170,7 +313,7 @@ def main():
     if not LIVE:
         for link in BUY_LINKS:
             h = h.replace(link, SOON)
-        h = h.replace("Buy now →", "Launching soon: email us →")
+        h = re.sub(r'(data-buy="[^"]+">)[^<]*', r"\1Launching soon: email us →", h)
     write(FNAME, h)
     print("built", FNAME)
 
