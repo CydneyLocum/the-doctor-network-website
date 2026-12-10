@@ -61,6 +61,8 @@ def main():
     desc = ("The complete online course for overseas-trained doctors moving to Australia: registration pathways, "
             "Medicare, visas, finding a job and the move. From A$99.")[:158]
     h = set_head(read("about.html"), title, desc, url, og_type="website")
+    # No Jobs Radar banner on the course sales page (Cydney, 10 Dec 2026)
+    h = re.sub(r'<div class="radar-banner" id="radarBanner">.*?</script>', "", h, count=1, flags=re.S)
     h = re.sub(r'<meta name="robots"[^>]*>', "", h)
     if not LIVE:
         h = h.replace("</head>", '<meta name="robots" content="noindex, nofollow"></head>', 1)
