@@ -97,7 +97,7 @@ def main():
 
     h = re.sub(r"<main>.*?</main>", lambda m: "<main>" + hero + inside + script + "</main>", h, count=1, flags=re.S)
     h = re.sub(r'styles\.css\?v=\d+', 'styles.css?v=20261219', h)
-    h = re.sub(r'site\.js\?v=\d+', 'site.js?v=20261218', h)
+    h = re.sub(r'site\.js\?v=\d+', 'site.js?v=20261223', h)
     write(FNAME, clean(h))
     print("built", FNAME)
 
