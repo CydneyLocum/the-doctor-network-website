@@ -629,3 +629,20 @@ html{scroll-padding-top:104px}
 }
 @media(prefers-reduced-motion:reduce){.swipe-track>.job-card{transition:none}}
 .finder{overflow-x:clip}
+
+/* Credentialing platform promo */
+.why-grid .cred-card{grid-column:1/-1;background:var(--green-deep);border-color:var(--green-deep);display:flex;align-items:center;justify-content:space-between;gap:28px 40px;flex-wrap:wrap;padding:34px 36px}
+.why-grid .cred-card>div{flex:1 1 420px}
+.why-grid .cred-card h3{color:#fff;font-size:26px}
+.why-grid .cred-card h3:before{background:var(--coral)}
+.why-grid .cred-card p{color:#d6e6e1;font-size:17px;max-width:62ch}
+.why-grid .cred-card .button{flex:none}
+.cred-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:cred}
+.cred-steps>li{counter-increment:cred;padding-top:26px}
+.cred-steps>li h3{display:flex;align-items:center;gap:12px}
+.cred-steps>li h3:before{content:counter(cred);position:static;flex:none;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-size:16px;display:grid;place-items:center;transform:none;margin:0}
+.cred-foot{font-family:var(--head);font-weight:700;font-size:20px;color:var(--ink);margin:28px 0 22px}
+@media(max-width:860px){.cred-steps{grid-template-columns:1fr}.why-grid .cred-card{padding:26px 24px}.why-grid .cred-card .button{width:100%}}
+.why-grid{grid-template-columns:repeat(3,1fr)}
+.cred-steps>li{border:1px solid var(--line);border-radius:var(--radius-md,16px);margin:0}
+@media(max-width:860px){.why-grid{grid-template-columns:1fr}}
