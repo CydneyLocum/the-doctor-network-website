@@ -240,6 +240,10 @@
 @media(max-width:760px){.o2 .o2-hero{padding-top:32px}}
 .o2 .plan .btn{white-space:normal;height:auto;min-height:50px;padding:13px 20px;line-height:1.3;text-align:center}
 .o2 .plan .cbx .t{min-width:0}
+.o2 .hero-pts{list-style:none;margin:26px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px}
+.o2 .hero-pts li{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:var(--ink)}
+.o2 .hero-pts svg{width:22px;height:22px;flex:none;padding:4px;border-radius:50%;background:var(--coral);color:#142328;box-sizing:border-box;stroke-width:3}
+@media(max-width:760px){.o2 .hero-pts{flex-direction:column;align-items:flex-start;width:fit-content;gap:10px;margin-top:22px}.o2 .hero-pts li{font-size:15.5px;text-align:left}}
 .o2 .seg2 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 8px;line-height:1.25;cursor:pointer}
 .o2 .seg2 button b{font-weight:700;font-size:14px}
 .o2 .seg2 button .pr{font-weight:800;font-size:16px}
