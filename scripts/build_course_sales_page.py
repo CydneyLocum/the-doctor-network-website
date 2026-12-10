@@ -129,6 +129,9 @@ STYLE = """<style>
 .mc-l{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:3px}
 @media(max-width:1000px){.nc{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.cs-table-wrap{display:none}.mc{display:block}}
+.cs .section{padding:60px 0}
+.cs .section-heading{margin-bottom:28px}
+@media(max-width:860px){.cs .section{padding:44px 0}.cs .section-heading{margin-bottom:22px}}
 </style>"""
 
 
