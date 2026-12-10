@@ -35,17 +35,14 @@ CHECKED = "December 2026"   # date of the last full check against official sourc
 
 # Acronyms are spelled out the first time they appear on the page (this list comes first after the hero).
 MODULES = [
-    ("Is Australia right for you?", "Where the work is, what it pays, and metro versus regional life.", None),
-    ("Medical registration pathways", "Expedited specialist, specialist, competent authority and standard pathways, which one is yours, and limited registration and area of need explained.", None),
-    ("College assessment, or AMC exams and hospital jobs",
-     "Specialist version: how the Royal Australian and New Zealand College of Psychiatrists (RANZCP), the Royal Australian College of General Practitioners (RACGP) and the other colleges assess overseas specialists. "
-     "Non-specialist version: the Australian Medical Council (AMC) exams, workplace-based assessment and how hospitals recruit, plus two extra modules on AMC exam preparation and on becoming a GP or specialist.",
-     "Differs by version"),
-    ("Your paperwork", "Primary source verification, the April 2026 English test scores, good standing and criminal history checks, and the fees charged by Ahpra (the Australian Health Practitioner Regulation Agency).", None),
-    ("Visas", "How employer-sponsored visas work, what they cost and the road to permanent residency.", None),
-    ("Medicare and where you can work", "The 10-year moratorium, Distribution Priority Areas (DPA) and Districts of Workforce Shortage (DWS), provider numbers and how to shorten the 10 years.", None),
-    ("Landing the job", "The three checks for every role, an Australian-style CV, interviews and sponsorship.", None),
-    ("Before day one", "Credentialing, police and Working with Children Checks, immunisation and indemnity.", None),
+    ("Is Australia right for you?", "Where the work is, what it pays, metro versus regional.", None),
+    ("Registration pathways", "Expedited, specialist, competent authority or standard: which one is yours.", None),
+    ("College assessment, or the AMC exams", "Specialists: how the colleges assess you. Non-specialists: the Australian Medical Council (AMC) exams and hospital jobs.", "Differs by version"),
+    ("Your paperwork", "Verification, English test scores, good standing and Ahpra fees.", None),
+    ("Visas", "Employer-sponsored visas, costs and the road to permanent residency.", None),
+    ("Medicare and where you can work", "The 10-year rule, where you can bill Medicare, and how to shorten it.", None),
+    ("Landing the job", "The three checks for every role, your CV and interviews.", None),
+    ("Before day one", "Credentialing, police checks, immunisation and indemnity.", None),
     ("Money", "Tax file number, employee or contractor, super and banking.", None),
     ("The move", "Health cover, housing, schools, driving and your first 30 days.", None),
 ]
@@ -115,6 +112,23 @@ STYLE = """<style>
 .vp-res p{margin:0 0 16px}
 .vp-back{font:inherit;background:none;border:0;color:var(--ink-2);text-decoration:underline;cursor:pointer;padding:0;margin-top:14px;font-size:14px}
 .vp-step{display:none}.vp-step.on{display:block}
+.nc{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.nc-c{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 18px;display:flex;flex-direction:column}
+.nc-n{font-family:var(--head);font-size:44px;font-weight:800;line-height:1;color:#c9401f;margin-bottom:12px}
+.nc-c h3{font-family:var(--head);font-size:17px;line-height:1.25;margin:0 0 8px}
+.nc-c p{font-size:14px;color:var(--ink-2);margin:0;line-height:1.45}
+.nc-c.diff{background:var(--ink);border-color:var(--ink)}.nc-c.diff h3{color:#fff}.nc-c.diff p{color:rgba(255,255,255,.85)}.nc-c.diff .nc-n{color:#ff9a7f}
+.nc-tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#ff9a7f;margin-bottom:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mc{display:none}
+.mc-c{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px}
+.mc-c h3{font-family:var(--head);font-size:20px;margin:0 0 6px}
+.mc-c ul{list-style:none;margin:0;padding:0}
+.mc-c li{padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+.mc-c li:first-child{border-top:0}
+.mc-l{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:3px}
+@media(max-width:1000px){.nc{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.cs-table-wrap{display:none}.mc{display:block}}
 </style>"""
 
 
@@ -146,15 +160,15 @@ def main():
 
     # 3. What's inside
     def mod(i, t, d, badge):
-        b = f'<span class="cs-badge">{e(badge)}</span>' if badge else ""
-        return f'<article class="feature-card">{b}<h3>Module {i}: {e(t)}</h3><p>{e(d)}</p></article>'
+        tag = f'<div class="nc-tag">{e(badge)}</div>' if badge else ""
+        return (f'<article class="nc-c{" diff" if badge else ""}"><div class="nc-n" aria-hidden="true">{i:02d}</div>{tag}'
+                f'<h3><span class="sr-only">Module {i}: </span>{e(t)}</h3><p>{e(d)}</p></article>')
     mods = "".join(mod(i, t, d, b) for i, (t, d, b) in enumerate(MODULES, 1))
     inside = ('<section class="section white" id="inside" data-section="inside" style="scroll-margin-top:90px"><div class="shell"><div class="section-heading"><div class="kicker">What\'s inside</div>'
               '<h2>Ten modules, from deciding to move to your first 30 days.</h2>'
               '<p>Both versions share nine modules. Only Module 3 is different, and the non-specialist version adds two extra modules.</p></div>'
-              f'<div class="feature-grid">{mods}</div>'
-              '<p style="margin-top:24px">Every module ends with a checklist, so you always know your next step. Plus a timeline, a budget planner, '
-              'notes for doctors from the UK, Ireland, New Zealand, India, South Africa and more, and links to every official source.</p></div></section>')
+              f'<div class="nc">{mods}</div>'
+              '<p style="margin-top:24px">Every module ends with a checklist. Plus a timeline, a budget planner, country notes and links to every official source.</p></div></section>')
 
     # 4. Preview
     chk = "".join(f"<li>{e(x)}</li>" for x in PREVIEW_CHECKLIST)
@@ -202,12 +216,16 @@ def main():
         ("Course only", f"<strong>A${PRICE_COURSE}</strong>", f"<strong>A${PRICE_GEN_COURSE}</strong>"),
         ("Course + 1:1 call", f"<strong>A${PRICE_CALL}</strong>", f"<strong>A${PRICE_GEN_CALL}</strong>"),
     ]
+    def vcard(title, col):
+        items = "".join(f'<li><span class="mc-l">{e(r[0])}</span>{r[col]}</li>' for r in rows)
+        return f'<article class="mc-c"><h3>{e(title)}</h3><ul>{items}</ul></article>'
+    mcards = '<div class="mc">' + vcard("Specialist version", 1) + vcard("Non-specialist version", 2) + '</div>'
     trs = "".join(f'<tr><th scope="row">{e(r)}</th><td>{a}</td><td>{b}</td></tr>' for r, a, b in rows)
     compare = ('<section class="section white" id="compare" data-section="compare" style="scroll-margin-top:90px"><div class="shell"><div class="section-heading"><div class="kicker">Compare</div>'
                '<h2>Which version is yours?</h2><p>Differences are in bold.</p></div>'
                '<div class="cs-table-wrap"><table class="cs-table"><caption class="sr-only" style="position:absolute;left:-9999px">Specialist and non-specialist versions compared</caption>'
                '<thead><tr><th scope="col"></th><th scope="col">Specialist version</th><th scope="col">Non-specialist version</th></tr></thead>'
-               f'<tbody>{trs}</tbody></table></div>'
+               f'<tbody>{trs}</tbody></table></div>' + mcards +
                '<div class="vp" id="picker"><h3>Not sure which version? Answer one or two questions.</h3><p class="vp-sub">Takes about 10 seconds.</p><div class="vp-step on" data-step="q1"><p class="vp-q">Have you finished specialist training (including GP training) and hold your specialist qualification?</p><div class="vp-opts"><button data-go="q2" data-a="q1_yes">Yes, I\'ve finished</button><button data-go="gen" data-a="q1_training">No, I\'m still training</button><button data-go="gen" data-a="q1_no">No, I\'m not a specialist</button><button data-go="unsure" data-a="q1_unsure">I\'m not sure</button></div></div><div class="vp-step" data-step="q2"><p class="vp-q">Has an Australian college already assessed you as "not comparable"?</p><div class="vp-opts"><button data-go="spec" data-a="q2_no">No, or not assessed yet</button><button data-go="gen" data-a="q2_yes">Yes, "not comparable"</button></div><button class="vp-back" data-go="q1">← Back</button></div><div class="vp-step" data-step="spec"><div class="vp-res"><div class="vp-tag">Your version</div><h4>The specialist course</h4><p>Module 3 covers college assessment and the fast track. This is right even if your qualification isn\'t on the fast-track list.</p><div class="hero-actions"><a class="button coral" href="#specialists" data-ev="picker_result" data-label="specialist">See specialist prices ↓</a></div></div><button class="vp-back" data-go="q1">← Start again</button></div><div class="vp-step" data-step="gen"><div class="vp-res"><div class="vp-tag">Your version</div><h4>The non-specialist course</h4><p>Module 3 covers the AMC exams and hospital jobs, plus extra modules on AMC exam preparation and becoming a GP or specialist.</p><div class="hero-actions"><a class="button coral" href="#non-specialists" data-ev="picker_result" data-label="non_specialist">See non-specialist prices ↓</a></div></div><button class="vp-back" data-go="q1">← Start again</button></div><div class="vp-step" data-step="unsure"><div class="vp-res"><div class="vp-tag">Let\'s check together</div><h4>Email us before you buy</h4><p>Tell us your qualification and where you trained, and we\'ll tell you which version fits.</p><div class="hero-actions"><a class="button outline" href="mailto:hello@thedoctornetwork.com.au?subject=Which%20course%20version%3F" data-ev="picker_result" data-label="unsure_email">Email us →</a></div></div><button class="vp-back" data-go="q1">← Start again</button></div></div>'
                '</div></section>')
 
