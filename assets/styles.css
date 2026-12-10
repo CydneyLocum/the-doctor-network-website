@@ -646,3 +646,10 @@ html{scroll-padding-top:104px}
 .why-grid{grid-template-columns:repeat(3,1fr)}
 .cred-steps>li{border:1px solid var(--line);border-radius:var(--radius-md,16px);margin:0}
 @media(max-width:860px){.why-grid{grid-template-columns:1fr}}
+
+/* Why work with us: two groups */
+.why-group{font-family:var(--head);font-weight:800;font-size:22px;color:var(--ink);letter-spacing:-.01em;margin:0 0 14px}
+.feature-grid+.why-group{margin-top:52px}
+.why-group-sub{color:var(--muted);font-size:17px;margin:-8px 0 16px}
+.why-grid.paper-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.treat-grid,.why-grid.paper-grid{grid-template-columns:1fr}.why-group{font-size:20px}}
