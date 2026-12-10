@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /credentialing
+Disallow: /assets/forms/
 
 Sitemap: https://thedoctornetwork.com.au/sitemap.xml
