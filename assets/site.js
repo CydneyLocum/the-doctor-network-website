@@ -723,3 +723,23 @@ if(siteHeader){
   window.addEventListener('resize',sync);
   sync();
 })();
+
+/* Why section: three expanding panels */
+(function(){
+  var wrap=document.getElementById('whyPanels'); if(!wrap) return;
+  var panels=[].slice.call(wrap.querySelectorAll('.why-panel'));
+  var wide=window.matchMedia('(min-width:1000px)');
+  function set(p,open){p.classList.toggle('is-open',open);p.querySelector('.why-panel-head').setAttribute('aria-expanded',open?'true':'false');}
+  function only(p){panels.forEach(function(x){set(x,x===p);});}
+  panels.forEach(function(p){
+    p.addEventListener('mouseenter',function(){if(wide.matches) only(p);});
+    p.addEventListener('focusin',function(){if(wide.matches) only(p);});
+    p.addEventListener('click',function(e){
+      if(wide.matches){only(p);return;}
+      if(!e.target.closest('.why-panel-head')) return;
+      var open=!p.classList.contains('is-open'); panels.forEach(function(x){set(x,false);}); set(p,open);
+    });
+  });
+  function sync(){if(wide.matches){if(!wrap.querySelector('.is-open')) only(panels[0]);}else{panels.forEach(function(x){set(x,false);});}}
+  sync(); wide.addEventListener('change',sync);
+})();

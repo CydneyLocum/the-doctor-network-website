@@ -214,7 +214,7 @@ def main():
            + tr("45-minute 1:1 pathway call", "Optional, +A$300", "Optional, +A$300")
            + "</tbody></table></div></div></section>")
 
-    who = ('<section class="sec" style="background:#fff" aria-labelledby="who-h"><div class="w">'
+    who = ('<section class="sec t" aria-labelledby="who-h"><div class="w">'
            '<div class="sec-h"><p class="eyebrow">Who it’s from</p><h2 class="d2" id="who-h" style="margin-top:14px">Written by recruiters who place overseas‑trained doctors</h2></div>'
            '<div class="facts3">'
            '<div><b>Over 10 years of recruitment</b><p>We’re an Australian medical recruitment agency. We help overseas-trained doctors through registration and visas, and into work.</p></div>'
@@ -223,7 +223,7 @@ def main():
            '</div></div></section>')
 
     faq_items = "".join(f'<details data-faq="{i}"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for i, (q, a) in enumerate(FAQ, 1))
-    faq = ('<section class="sec t" aria-labelledby="faq2-h"><div class="w faq2">'
+    faq = ('<section class="sec" style="background:#fff" aria-labelledby="faq2-h"><div class="w faq2">'
            '<div class="h"><h2 class="d2" id="faq2-h">Questions before you buy</h2>'
            '<p>Anything else? Email <a class="lnk" href="mailto:hello@thedoctornetwork.com.au">hello@thedoctornetwork.com.au</a></p></div>'
            f'<div class="faq">{faq_items}</div></div></section>')
@@ -277,7 +277,7 @@ if(bar){bar.inert=true;}
 if(bar&&watch&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(en){var on=!en.isIntersecting&&en.boundingClientRect.top<0;bar.classList.toggle('on',on);bar.inert=!on;});},{threshold:0}).observe(watch);}
 render();})();</script>""")
 
-    main_html = f'<div class="o2">{SPRITE}{hero}{plans}{show}{inside}{cmp}{who}{faq}{fine}{mbar}</div>' + js
+    main_html = f'<div class="o2">{SPRITE}{hero}{plans}{show}{inside}{who}{faq}{fine}{mbar}</div>' + js
     h = re.sub(r"<main>.*?</main>", lambda _m: "<main>" + main_html + "</main>", h, count=1, flags=re.S)
 
     course_ld = {"@context": "https://schema.org", "@type": "Course", "name": "The Australia Roadmap for Doctors",
