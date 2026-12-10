@@ -136,8 +136,7 @@ def main():
             '<h1>Your complete guide to working as a doctor in Australia.</h1>'
             '<p>One online course in two versions, for specialists and for non-specialists. Registration, Medicare, visas, '
             'finding your first job and the move itself, in 10 plain-English modules checked against the official sources.</p>'
-            '<div class="hero-actions"><a class="button coral" href="#inside" data-ev="cta_click" data-label="hero_see_inside">See what\'s in the course ↓</a>'
-            '<a class="text-link" href="#compare" data-ev="cta_click" data-label="hero_compare">Compare versions and prices ↓</a></div></div></section>')
+            '<div class="hero-actions"><a class="button coral" href="#compare" data-ev="cta_click" data-label="hero_compare">Compare versions and prices ↓</a></div></div></section>')
 
     # 2. Snapshot
     snap_items = ["Online, on any device", "10 modules with checklists", f"From A${PRICE_GEN_COURSE}", "Instant access after you pay",
