@@ -132,12 +132,12 @@ def main():
             + '</ul></div></section>')
 
     plans = ('<section class="plans" aria-labelledby="pl-h"><div class="w"><h2 class="sr" id="pl-h">Versions and prices</h2>'
-             f'<div class="seg2" role="group" aria-label="Show version"><button type="button" data-pick="spec" aria-pressed="true"><b>Specialist or GP</b><span class="pr" data-bind="pspec">A${PRICE_COURSE}</span></button>'
+             f'<div class="seg2" role="group" aria-label="Show version"><button type="button" data-pick="spec" aria-pressed="true"><b>Specialist</b><span class="pr" data-bind="pspec">A${PRICE_COURSE}</span></button>'
              f'<button type="button" data-pick="gen" aria-pressed="false"><b>Not a specialist yet</b><span class="pr" data-bind="pgen">A${PRICE_GEN_COURSE}</span></button></div>'
              '<div class="plan-box" data-active="spec" data-watch>'
-             '<div class="plan" data-v="spec">'
-             f'<span class="nm">{ic("steth", "width:18px;height:18px")}Specialist or GP</span><h3>Specialist course</h3>'
-             '<p class="who">For doctors who hold a specialist qualification. In Australia that includes GPs.</p>'
+             '<div class="plan" data-v="spec" id="specialists">'
+             f'<span class="nm">{ic("steth", "width:18px;height:18px")}Specialist</span><h3>Specialist course</h3>'
+             '<p class="who">For doctors who’ve finished specialist training in any specialty, from anaesthetics, surgery and medicine to psychiatry and general practice.</p>'
              '<button class="cbx" type="button" role="checkbox" aria-checked="false" data-callcb="spec">'
              f'<span class="bx">{ic("check")}</span><span class="t">Add a 45-minute 1:1 call'
              '<small>Your likely pathway, roles, locations and timeline, on Google Meet</small></span><span class="v">+ A$300</span></button>'
@@ -148,7 +148,7 @@ def main():
              f'<li>{ic("check")}The other 9 modules, each ending with a checklist</li>'
              f'<li>{ic("check")}Timeline, budget planner and country notes</li>'
              f'<li>{ic("check")}Links to every official source, with the date we last checked</li></ul></div>'
-             '<div class="plan" data-v="gen">'
+             '<div class="plan" data-v="gen" id="non-specialists">'
              f'<span class="nm">{ic("cap", "width:18px;height:18px")}Not a specialist yet</span><h3>Non‑specialist course</h3>'
              '<p class="who">For hospital doctors, registrars and medical officers who haven’t finished specialist training.</p>'
              '<button class="cbx" type="button" role="checkbox" aria-checked="false" data-callcb="gen">'
@@ -197,11 +197,11 @@ def main():
     cmp = ('<section class="sec t" id="compare" aria-labelledby="cmp2-h"><div class="w">'
            '<div class="sec-h center" style="margin-inline:auto"><h2 class="d2" id="cmp2-h">Compare the versions</h2>'
            '<p class="lead">Nine of the ten modules are the same. Rows that differ are highlighted.</p></div>'
-           f'<div class="seg2" role="group" aria-label="Show version in the table"><button type="button" data-pick="spec" aria-pressed="true">Specialist or GP · A${PRICE_COURSE}</button>'
+           f'<div class="seg2" role="group" aria-label="Show version in the table"><button type="button" data-pick="spec" aria-pressed="true">Specialist · A${PRICE_COURSE}</button>'
            f'<button type="button" data-pick="gen" aria-pressed="false">Not a specialist yet · A${PRICE_GEN_COURSE}</button></div>'
            '<div class="ctw" data-active="spec"><table class="ctable"><caption class="sr">Specialist and non-specialist versions compared</caption>'
            '<thead><tr><th scope="col"><span class="sr">Feature</span></th>'
-           f'<th scope="col" class="c-spec"><span class="h">Specialist or GP</span><span class="p">A${PRICE_COURSE}, one payment</span><a class="btn sm" href="{BUY_COURSE}" data-buy="course">Buy specialist, A${PRICE_COURSE}</a></th>'
+           f'<th scope="col" class="c-spec"><span class="h">Specialist</span><span class="p">A${PRICE_COURSE}, one payment</span><a class="btn sm" href="{BUY_COURSE}" data-buy="course">Buy specialist, A${PRICE_COURSE}</a></th>'
            f'<th scope="col" class="c-gen"><span class="h">Not a specialist yet</span><span class="p">A${PRICE_GEN_COURSE}, one payment</span><a class="btn sm" href="{BUY_GEN_COURSE}" data-buy="gen_course">Buy non‑specialist, A${PRICE_GEN_COURSE}</a></th></tr></thead>'
            + grp("Modules")
            + tr("Modules 1, 2 and 4 to 10", yes, yes)
@@ -252,6 +252,10 @@ def main():
 var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
 function g(){if(window.gtag)gtag.apply(null,arguments);}
 var st={v:'spec',call:{spec:false,gen:false}};
+var qv=(location.search.match(/[?&]v=(spec|gen)/)||[])[1];if(qv)st.v=qv;else if(location.hash==='#non-specialists')st.v='gen';
+// Links that leave this page open in a new tab, so this page (and the course) is still here when they come back. Checkout stays in this tab.
+function nt(a){var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(mailto|tel|javascript):/i.test(h)||/buy\\.stripe\\.com/.test(h))return;a.target='_blank';a.rel='noopener';}
+$$('a[href]').forEach(nt);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a)nt(a);},true);
 function m(n){return 'A$'+n;}
 function render(){var x=V[st.v],c=st.call[st.v],cs=st.call.spec,cg=st.call.gen;
  $$('[data-bind]').forEach(function(el){var k=el.dataset.bind;
