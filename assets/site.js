@@ -591,6 +591,7 @@ loadJobDetail();
       ['GPJobsBoard/','GP Jobs Board','Locum, float and permanent GP roles'],
       ['jobs-radar','Jobs Radar','Roles that fit, sent to you weekly'],
       ['locum-psychiatrist-pay-rates','Locum pay rates','What psychiatrists are being offered now'],
+      ['doctor-to-australia','Overseas doctors','Your step-by-step course for moving to Australia'],
       ['launch-your-practice','Launch your practice','One flat-fee package for private practice'],
       ['join','Join the Network','You don’t need to be actively looking']
     ],
