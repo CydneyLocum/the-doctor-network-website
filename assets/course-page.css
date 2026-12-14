@@ -236,6 +236,7 @@
 .o2 .plan .cbx{border-top:1px solid var(--line);margin:20px 0 6px}
 @media(max-width:760px){.back-to-top{display:none!important}.o2 .plan-box{grid-template-columns:minmax(0,1fr)}}
 .o2 .plan{min-width:0}
+.o2 .sec.lead{padding:40px 0 56px;background:#fff}.o2 .leadbox{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;background:var(--paper2);border-radius:24px;padding:40px}.o2 #o2Lead{display:grid;gap:12px}.o2 #o2Lead label{display:grid;gap:6px;font-weight:700;font-size:14px;color:var(--ink)}.o2 #o2Lead input,.o2 #o2Lead select{font:500 16px/1.2 var(--text);padding:12px 14px;border:1.5px solid rgba(20,35,40,.2);border-radius:12px;background:#fff;color:var(--ink);width:100%}.o2 #o2Lead input:focus,.o2 #o2Lead select:focus{outline:3px solid rgba(201,64,31,.35);border-color:#c9401f}.o2 #o2Lead .hp{position:absolute;left:-9999px}.o2 #o2Lead .st{margin:0;min-height:1em;font-size:14px;color:#c9401f}.o2 #o2Lead .sm{margin:0;font-size:13px;color:var(--muted)}.o2 .leadbox .done h3{margin:0 0 8px}.o2 .mbar.hide-lead{display:none!important}@media(max-width:860px){.o2 .leadbox{grid-template-columns:1fr;gap:20px;padding:24px}}
 .o2 .o2-hero{padding-top:48px}
 @media(max-width:760px){.o2 .o2-hero{padding-top:32px}}
 .o2 .plan .btn{white-space:normal;height:auto;min-height:50px;padding:13px 20px;line-height:1.3;text-align:center}
