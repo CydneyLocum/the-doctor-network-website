@@ -479,12 +479,6 @@
   "page": "job-consultant-psychiatrist-st-george-kogarah-tdn-0106.html",
   "title": "Consultant Psychiatrist"
  },
- "TDN-0107": {
-  "firstPublished": "2026-11-18",
-  "lastmod": "2026-11-18",
-  "page": "job-consultant-psychiatrist-st-george-kogarah-tdn-0107.html",
-  "title": "Consultant Psychiatrist"
- },
  "TDN-0108": {
   "firstPublished": "2026-11-18",
   "lastmod": "2026-11-18",
@@ -1259,6 +1253,12 @@
   "page": "job-consultant-psychiatrist-community-adelaide-tdn-0244.html",
   "title": "Consultant Psychiatrist \u2013 Community"
  },
+ "TDN-0245": {
+  "firstPublished": "2026-12-14",
+  "lastmod": "2026-12-14",
+  "page": "job-consultant-psychiatrist-community-lismore-tdn-0245.html",
+  "title": "Consultant Psychiatrist \u2013 Community"
+ },
  "TDN-0901": {
   "firstPublished": "2026-12-10",
   "lastmod": "2026-12-10",
@@ -1385,12 +1385,6 @@
   "page": "job-psychiatrist-forensic-mental-health-malabar-blacktown-tdn-0921.html",
   "title": "Psychiatrist \u2013 Forensic Mental Health"
  },
- "TDN-0922": {
-  "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
-  "page": "job-consultant-psychiatrist-early-psychosis-youth-mount-druitt-tdn-0922.html",
-  "title": "Consultant Psychiatrist \u2013 Early Psychosis (Youth)"
- },
  "TDN-0923": {
   "firstPublished": "2026-12-10",
   "lastmod": "2026-12-10",
@@ -1444,5 +1438,41 @@
   "lastmod": "2026-12-10",
   "page": "job-consultant-psychiatrist-early-psychosis-youth-canberra-tdn-0931.html",
   "title": "Consultant Psychiatrist \u2013 Early Psychosis (Youth)"
+ },
+ "TDN-0932": {
+  "firstPublished": "2026-12-14",
+  "lastmod": "2026-12-14",
+  "page": "job-staff-specialist-psychiatrist-mental-health-intensive-care-sydney-eastern-suburbs-randwick-tdn-0932.html",
+  "title": "Staff Specialist Psychiatrist \u2013 Mental Health Intensive Care"
+ },
+ "TDN-0933": {
+  "firstPublished": "2026-12-14",
+  "lastmod": "2026-12-14",
+  "page": "job-staff-specialist-psychiatrist-acute-adult-inpatient-sydney-eastern-suburbs-randwick-tdn-0933.html",
+  "title": "Staff Specialist Psychiatrist \u2013 Acute Adult Inpatient"
+ },
+ "TDN-0934": {
+  "firstPublished": "2026-12-14",
+  "lastmod": "2026-12-14",
+  "page": "job-clinical-director-mental-health-mount-isa-tdn-0934.html",
+  "title": "Clinical Director \u2013 Mental Health"
+ },
+ "TDN-0935": {
+  "firstPublished": "2026-12-14",
+  "lastmod": "2026-12-14",
+  "page": "job-career-medical-officer-private-mental-health-canberra-bruce-tdn-0935.html",
+  "title": "Career Medical Officer \u2013 Private Mental Health"
+ },
+ "TDN-0936": {
+  "firstPublished": "2026-12-14",
+  "lastmod": "2026-12-14",
+  "page": "job-consultant-psychiatrist-infant-child-mental-health-melbourne-west-melton-tdn-0936.html",
+  "title": "Consultant Psychiatrist \u2013 Infant & Child Mental Health"
+ },
+ "TDN-0937": {
+  "firstPublished": "2026-12-14",
+  "lastmod": "2026-12-14",
+  "page": "job-consultant-psychiatrist-child-inpatient-unit-melbourne-north-east-heidelberg-tdn-0937.html",
+  "title": "Consultant Psychiatrist \u2013 Child Inpatient Unit"
  }
 }
