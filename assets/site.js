@@ -582,6 +582,19 @@ loadJobsPage();
 loadHomeJobs();
 loadJobDetail();
 
+// ----- JOBS OFFLINE switch (temporary). Set to false to bring jobs back; also remove the JOBS OFFLINE block in styles.css and GPJobsBoard/index.html -----
+const JOBS_OFFLINE=true;
+(function(){
+  if(!JOBS_OFFLINE) return;
+  document.documentElement.classList.add('jobs-offline');
+  const page=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');
+  if(!/^(job-|gpjob-|gp-jobs-|locum-psychiatrist-jobs-|opportunit(y|ies)$)|psychiatry-jobs$/.test(page)) return;
+  const robots=document.querySelector('meta[name="robots"]')||document.head.appendChild(Object.assign(document.createElement('meta'),{name:'robots'}));
+  robots.content='noindex, follow';
+  const main=document.querySelector('main'); if(!main) return;
+  main.insertAdjacentHTML('afterbegin','<section class="jobs-offline-note"><div class="shell"><h1>Our jobs board is temporarily offline</h1><p>We&rsquo;re still placing doctors. Tell us what you&rsquo;re looking for and we&rsquo;ll be in touch about roles that fit.</p><div class="hero-actions"><a class="button coral" href="join">Join the network</a><a class="button outline" href="contact">Contact us</a></div></div></section>');
+})();
+
 // ----- Navigation: real dropdowns + current-page marker (added here so every page gets them) -----
 (function(){
   const menus={
@@ -602,6 +615,7 @@ loadJobDetail();
       ['find-a-doctor','Find a Doctor','Send us the brief']
     ]
   };
+  if(JOBS_OFFLINE){ const off=['opportunities','GPJobsBoard/']; for(const k in menus) menus[k]=menus[k].filter(([h])=>!off.includes(h)); }
   const here=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');
   document.querySelectorAll('.desktop-nav>a').forEach(a=>{
     const href=a.getAttribute('href');
