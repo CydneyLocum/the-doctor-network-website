@@ -17,12 +17,24 @@
   label{display:block;font-size:12px;color:#5C665F;margin-bottom:4px;font-weight:bold;}
   input[type=time],input[type=number],input[type=text]{width:100%;box-sizing:border-box;padding:9px 8px;border:1px solid #D5D3C9;border-radius:8px;font-size:15px;font-family:inherit;background:#fff;color:#1F2A24;}
   input:disabled{background:#F6F5F0;color:#7A8079;}
-  .day{border:1px solid #E4E2DA;border-radius:10px;padding:12px;margin:10px 0;}
-  .day.worked{border-color:#2F5D46;background:#F4F8F5;}
-  .day-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
-  .day-name{font-weight:bold;font-size:14px;}
-  .day-hours{font-size:13px;color:#2F5D46;font-weight:bold;}
-  .day-hours.off{color:#9AA09A;font-weight:normal;}
+  .usual{background:#F4F8F5;border:1px solid #CFE0D5;border-radius:12px;padding:14px;margin:6px 0 4px;}
+  .step{font-weight:bold;font-size:14px;margin-bottom:8px;color:#1F2A24;}
+  .hint{font-size:13px;color:#5C665F;margin:0 0 8px;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .chip{border:1px solid #BFC9C1;background:#fff;color:#4A554E;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:bold;cursor:pointer;font-family:inherit;}
+  .chip.on{background:#2F5D46;border-color:#2F5D46;color:#fff;}
+  .day{border:1px solid #E4E2DA;border-radius:10px;padding:10px 12px;margin:8px 0;}
+  .day.worked{border-color:#BFD5C6;}
+  .day-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .tick{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;color:#1F2A24;cursor:pointer;min-width:118px;}
+  .tick input{width:20px;height:20px;accent-color:#2F5D46;margin:0;}
+  .day-name{font-weight:bold;}
+  .day-sum{flex:1;font-size:13px;color:#33403A;min-width:150px;}
+  .day-sum .off{color:#9AA09A;}
+  .day-sum .warn{color:#B4432B;font-weight:bold;}
+  .day-hrs{font-size:13px;font-weight:bold;color:#2F5D46;}
+  .day-note{font-size:12px;color:#5C665F;margin:6px 0 0 28px;}
+  .link{background:none;border:none;padding:4px 0;color:#2F5D46;font-weight:bold;font-size:13px;text-decoration:underline;cursor:pointer;font-family:inherit;}
   .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
   .grid .wide{grid-column:1 / -1;}
   table{width:100%;border-collapse:collapse;margin:14px 0;}
@@ -134,94 +146,189 @@ function loadData(){
   }).catch(function(){ renderError("We couldn't load this timesheet. Please check your connection and try again."); });
 }
 
-function field(date, name){
-  return app.querySelector("[data-field=" + name + "][data-date=\"" + date + "\"]");
+var DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function dowOf(iso){ return DOW[new Date(iso + "T00:00:00").getDay()]; }
+function shortDate(iso){
+  try { return new Date(iso + "T00:00:00").toLocaleDateString("en-AU", { day:"numeric", month:"short" }); }
+  catch (e) { return iso; }
 }
-function readDay(date){
-  var g = function(n){ var el = field(date, n); return el ? el.value.trim() : ""; };
-  return { date: date, start: g("start"), end: g("end"), breakMins: g("breakMins"), notes: g("notes") };
-}
-function refreshDay(date){
-  var d = readDay(date);
-  var box = app.querySelector(".day[data-date=\"" + date + "\"]");
-  var out = app.querySelector(".day-hours[data-date=\"" + date + "\"]");
-  var h = workedHours(d.start, d.end, d.breakMins);
-  var any = d.start || d.end;
-  if (box) box.className = "day" + (h !== null ? " worked" : "");
-  if (out){
-    out.className = "day-hours" + (h !== null ? "" : " off");
-    out.textContent = h !== null ? (fmtHours(h) + " hrs" + (isOvernight(d.start, d.end) ? " (overnight)" : "")) : (any ? "Add both times" : "Not worked");
-  }
-  refreshTotal();
-}
-function refreshTotal(){
-  var total = 0, days = 0;
-  Array.prototype.forEach.call(app.querySelectorAll(".day"), function(box){
-    var d = readDay(box.getAttribute("data-date"));
-    var h = workedHours(d.start, d.end, d.breakMins);
-    if (h !== null){ total += h; days++; }
+
+// The doctor's form is built around "your usual day": one start, finish and break that fills
+// every day they worked, with a Change link on any day that was different.
+var S = null; // { data, usual:{start,end,breakMins}, days:{ date:{on,custom,start,end,breakMins,notes,open} }, order:[dates] }
+
+function buildState(data){
+  var def = data.defaults || {};
+  var st = { data: data, usual: { start: def.start || "", end: def.end || "", breakMins: def.breakMins || "" }, days: {}, order: [] };
+  var hasSaved = (data.entries || []).some(function(e){ return e.start && e.end; });
+  var usualDays = (def.days && def.days.length) ? def.days : ["Mon","Tue","Wed","Thu","Fri"];
+  (data.entries || []).forEach(function(e){
+    st.order.push(e.date);
+    if (hasSaved){
+      var w = !!(e.start && e.end);
+      st.days[e.date] = { on: w, custom: w, start: e.start || "", end: e.end || "", breakMins: e.breakMins || "", notes: e.notes || "", open: false };
+    } else {
+      st.days[e.date] = { on: usualDays.indexOf(dowOf(e.date)) >= 0, custom: false, start: "", end: "", breakMins: "", notes: e.notes || "", open: false };
+    }
   });
-  var el = document.getElementById("totalLine");
-  if (el) el.textContent = "Total: " + fmtHours(total) + " hours over " + days + " day" + (days === 1 ? "" : "s");
+  if (hasSaved && !st.usual.start){
+    var first = (data.entries || []).filter(function(e){ return e.start && e.end; })[0];
+    st.usual = { start: first.start, end: first.end, breakMins: first.breakMins || "" };
+  }
+  return st;
+}
+function dayTimes(date){
+  var d = S.days[date];
+  if (!d.on) return { start: "", end: "", breakMins: "" };
+  return d.custom ? { start: d.start, end: d.end, breakMins: d.breakMins } : { start: S.usual.start, end: S.usual.end, breakMins: S.usual.breakMins };
+}
+function dayHtml(date){
+  var d = S.days[date], t = dayTimes(date), ed = S.data.editable, dis = ed ? "" : " disabled";
+  var h = d.on ? workedHours(t.start, t.end, t.breakMins) : null;
+  var summary;
+  if (!d.on) summary = "<span class=\"off\">Not worked</span>";
+  else if (h === null) summary = "<span class=\"warn\">" + (d.custom ? "Check these times" : "Add your usual times above") + "</span>";
+  else summary = esc(fmtTime(t.start) + " - " + fmtTime(t.end)) + (isOvernight(t.start, t.end) ? " (overnight)" : "") +
+    (parseInt(t.breakMins, 10) > 0 ? " &middot; " + parseInt(t.breakMins, 10) + " min break" : "");
+  var html = "<div class=\"day" + (d.on && h !== null ? " worked" : "") + "\" data-date=\"" + esc(date) + "\">" +
+    "<div class=\"day-line\">" +
+      "<label class=\"tick\"><input type=\"checkbox\" data-act=\"toggle\" data-date=\"" + esc(date) + "\"" + (d.on ? " checked" : "") + dis + " /> <span class=\"day-name\">" + esc(dowOf(date)) + " " + esc(shortDate(date)) + "</span></label>" +
+      "<span class=\"day-sum\">" + summary + "</span>" +
+      "<span class=\"day-hrs\">" + (h !== null ? fmtHours(h) + " hrs" : "") + "</span>" +
+      (ed && d.on ? "<button type=\"button\" class=\"link\" data-act=\"open\" data-date=\"" + esc(date) + "\">" + (d.open ? "Done" : "Change") + "</button>" : "") +
+    "</div>" +
+    (d.notes && !d.open ? "<div class=\"day-note\">Note: " + esc(d.notes) + "</div>" : "");
+  if (d.open && d.on && ed){
+    html += "<div class=\"grid\" style=\"margin-top:10px;\">" +
+      "<div><label>Start time</label><input type=\"time\" data-f=\"start\" data-date=\"" + esc(date) + "\" value=\"" + esc(t.start) + "\" /></div>" +
+      "<div><label>Finish time</label><input type=\"time\" data-f=\"end\" data-date=\"" + esc(date) + "\" value=\"" + esc(t.end) + "\" /></div>" +
+      "<div class=\"brk\"><label>Unpaid break (mins)</label><input type=\"number\" min=\"0\" max=\"600\" step=\"5\" inputmode=\"numeric\" data-f=\"breakMins\" data-date=\"" + esc(date) + "\" value=\"" + esc(t.breakMins) + "\" placeholder=\"0\" /></div>" +
+      "<div class=\"wide\"><label>Note (optional)</label><input type=\"text\" data-f=\"notes\" data-date=\"" + esc(date) + "\" value=\"" + esc(d.notes) + "\" placeholder=\"e.g. On call, stayed late\" /></div>" +
+      (d.custom ? "<div class=\"wide\"><button type=\"button\" class=\"link\" data-act=\"reset\" data-date=\"" + esc(date) + "\">Use my usual times for this day</button></div>" : "") +
+    "</div>";
+  }
+  return html + "</div>";
+}
+function chipsHtml(){
+  if (!S.data.editable) return "";
+  var present = {}; S.order.forEach(function(dt){ present[dowOf(dt)] = true; });
+  return ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].filter(function(w){ return present[w]; }).map(function(w){
+    var all = S.order.filter(function(dt){ return dowOf(dt) === w; });
+    var on = all.every(function(dt){ return S.days[dt].on; });
+    return "<button type=\"button\" class=\"chip" + (on ? " on" : "") + "\" data-act=\"chip\" data-dow=\"" + w + "\">" + w + "</button>";
+  }).join("");
+}
+function paintDays(){
+  document.getElementById("daysBox").innerHTML = S.order.map(dayHtml).join("");
+  var c = document.getElementById("chipBox"); if (c) c.innerHTML = chipsHtml();
+  var total = 0, n = 0;
+  S.order.forEach(function(dt){ var t = dayTimes(dt); var h = S.days[dt].on ? workedHours(t.start, t.end, t.breakMins) : null; if (h !== null){ total += h; n++; } });
+  document.getElementById("totalLine").textContent = "Total: " + fmtHours(total) + " hours over " + n + " day" + (n === 1 ? "" : "s");
+}
+function updateDayLine(date){
+  // Refresh one day's summary without rebuilding its inputs (keeps the cursor where it is).
+  var box = app.querySelector(".day[data-date=\"" + date + "\"]"); if (!box) return;
+  var tmp = document.createElement("div"); tmp.innerHTML = dayHtml(date);
+  var fresh = tmp.firstChild;
+  box.className = fresh.className;
+  box.querySelector(".day-sum").innerHTML = fresh.querySelector(".day-sum").innerHTML;
+  box.querySelector(".day-hrs").innerHTML = fresh.querySelector(".day-hrs").innerHTML;
 }
 
-function renderDoctor(data, errorMsg, keep){
-  var dis = data.editable ? "" : " disabled";
-  var days = (data.entries || []).map(function(e0){
-    var e = (keep && keep[e0.date]) || e0;
-    var d = esc(e0.date);
-    return "<div class=\"day\" data-date=\"" + d + "\">" +
-      "<div class=\"day-head\"><span class=\"day-name\">" + esc(dayOfWeek(e0.date)) + " " + esc(fmtDate(e0.date)) + "</span><span class=\"day-hours off\" data-date=\"" + d + "\">Not worked</span></div>" +
-      "<div class=\"grid\">" +
-        "<div><label>Start time</label><input type=\"time\" data-date=\"" + d + "\" data-field=\"start\" value=\"" + esc(e.start || "") + "\"" + dis + " /></div>" +
-        "<div><label>Finish time</label><input type=\"time\" data-date=\"" + d + "\" data-field=\"end\" value=\"" + esc(e.end || "") + "\"" + dis + " /></div>" +
-        "<div class=\"brk\"><label>Unpaid break (mins)</label><input type=\"number\" min=\"0\" max=\"600\" step=\"5\" inputmode=\"numeric\" data-date=\"" + d + "\" data-field=\"breakMins\" value=\"" + esc(e.breakMins || "") + "\" placeholder=\"0\"" + dis + " /></div>" +
-        "<div class=\"wide\"><label>Notes (optional)</label><input type=\"text\" data-date=\"" + d + "\" data-field=\"notes\" value=\"" + esc(e.notes || "") + "\" placeholder=\"e.g. On call\"" + dis + " /></div>" +
-      "</div></div>";
-  }).join("");
-
+function renderDoctor(data, errorMsg){
+  if (!S || S.data !== data) S = buildState(data);
+  var ed = data.editable;
   app.innerHTML =
     "<h1>Confirm your hours</h1>" +
     "<div class=\"sub\">" + esc(data.doctorName) + " at " + esc(data.hospitalName) + " &middot; " + esc(fmtDate(data.periodStart)) + " - " + esc(fmtDate(data.periodEnd)) + "</div>" +
-    (errorMsg ? "<div class=\"note note-error\">" + esc(errorMsg) + "</div>" : "") +
+    "<div id=\"errBox\">" + (errorMsg ? "<div class=\"note note-error\">" + esc(errorMsg) + "</div>" : "") + "</div>" +
     (data.note ? "<div class=\"note\">" + esc(data.note) + "</div>" : "") +
-    (data.editable ? "<p>Enter your start and finish time for each day you worked. Leave a day blank if you didn't work it.</p>" : "") +
-    days +
+    (ed ?
+      "<div class=\"usual\">" +
+        "<div class=\"step\">1. Your usual day</div>" +
+        "<div class=\"grid\">" +
+          "<div><label>Start time</label><input type=\"time\" data-u=\"start\" value=\"" + esc(S.usual.start) + "\" /></div>" +
+          "<div><label>Finish time</label><input type=\"time\" data-u=\"end\" value=\"" + esc(S.usual.end) + "\" /></div>" +
+          "<div class=\"brk\"><label>Unpaid break (mins)</label><input type=\"number\" min=\"0\" max=\"600\" step=\"5\" inputmode=\"numeric\" data-u=\"breakMins\" value=\"" + esc(S.usual.breakMins) + "\" placeholder=\"0\" /></div>" +
+        "</div>" +
+        "<div class=\"step\" style=\"margin-top:14px;\">2. Days you worked</div>" +
+        "<div id=\"chipBox\" class=\"chips\"></div>" +
+      "</div>" +
+      "<div class=\"step\" style=\"margin-top:18px;\">3. Check each day</div>" +
+      "<p class=\"hint\">Your usual times are filled in for every day you worked. Untick a day you didn't work, or tap Change if a day was different.</p>"
+      : "") +
+    "<div id=\"daysBox\"></div>" +
     "<div class=\"total\" id=\"totalLine\"></div>" +
-    (data.editable ? "<button class=\"btn\" id=\"submitBtn\" type=\"button\">Submit my hours</button>" : "");
+    (ed ? "<button class=\"btn\" id=\"submitBtn\" type=\"button\">Submit my hours</button>" : "");
+  paintDays();
+  if (!ed) return;
 
-  (data.entries || []).forEach(function(e){ refreshDay(e.date); });
-  app.addEventListener("input", onDayInput);
-
-  if (data.editable){
-    document.getElementById("submitBtn").addEventListener("click", function(){
-      var btn = this;
-      var entries = (data.entries || []).map(function(e){ return readDay(e.date); });
-      var keepNow = {}; entries.forEach(function(e){ keepNow[e.date] = e; });
-      var worked = 0, problem = "";
-      entries.forEach(function(e){
-        if (problem) return;
-        if (!e.start && !e.end){
-          if (e.breakMins && parseInt(e.breakMins, 10) > 0) problem = dayOfWeek(e.date) + " " + fmtDate(e.date) + " has a break but no start and finish time.";
-          return;
-        }
-        if (!e.start || !e.end){ problem = "Please add both a start and a finish time for " + dayOfWeek(e.date) + " " + fmtDate(e.date) + "."; return; }
-        if (workedHours(e.start, e.end, e.breakMins) === null){ problem = "Please check the times for " + dayOfWeek(e.date) + " " + fmtDate(e.date) + " - the break is longer than the shift."; return; }
-        worked++;
-      });
-      if (!problem && !worked) problem = "Please enter a start and finish time for at least one day. If you didn't work at all in this period, give us a call.";
-      if (problem){ renderDoctor(data, problem, keepNow); window.scrollTo(0, 0); return; }
-      btn.disabled = true; btn.textContent = "Submitting...";
-      apiPost({ entries: entries }).then(function(r){
-        if (!r.ok){ renderDoctor(data, (r.body && r.body.error) || "Sorry, something went wrong. Please try again in a moment.", keepNow); window.scrollTo(0, 0); return; }
-        app.innerHTML = "<h1>Thanks, " + esc(data.doctorName) + "!</h1><p>Your hours for " + esc(fmtDate(data.periodStart)) + " to " + esc(fmtDate(data.periodEnd)) + " have been sent to the hospital for approval. We'll email you as soon as they're approved, or if anything needs changing.</p>";
-      }).catch(function(){ renderDoctor(data, "We couldn't save your hours right now. Please try again shortly.", keepNow); window.scrollTo(0, 0); });
-    });
-  }
+  app.oninput = function(ev){
+    var t = ev.target; if (!t || !t.getAttribute) return;
+    var u = t.getAttribute("data-u"), f = t.getAttribute("data-f"), date = t.getAttribute("data-date");
+    if (u){
+      S.usual[u] = t.value.trim();
+      S.order.forEach(function(dt){ if (!(S.days[dt].open && S.days[dt].custom)) updateDayLine(dt); });
+      paintTotalOnly();
+    } else if (f && date){
+      var d = S.days[date];
+      if (f === "notes"){ d.notes = t.value; return; }
+      if (!d.custom){ var cur = dayTimes(date); d.start = cur.start; d.end = cur.end; d.breakMins = cur.breakMins; d.custom = true; }
+      d[f] = t.value.trim();
+      updateDayLine(date); paintTotalOnly();
+    }
+  };
+  app.onchange = function(ev){
+    var t = ev.target;
+    if (t && t.getAttribute && t.getAttribute("data-act") === "toggle"){
+      var d = S.days[t.getAttribute("data-date")];
+      d.on = t.checked; if (!d.on) d.open = false;
+      paintDays();
+    }
+  };
+  app.onclick = function(ev){
+    var t = ev.target; if (!t || !t.getAttribute) return;
+    var act = t.getAttribute("data-act"), date = t.getAttribute("data-date");
+    if (act === "open"){ S.days[date].open = !S.days[date].open; paintDays(); }
+    else if (act === "reset"){ var d = S.days[date]; d.custom = false; d.start = d.end = d.breakMins = ""; paintDays(); }
+    else if (act === "chip"){
+      var w = t.getAttribute("data-dow");
+      var all = S.order.filter(function(dt){ return dowOf(dt) === w; });
+      var turnOn = !all.every(function(dt){ return S.days[dt].on; });
+      all.forEach(function(dt){ S.days[dt].on = turnOn; if (!turnOn) S.days[dt].open = false; });
+      paintDays();
+    } else if (t.id === "submitBtn"){ submitDoctor(t); }
+  };
 }
-function onDayInput(ev){
-  var t = ev.target;
-  if (t && t.getAttribute && t.getAttribute("data-date")) refreshDay(t.getAttribute("data-date"));
+function paintTotalOnly(){
+  var total = 0, n = 0;
+  S.order.forEach(function(dt){ var t = dayTimes(dt); var h = S.days[dt].on ? workedHours(t.start, t.end, t.breakMins) : null; if (h !== null){ total += h; n++; } });
+  document.getElementById("totalLine").textContent = "Total: " + fmtHours(total) + " hours over " + n + " day" + (n === 1 ? "" : "s");
+}
+function showError(msg){
+  document.getElementById("errBox").innerHTML = msg ? "<div class=\"note note-error\">" + esc(msg) + "</div>" : "";
+  if (msg) window.scrollTo(0, 0);
+}
+function submitDoctor(btn){
+  var data = S.data, worked = 0, problem = "";
+  var entries = S.order.map(function(dt){
+    var d = S.days[dt], t = dayTimes(dt);
+    if (d.on){
+      if (!t.start || !t.end){ if (!problem) problem = d.custom ? "Please add both a start and a finish time for " + dowOf(dt) + " " + shortDate(dt) + "." : "Please enter your usual start and finish time at the top."; }
+      else if (workedHours(t.start, t.end, t.breakMins) === null){ if (!problem) problem = "Please check the times for " + dowOf(dt) + " " + shortDate(dt) + " - the break is longer than the shift."; }
+      else worked++;
+    }
+    return { date: dt, start: t.start, end: t.end, breakMins: t.breakMins, notes: d.notes };
+  });
+  if (!problem && !worked) problem = "Please tick at least one day you worked. If you didn't work at all in this period, give us a call.";
+  if (problem){ showError(problem); return; }
+  showError("");
+  btn.disabled = true; btn.textContent = "Submitting...";
+  apiPost({ entries: entries }).then(function(r){
+    if (!r.ok){ btn.disabled = false; btn.textContent = "Submit my hours"; showError((r.body && r.body.error) || "Sorry, something went wrong. Please try again in a moment."); return; }
+    app.oninput = app.onchange = app.onclick = null;
+    app.innerHTML = "<h1>Thanks, " + esc(data.doctorName) + "!</h1><p>Your hours for " + esc(fmtDate(data.periodStart)) + " to " + esc(fmtDate(data.periodEnd)) + " have been sent to the hospital for approval. We'll email you as soon as they're approved, or if anything needs changing.</p>";
+  }).catch(function(){ btn.disabled = false; btn.textContent = "Submit my hours"; showError("We couldn't save your hours right now. Please try again shortly."); });
 }
 
 function renderApprover(data, errorMsg, prefillName){
