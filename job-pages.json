@@ -1249,7 +1249,7 @@
  },
  "TDN-0903": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-staff-specialist-psychiatrist-pecc-sydney-north-shore-ryde-tdn-0903.html",
   "title": "Staff Specialist Psychiatrist \u2013 PECC"
  },
@@ -1279,7 +1279,7 @@
  },
  "TDN-0908": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-staff-specialist-child-family-mental-health-western-sydney-tdn-0908.html",
   "title": "Staff Specialist \u2013 Child & Family Mental Health"
  },
@@ -1291,37 +1291,37 @@
  },
  "TDN-0910": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-staff-specialist-adolescent-community-mental-health-western-sydney-tdn-0910.html",
   "title": "Staff Specialist \u2013 Adolescent Community Mental Health"
  },
  "TDN-0911": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-staff-specialist-child-family-community-mental-health-western-sydney-tdn-0911.html",
   "title": "Staff Specialist \u2013 Child & Family Community Mental Health"
  },
  "TDN-0912": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-staff-specialist-child-safeguarding-team-western-sydney-tdn-0912.html",
   "title": "Staff Specialist \u2013 Child Safeguarding Team"
  },
  "TDN-0913": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-staff-specialist-clinical-lead-older-people-s-mental-health-sydney-inner-east-tdn-0913.html",
   "title": "Staff Specialist (Clinical Lead) \u2013 Older People's Mental Health"
  },
  "TDN-0914": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-staff-specialist-community-acute-care-sydney-inner-east-tdn-0914.html",
   "title": "Staff Specialist \u2013 Community Acute Care"
  },
  "TDN-0915": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-staff-specialist-older-people-s-mental-health-sydney-inner-east-tdn-0915.html",
   "title": "Staff Specialist \u2013 Older People's Mental Health"
  },
@@ -1339,7 +1339,7 @@
  },
  "TDN-0918": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-staff-specialist-pathways-to-community-living-sydney-inner-east-tdn-0918.html",
   "title": "Staff Specialist \u2013 Pathways to Community Living"
  },
@@ -1357,19 +1357,25 @@
  },
  "TDN-0921": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-psychiatrist-forensic-mental-health-malabar-blacktown-tdn-0921.html",
   "title": "Psychiatrist \u2013 Forensic Mental Health"
  },
+ "TDN-0922": {
+  "firstPublished": "2026-12-21",
+  "lastmod": "2026-12-21",
+  "page": "job-consultant-psychiatrist-early-psychosis-youth-mount-druitt-tdn-0922.html",
+  "title": "Consultant Psychiatrist \u2013 Early Psychosis (Youth)"
+ },
  "TDN-0923": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-senior-staff-specialist-staff-specialist-psychiatrist-mount-isa-tdn-0923.html",
   "title": "Senior Staff Specialist / Staff Specialist Psychiatrist"
  },
  "TDN-0924": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-staff-specialist-child-youth-mental-health-sunshine-coast-tdn-0924.html",
   "title": "Staff Specialist \u2013 Child & Youth Mental Health"
  },
@@ -1387,7 +1393,7 @@
  },
  "TDN-0927": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-senior-staff-specialist-staff-specialist-forensic-rockhampton-tdn-0927.html",
   "title": "Senior Staff Specialist / Staff Specialist \u2013 Forensic"
  },
@@ -1417,13 +1423,13 @@
  },
  "TDN-0932": {
   "firstPublished": "2026-12-14",
-  "lastmod": "2026-12-14",
+  "lastmod": "2026-12-15",
   "page": "job-staff-specialist-psychiatrist-mental-health-intensive-care-sydney-eastern-suburbs-randwick-tdn-0932.html",
   "title": "Staff Specialist Psychiatrist \u2013 Mental Health Intensive Care"
  },
  "TDN-0933": {
   "firstPublished": "2026-12-14",
-  "lastmod": "2026-12-14",
+  "lastmod": "2026-12-15",
   "page": "job-staff-specialist-psychiatrist-acute-adult-inpatient-sydney-eastern-suburbs-randwick-tdn-0933.html",
   "title": "Staff Specialist Psychiatrist \u2013 Acute Adult Inpatient"
  },
@@ -1480,5 +1486,11 @@
   "lastmod": "2026-12-18",
   "page": "job-consultant-psychiatrist-traralgon-tdn-0942.html",
   "title": "Consultant Psychiatrist"
+ },
+ "TDN-0943": {
+  "firstPublished": "2026-12-21",
+  "lastmod": "2026-12-21",
+  "page": "job-consultant-psychiatrist-psychotherapy-supervisor-melbourne-parkville-tdn-0943.html",
+  "title": "Consultant Psychiatrist \u2013 Psychotherapy Supervisor"
  }
 }
