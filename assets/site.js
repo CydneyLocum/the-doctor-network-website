@@ -583,7 +583,7 @@ loadHomeJobs();
 loadJobDetail();
 
 // ----- JOBS OFFLINE switch (temporary). Set to false to bring jobs back; also remove the JOBS OFFLINE block in styles.css and GPJobsBoard/index.html -----
-const JOBS_OFFLINE=true;
+const JOBS_OFFLINE=false;
 (function(){
   if(!JOBS_OFFLINE) return;
   document.documentElement.classList.add('jobs-offline');
