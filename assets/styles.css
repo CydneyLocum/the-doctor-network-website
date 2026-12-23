@@ -701,3 +701,7 @@ html{scroll-padding-top:104px}
 /* Logo smile: slightly deeper curve (drawn as a background so every page picks it up) */
 .logo-smile path{display:none}
 .logo-smile{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 34'%3E%3Cpath d='M5 7 Q50 39 95 7' fill='none' stroke='%23F76747' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E") center top/100% 100% no-repeat}
+/* Jobs Radar banner: whole bar is clickable (link stretched over it), close button stays on top */
+.radar-banner{position:relative}
+.radar-banner-link::after{content:"";position:absolute;inset:0}
+.radar-banner-close{position:relative;z-index:1;cursor:pointer}
