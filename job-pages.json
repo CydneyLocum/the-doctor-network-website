@@ -1231,13 +1231,13 @@
  },
  "TDN-0901": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-unit-clinical-director-psychiatric-intensive-care-sydney-north-shore-tdn-0901.html",
   "title": "Unit Clinical Director \u2013 Psychiatric Intensive Care"
  },
  "TDN-0902": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-staff-specialist-psychiatrist-pecc-hornsby-tdn-0902.html",
   "title": "Staff Specialist Psychiatrist \u2013 PECC"
  },
@@ -1249,13 +1249,13 @@
  },
  "TDN-0904": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-staff-specialist-medical-psychiatry-pecc-western-sydney-westmead-tdn-0904.html",
   "title": "Staff Specialist \u2013 Medical Psychiatry & PECC"
  },
  "TDN-0905": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-staff-specialist-adult-acute-inpatient-western-sydney-westmead-tdn-0905.html",
   "title": "Staff Specialist \u2013 Adult Acute Inpatient"
  },
@@ -1321,13 +1321,13 @@
  },
  "TDN-0916": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-staff-specialist-acute-care-team-parramatta-tdn-0916.html",
   "title": "Staff Specialist \u2013 Acute Care Team"
  },
  "TDN-0917": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-staff-specialist-acute-care-team-blacktown-tdn-0917.html",
   "title": "Staff Specialist \u2013 Acute Care Team"
  },
@@ -1339,13 +1339,13 @@
  },
  "TDN-0919": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-staff-specialist-assertive-response-team-granville-tdn-0919.html",
   "title": "Staff Specialist \u2013 Assertive Response Team"
  },
  "TDN-0920": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-staff-specialist-pathways-to-community-living-western-sydney-tdn-0920.html",
   "title": "Staff Specialist \u2013 Pathways to Community Living"
  },
@@ -1393,7 +1393,7 @@
  },
  "TDN-0928": {
   "firstPublished": "2026-12-10",
-  "lastmod": "2026-12-10",
+  "lastmod": "2026-12-15",
   "page": "job-consultant-psychiatrist-camhs-adult-wheatbelt-northam-tdn-0928.html",
   "title": "Consultant Psychiatrist \u2013 CAMHS & Adult"
  },
@@ -1498,5 +1498,41 @@
   "lastmod": "2026-12-21",
   "page": "job-consultant-psychiatrist-adult-inpatient-adelaide-tdn-0945.html",
   "title": "Consultant Psychiatrist \u2013 Adult Inpatient"
+ },
+ "TDN-0946": {
+  "firstPublished": "2026-12-28",
+  "lastmod": "2026-12-28",
+  "page": "job-consultant-psychiatrist-new-inpatient-unit-midwest-geraldton-tdn-0946.html",
+  "title": "Consultant Psychiatrist \u2013 New Inpatient Unit"
+ },
+ "TDN-0947": {
+  "firstPublished": "2026-12-28",
+  "lastmod": "2026-12-28",
+  "page": "job-consultant-psychiatrist-adult-inpatient-adelaide-northern-suburbs-tdn-0947.html",
+  "title": "Consultant Psychiatrist \u2013 Adult Inpatient"
+ },
+ "TDN-0948": {
+  "firstPublished": "2026-12-28",
+  "lastmod": "2026-12-28",
+  "page": "job-consultant-psychiatrist-consultation-liaison-adelaide-northern-suburbs-tdn-0948.html",
+  "title": "Consultant Psychiatrist \u2013 Consultation-Liaison"
+ },
+ "TDN-0949": {
+  "firstPublished": "2026-12-28",
+  "lastmod": "2026-12-28",
+  "page": "job-consultant-psychiatrist-adult-mental-health-melbourne-south-east-clayton-tdn-0949.html",
+  "title": "Consultant Psychiatrist \u2013 Adult Mental Health"
+ },
+ "TDN-0950": {
+  "firstPublished": "2026-12-28",
+  "lastmod": "2026-12-28",
+  "page": "job-consultant-psychiatrist-youth-mental-health-melbourne-south-east-dandenong-tdn-0950.html",
+  "title": "Consultant Psychiatrist \u2013 Youth Mental Health"
+ },
+ "TDN-0951": {
+  "firstPublished": "2026-12-28",
+  "lastmod": "2026-12-28",
+  "page": "job-addiction-psychiatrist-melbourne-south-east-dandenong-tdn-0951.html",
+  "title": "Addiction Psychiatrist"
  }
 }
